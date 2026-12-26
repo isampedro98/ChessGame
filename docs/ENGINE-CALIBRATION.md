@@ -6,9 +6,9 @@
 ## Reproduction
 From `chessgame/`:
 - `npm test`: tactical smoke and summary regressions; no long tournament.
-- `CHESS_CALIBRATE=quick npx vitest run src/domain/chess-ai/__tests__/calibration.test.ts`: 16 games, 24 plies, cap 600 nodes per move.
-- `CHESS_CALIBRATE=endgames npx vitest run src/domain/chess-ai/__tests__/calibration.test.ts`: 16 games, 100 plies, cap 1200 nodes.
-- `CHESS_CALIBRATE=full npx vitest run src/domain/chess-ai/__tests__/calibration.test.ts`: 96 games, 160 plies, cap 16000 nodes. May be slow; no wall clock in search.
+- `CHESS_CALIBRATE=quick npm run calibrate`: 16 games, 24 plies, cap 600 nodes per move.
+- `CHESS_CALIBRATE=endgames npm run calibrate`: 16 games, 100 plies, cap 1200 nodes.
+- `CHESS_CALIBRATE=full npm run calibrate`: 96 games, 160 plies, cap 16000 nodes. May be slow; no wall clock in search.
 
 The harness prints JSON configuration, individual game records and summary. Each adjacent level pair plays both colors on identical FENs and seeds. Per-level configured node/depth caps remain in place; the profile cap can truncate stronger levels. A game reaching the ply limit without a rules result is unfinished, not drawn. Finished-game score is (wins + draws/2)/finished; it is null when no game finishes. A high unfinished fraction creates selection bias even when a score exists. Tactical fixtures are not a representative rating dataset.
 
