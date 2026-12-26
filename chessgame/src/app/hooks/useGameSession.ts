@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createStandardGame, Position, PromotionMove, Team, type Game, type PieceType } from '@/domain/chess';
+import { isHumanSide, resolveBotSide, type HumanSide } from "@/application/chess/trainingSide";
 import { getTermination, summarizeGame, type GameSummary } from '@/application/chess/statistics';
 import { useBotSearch } from '@/app/hooks/useBotSearch';
 import { useChessUI } from '@/app/hooks/useChessUI';
@@ -23,6 +24,7 @@ export function useGameSession() {
   const game = session.game;
   const { stats, ready, storageWarning, replaceStats, recordSummary, maxMoves, setMaxMoves } = useGameStats();
   const [botEnabled, setBotEnabled] = useState(false);
+  const [humanSideChoice, setHumanSideChoice] = useState<HumanSide>("WHITE");
   const [botSide, setBotSide] = useState(Team.Black);
   const [pendingPromotion, setPendingPromotion] = useState<PromotionMove | null>(null);
   const [finishedSummary, setFinishedSummary] = useState<GameSummary | null>(null);
@@ -34,7 +36,7 @@ export function useGameSession() {
     if (!botEnabled || game.getTurn() !== botSide) setPendingPromotion(move);
   }, [botEnabled, botSide, game]);
   const ui = useChessUI(game, { onMove, onPromotion });
-  const { applyMove, undoLastMove, onSquareClick, moveFromTo, history, squares, selectedSquareKey } = ui;
+  const { applyMove, undoLastMove, onSquareClick, moveFromTo, clearSelection, history, squares, selectedSquareKey } = ui;
   const termination = getTermination(game, maxMoves);
   const isFinished = finishedSummary !== null || termination !== null;
   const pendingSummary = showSummary ? finishedSummary : null;
@@ -68,7 +70,7 @@ export function useGameSession() {
     clearFeedback();
   }, [cancelBot, clearFeedback]);
 
-  const handleNewGame = useCallback(() => {
+  const startNewGame = useCallback(() => {
     if (ready && game.moveHistory().length > 0 && finishedRef.current !== session.identity.id) {
       const ended = getTermination(game, maxMoves) ?? { reason: 'ABANDONED', result: null } as const;
       recordSummary(summarizeGame(game, session.identity, ended, new Date().toISOString()));
@@ -76,29 +78,53 @@ export function useGameSession() {
     replaceGame(createStandardGame());
   }, [game, maxMoves, ready, recordSummary, replaceGame, session.identity]);
 
+  const handleNewGame = useCallback(() => {
+    startNewGame();
+    if (botEnabled) setBotSide(resolveBotSide(humanSideChoice));
+  }, [botEnabled, humanSideChoice, startNewGame]);
+
   const handleRematchSwapColors = useCallback(() => {
-    handleNewGame();
-    if (botEnabled) setBotSide(side => side === Team.White ? Team.Black : Team.White);
-  }, [botEnabled, handleNewGame]);
+    startNewGame();
+    if (botEnabled) {
+      const newBotSide = botSide === Team.White ? Team.Black : Team.White;
+      setBotSide(newBotSide);
+      setHumanSideChoice(newBotSide === Team.White ? 'BLACK' : 'WHITE');
+    }
+  }, [botEnabled, botSide, startNewGame]);
+
+  const changeHumanSide = useCallback((choice: HumanSide) => {
+    if (botEnabled || !isHumanSide(choice)) return;
+    setHumanSideChoice(choice);
+  }, [botEnabled]);
 
   const handleToggleBot = useCallback(() => {
     if (isFinished) return;
     cancelBot();
-    setBotEnabled(value => !value);
-    setBotSide(Team.Black);
+    if (!botEnabled) setBotSide(resolveBotSide(humanSideChoice));
+    setBotEnabled(!botEnabled);
     setPendingPromotion(null);
+    clearSelection();
     clearFeedback();
-  }, [cancelBot, clearFeedback, isFinished]);
+  }, [botEnabled, cancelBot, clearFeedback, clearSelection, humanSideChoice, isFinished]);
 
+  const openingBotPly = botEnabled && game.getInitialFEN().split(' ')[1] === (botSide === Team.White ? 'w' : 'b') ? 1 : 0;
+  const canUndo = history.length > openingBotPly && !isFinished && !pendingPromotion;
   const handleUndoMove = useCallback(() => {
-    if (pendingPromotion || isFinished || game.moveHistory().length === 0) return;
+    if (!canUndo) return;
     cancelBot();
     if (!undoLastMove()) return;
     if (botEnabled) while (game.getTurn() === botSide && game.moveHistory().length > 0) {
       if (!undoLastMove()) break;
     }
     clearFeedback();
-  }, [botEnabled, botSide, cancelBot, clearFeedback, game, isFinished, pendingPromotion, undoLastMove]);
+  }, [botEnabled, botSide, cancelBot, clearFeedback, game, canUndo, undoLastMove]);
+
+  const canInteract = !pendingPromotion && !isFinished && !(botEnabled && game.getTurn() === botSide);
+  const handleDrop = useCallback((from: Position, to: Position) => {
+    if (!canInteract) return false;
+    if (from.equals(to)) { clearSelection(); return false; }
+    return moveFromTo(from, to);
+  }, [canInteract, clearSelection, moveFromTo]);
 
   const handlePickSquare = useCallback((row: number, column: number, originKey?: string) => {
     if (pendingPromotion || isFinished || (botEnabled && game.getTurn() === botSide)) return;
@@ -122,10 +148,10 @@ export function useGameSession() {
   return {
     ...ui, game, stats, replaceStats, storageWarning, maxMoves, setMaxMoves: changeMaxMoves,
     result: finishedSummary ? (finishedSummary.winner === 'WHITE' ? Team.White : finishedSummary.winner === 'BLACK' ? Team.Black : 'DRAW' as const) : termination?.result ?? ui.result,
-    trainingFeedback, botEnabled, pendingSummary, pendingPromotion,
+    trainingFeedback, botEnabled, botSide, humanSideChoice, changeHumanSide, canInteract, sessionId: session.identity.id, pendingSummary, pendingPromotion,
     botLevel: bot.level, setBotLevel: bot.changeLevel, botThinking: bot.thinking, botFallback: bot.fallback, botSearch: bot.lastSearch,
-    canUndo: history.length > 0 && !isFinished && !pendingPromotion,
-    handleNewGame, handleRematchSwapColors, handleToggleBot, handleUndoMove, handlePickSquare,
+    canUndo,
+    handleNewGame, handleRematchSwapColors, handleToggleBot, handleUndoMove, handlePickSquare, handleDrop, clearSelection,
     replaceGame, promote, cancelPromotion: () => setPendingPromotion(null),
     dismissSummary: () => setShowSummary(false),
   };

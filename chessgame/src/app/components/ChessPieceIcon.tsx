@@ -1,18 +1,23 @@
+import type { PieceStyle } from '@/application/chess/uiPreferences';
 import { PieceType, Team } from '@/domain/chess';
 
 /**
  * Original ChessGame silhouettes, drawn on a shared 64 × 64 artboard.
  * The square/button owns the accessible name; the art is decorative.
  */
-export function ChessPieceIcon({ type, team, className = '' }: {
+export function ChessPieceIcon({ type, team, className = '', style = 'classic' }: {
   type: PieceType;
   team: Team;
   className?: string;
+  style?: PieceStyle;
 }) {
   const white = team === Team.White;
-  const fill = white ? '#fff4dc' : '#252c32';
-  const outline = white ? '#352e27' : '#f4e7cc';
-  const detail = white ? '#79694f' : '#b5c1c5';
+  const palettes = {
+    classic: { white: ['#fff4dc', '#352e27', '#79694f'], black: ['#252c32', '#f4e7cc', '#b5c1c5'] },
+    porcelain: { white: ['#ffffff', '#252d3b', '#66788f'], black: ['#182a47', '#eff6ff', '#95b0da'] },
+    walnut: { white: ['#f5d6aa', '#462b20', '#926541'], black: ['#4a2520', '#f7dfb6', '#c69866'] },
+  };
+  const [fill, outline, detail] = palettes[style][white ? 'white' : 'black'];
   const shapes = {
     [PieceType.Pawn]: <>
       <circle cx="32" cy="18" r="10" />
@@ -45,7 +50,7 @@ export function ChessPieceIcon({ type, team, className = '' }: {
     </>,
   };
   return (
-    <svg className={className} data-piece={type} data-team={team} viewBox="0 0 64 64"
+    <svg className={className} data-piece={type} data-team={team} data-piece-style={style} viewBox="0 0 64 64"
       aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g fill={fill} stroke={outline} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
         {shapes[type]}

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — 0.9.1 interaction and settings
+- Add pointer drag-and-drop for mouse and touch, with a movement threshold, legal destination markers, cancellation and canonical move intents. Retain tap/click and keyboard controls.
+- Animate verified 2D moves (including castling), captured pieces and promotion; support off/fast/normal/slow and reduced-motion preferences.
+- Add a bilingual settings dialog with three board palettes and three piece colorways, persisted animation speed, optional short original non-musical sound effects (off by default) and volume.
+- Choose White, Black or random before enabling AI training; automatically orient the 2D board, retain rematch color swap and cancel obsolete workers. Do not undo the bot's opening move in isolation.
+- Add pure preference/transition tests and an optional reproducible Chromium desktop/touch smoke suite. Increase two deterministic perft/calibration test timeouts for slow hosts; assertions and search limits unchanged.
+- No new npm dependencies, storage changes to game data, engine rule changes, or formal version bump.
+
 ## [Unreleased] — 0.9.1 2D visual increment
 - Replace Unicode board pieces with six original SVG silhouettes in two team colors; reuse the artwork in promotion and branding.
 - Add three 2D board palettes (olive, classic blue-gray, wood-toned) and a localized selector with validated local preference storage and safe fallback.

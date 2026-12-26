@@ -20,3 +20,24 @@ test('keyboard navigation is bounded by visual rank and file', () => {
   expect(adjacentSquareIndex(27, 'End')).toBe(31);
   expect(adjacentSquareIndex(27, 'Enter')).toBeNull();
 });
+
+import { crossedDragThreshold, pieceTransitions } from '../boardPresentation';
+
+test('drag threshold tolerates small tap movement and includes diagonal displacement', () => {
+  expect(crossedDragThreshold({ x: 10, y: 10 }, { x: 13, y: 14 })).toBe(false);
+  expect(crossedDragThreshold({ x: 10, y: 10 }, { x: 14, y: 15 })).toBe(true);
+});
+
+test('visual snapshots detect castling, en passant, and promotion without deriving rules', () => {
+  const king = { id: 'k', square: 'e1', type: 'KING', team: 'WHITE' };
+  const rook = { id: 'r', square: 'h1', type: 'ROOK', team: 'WHITE' };
+  expect(pieceTransitions([king, rook], [{ ...king, square: 'g1' }, { ...rook, square: 'f1' }]).moved).toHaveLength(2);
+  const pawn = { id: 'p', square: 'e5', type: 'PAWN', team: 'WHITE' };
+  const victim = { id: 'v', square: 'd5', type: 'PAWN', team: 'BLACK' };
+  const ep = pieceTransitions([pawn, victim], [{ ...pawn, square: 'd6' }]);
+  expect(ep.captured).toEqual([victim]);
+  expect(ep.moved[0].after.square).toBe('d6');
+  const promotion = pieceTransitions([{ ...pawn, square: 'a7' }], [{ ...pawn, square: 'a8', type: 'QUEEN' }]);
+  expect(promotion.moved[0].promoted).toBe(true);
+  expect(promotion.captured).toEqual([]);
+});

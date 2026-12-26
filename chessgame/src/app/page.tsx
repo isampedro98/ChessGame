@@ -1,8 +1,11 @@
 'use client';
 
-import { useState, type JSX } from 'react';
+import { useEffect, useState, type JSX } from 'react';
 import dynamic from 'next/dynamic';
 import { ChessPieceIcon } from '@/app/components/ChessPieceIcon';
+import { useUiPreferences } from '@/app/hooks/useUiPreferences';
+import { useGameSound } from '@/app/hooks/useGameSound';
+import { AppearanceSettings } from '@/app/components/AppearanceSettings';
 import { useBoardTheme } from '@/app/hooks/useBoardTheme';
 import { BOARD_THEMES } from '@/application/chess/boardTheme';
 import { BoardGrid } from '@/app/components/BoardGrid';
@@ -29,27 +32,33 @@ export default function Home(): JSX.Element {
   const { t } = useTranslation();
   const [view, setView] = useState<'2d' | '3d'>('2d');
   const { theme, changeTheme, themeWarning } = useBoardTheme();
+  const { preferences, updatePreferences, preferencesWarning } = useUiPreferences();
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [cameraMode, setCameraMode] = useState<typeof cameras[number]>('player');
   const {
-    game, squares, availableDestinations, history, instruction, message, scenePieces,
+    game, squares, availableDestinations, history, instruction, message, scenePieces, sessionId, revision, canInteract,
     selectedSquareKey, currentTurn, captureDestinations, inCheckSquareKey, checkmateSquareKey,
     result, stats, replaceStats, storageWarning, maxMoves, setMaxMoves, trainingFeedback,
-    botEnabled, botLevel, setBotLevel, botThinking, botFallback, botSearch, pendingSummary, pendingPromotion, canUndo,
-    handleNewGame, handleRematchSwapColors, handleToggleBot, handleUndoMove, handlePickSquare,
+    botEnabled, botSide, humanSideChoice, changeHumanSide, botLevel, setBotLevel, botThinking, botFallback, botSearch, pendingSummary, pendingPromotion, canUndo,
+    handleNewGame, handleRematchSwapColors, handleToggleBot, handleUndoMove, handlePickSquare, handleDrop, clearSelection,
     replaceGame, promote, cancelPromotion, dismissSummary,
   } = useGameSession();
   const {
     fileInputRef, showImportModal, importError, fenInput, setFenInput, closeImport, handleImportClick,
     handleImportFile, handleImportFEN, handleExportGame, handleExportStats,
   } = useGameArchive(game, stats, replaceGame, replaceStats);
-  const last = game.moveHistory().at(-1)?.move;
+  const lastRecord = game.moveHistory().at(-1);
+  const last = lastRecord?.move;
+  const unlockSound = useGameSound({ enabled: preferences.sound, volume: preferences.volume, sessionId, revision, ply: history.length,
+    cue: result ? 'result' : inCheckSquareKey ? 'check' : lastRecord?.resolution.capturedPiece ? 'capture' : 'move' });
+  useEffect(() => { if (botEnabled) setFlipped(botSide === Team.White); }, [botEnabled, botSide, sessionId]);
   const lastMoveKeys = last ? [last.from.toKey(), last.to.toKey()] : [];
   const resultText = result === Team.White ? t('info.winner.whites')
     : result === Team.Black ? t('info.winner.blacks') : t('info.winner.draw');
 
   return (
-    <div className="min-h-dvh bg-background text-foreground">
+    <div className="min-h-dvh bg-background text-foreground" onPointerDownCapture={() => unlockSound()} onKeyDownCapture={() => unlockSound()}>
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-7">
           <div className="flex items-center gap-3">
@@ -59,6 +68,11 @@ export default function Home(): JSX.Element {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <button type="button" className="cg-button cg-button--small" onClick={() => setSettingsOpen(true)} aria-haspopup="dialog">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 3v6M16 9v6M8 15v6"/>
+              </svg>{t('settings.title')}
+            </button>
             <LanguageSwitcher />
             <span className="text-xs tabular-nums text-muted">v{appVersion}</span>
           </div>
@@ -110,7 +124,10 @@ export default function Home(): JSX.Element {
             {view === '2d' ? (
               <BoardGrid squares={squares} availableDestinations={availableDestinations} captureDestinations={captureDestinations}
                 selectedSquareKey={selectedSquareKey} inCheckSquareKey={inCheckSquareKey} checkmateSquareKey={checkmateSquareKey}
-                lastMoveKeys={lastMoveKeys} flipped={flipped} theme={theme} onPickSquare={handlePickSquare} />
+                lastMoveKeys={lastMoveKeys} flipped={flipped} theme={theme} onPickSquare={handlePickSquare}
+                onDrop={handleDrop} onCancel={clearSelection} canInteract={canInteract && !settingsOpen && !showImportModal}
+                sessionId={sessionId} revision={revision} currentTurn={currentTurn} ply={history.length}
+                pieceStyle={preferences.pieceStyle} animationSpeed={preferences.animationSpeed} />
             ) : (
               <div className="aspect-[1/1] overflow-hidden rounded-xl border border-line bg-background sm:aspect-[5/4]">
                 <SceneFallback message={t('workspace.sceneUnavailable')} action={t('workspace.return2d')} onFallback={() => setView('2d')}>
@@ -146,7 +163,8 @@ export default function Home(): JSX.Element {
             { id: 'game', label: t('workspace.game'), content: <InfoPanel trainingFeedback={trainingFeedback}
               onExportGame={handleExportGame} onImportGame={handleImportClick} onPlayBot={handleToggleBot}
               botEnabled={botEnabled} botLevel={botLevel} onBotLevelChange={setBotLevel} botThinking={botThinking}
-              botFallback={botFallback} botSearch={botSearch} finished={result !== null} /> },
+              botFallback={botFallback} botSearch={botSearch} finished={result !== null}
+              humanSideChoice={humanSideChoice} botSide={botSide} onHumanSideChange={changeHumanSide} /> },
             { id: 'history', label: t('workspace.history'), content: <HistoryPanel history={history} title={t('history.title')} emptyState={t('history.empty')} /> },
             { id: 'stats', label: t('workspace.stats'), content: <StatsPanel stats={stats} onExport={handleExportStats} /> },
             { id: 'guide', label: t('workspace.guide'), content: <RulesPanel /> },
@@ -155,6 +173,13 @@ export default function Home(): JSX.Element {
         </aside>
       </main>
       <input ref={fileInputRef} type="file" accept="application/json" onChange={handleImportFile} hidden />
+      {settingsOpen && !pendingPromotion && !showImportModal && (
+        <GameDialog title={t('settings.title')} titleId="settings-modal-title" onClose={() => setSettingsOpen(false)}>
+          <AppearanceSettings theme={theme} changeTheme={changeTheme} preferences={preferences} update={updatePreferences}
+            warning={preferencesWarning || themeWarning} unlockSound={() => unlockSound(true)} />
+          <button type="button" className="cg-button cg-button--primary mt-4 w-full" onClick={() => setSettingsOpen(false)}>{t('workspace.close')}</button>
+        </GameDialog>
+      )}
       {showImportModal && (
         <GameDialog title={t('menu.import')} titleId="import-modal-title" onClose={closeImport}>
           {importError && <p role="alert" className="mb-3 rounded-lg bg-red-950 p-3 text-sm text-red-200">{importError}</p>}
@@ -177,7 +202,7 @@ export default function Home(): JSX.Element {
         <GameDialog title={t('promotion.title')} titleId="promotion-modal-title" onClose={cancelPromotion}>
           <p className="mb-4 text-sm text-muted">{t('promotion.subtitle')}</p>
           <div className="grid grid-cols-2 gap-2">
-            {promotionTypes.map(type => <button type="button" key={type} className="cg-button" onClick={() => promote(type)}><ChessPieceIcon className="h-9 w-9 shrink-0" type={type} team={currentTurn} />{t(`piece.${type.toLowerCase()}`)}</button>)}
+            {promotionTypes.map(type => <button type="button" key={type} className="cg-button" onClick={() => promote(type)}><ChessPieceIcon className="h-9 w-9 shrink-0" type={type} team={currentTurn} style={preferences.pieceStyle} />{t(`piece.${type.toLowerCase()}`)}</button>)}
           </div>
           <button type="button" className="cg-button mt-3 w-full" onClick={cancelPromotion}>{t('promotion.cancel')}</button>
         </GameDialog>

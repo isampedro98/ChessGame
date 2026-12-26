@@ -37,7 +37,7 @@ test('tactical calibration smoke: mate and poisoned rook by level', () => {
   });
   expect(rows[2].avoidsPoisonedRook).toBe(true);
   console.log('TACTICS', JSON.stringify(rows));
-});
+}, 20_000); // Deterministic node budgets, not a wall-clock benchmark; tolerate slow CI hosts.
 
 // CHESS_CALIBRATE=quick|endgames|full npm run calibrate
 test('paired adjacent-level calibration matrix (opt-in)', () => {

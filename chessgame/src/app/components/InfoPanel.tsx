@@ -1,5 +1,7 @@
 'use client';
 
+import { HUMAN_SIDES, isHumanSide, type HumanSide } from '@/application/chess/trainingSide';
+import type { Team } from '@/domain/chess';
 import { LEVEL_IDS, DEFAULT_LEVEL, isBotLevel, type BotLevel } from '@/domain/chess-ai/levels';
 import type { SearchResult } from '@/domain/chess-ai/search';
 import { useTranslation } from '@/app/i18n/TranslationProvider';
@@ -16,20 +18,31 @@ interface InfoPanelProps {
   botFallback?: boolean;
   botSearch?: SearchResult | null;
   finished?: boolean;
+  humanSideChoice: HumanSide;
+  botSide: Team;
+  onHumanSideChange: (choice: HumanSide) => void;
 }
 
 export function InfoPanel({ trainingFeedback, onExportGame, onImportGame, onPlayBot,
   botEnabled = false, botLevel = DEFAULT_LEVEL, onBotLevelChange, botThinking = false,
-  botFallback = false, botSearch, finished = false,
+  botFallback = false, botSearch, finished = false, humanSideChoice, botSide, onHumanSideChange,
 }: InfoPanelProps) {
   const { t } = useTranslation();
   return (
     <div className="space-y-5">
       <section>
         <h3 className="mb-3 text-sm font-semibold">{t('actions.group.training')}</h3>
+        <label className="mb-3 block cg-label">
+          {t('bot.humanSide')}
+          <select className="cg-input mt-1" value={humanSideChoice} disabled={botEnabled || finished}
+            onChange={event => { if (isHumanSide(event.target.value)) onHumanSideChange(event.target.value); }}>
+            {HUMAN_SIDES.map(side => <option key={side} value={side}>{t('bot.side.' + side.toLowerCase())}</option>)}
+          </select>
+        </label>
         <button type="button" onClick={onPlayBot} aria-pressed={botEnabled} disabled={finished} className="cg-button w-full">
           {botEnabled ? t('menu.playBotOn') : t('menu.playBot')}
         </button>
+        {botEnabled && <p className="mt-2 text-xs text-muted" role="status">{t('bot.activeSide', { team: t(botSide === 'WHITE' ? 'team.black' : 'team.white') })}</p>}
         <label className="mt-3 block cg-label">
           {t('bot.level')}
           <select value={botLevel} onChange={event => { if (isBotLevel(event.target.value)) onBotLevelChange?.(event.target.value); }}

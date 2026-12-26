@@ -1,3 +1,4 @@
+import { DEFAULT_UI_PREFERENCES, isUiPreferences, type UiPreferences } from "@/application/chess/uiPreferences";
 import { DEFAULT_BOARD_THEME, isBoardTheme, type BoardTheme } from "@/application/chess/boardTheme";
 import { buildEmptyStats, coerceStats, type Stats } from '@/application/chess/statistics';
 
@@ -49,6 +50,25 @@ export function writeBoardTheme(storage: StoragePort | null, theme: BoardTheme):
     const previous = storage.getItem(BOARD_THEME_KEY);
     if (previous !== null && !isBoardTheme(previous)) return false;
     storage.setItem(BOARD_THEME_KEY, theme);
+    return true;
+  } catch { return false; }
+}
+
+const UI_PREFERENCES_KEY = 'chess.uiPreferences';
+
+export function readUiPreferences(storage: StoragePort | null): UiPreferences {
+  try {
+    const raw = storage?.getItem(UI_PREFERENCES_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    return isUiPreferences(parsed) ? parsed : { ...DEFAULT_UI_PREFERENCES };
+  } catch { return { ...DEFAULT_UI_PREFERENCES }; }
+}
+export function writeUiPreferences(storage: StoragePort | null, value: UiPreferences): boolean {
+  if (!storage || !isUiPreferences(value)) return false;
+  try {
+    const raw = storage.getItem(UI_PREFERENCES_KEY);
+    if (raw !== null && !isUiPreferences(JSON.parse(raw))) return false;
+    storage.setItem(UI_PREFERENCES_KEY, JSON.stringify(value));
     return true;
   } catch { return false; }
 }

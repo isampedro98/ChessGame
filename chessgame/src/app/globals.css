@@ -168,3 +168,18 @@ body {
 @media (min-width: 1024px) {
   .cg-board-stage { max-width: min(650px, max(380px, calc(100svh - 350px))); }
 }
+
+.cg-board-wrap { position: relative; isolation: isolate; }
+.cg-square[data-draggable="true"] { touch-action: none; cursor: grab; }
+.cg-square[data-dragging="true"] { cursor: grabbing; }
+.cg-square[data-dragging="true"] .cg-piece { opacity: .2; }
+.cg-drag-preview {
+  position: absolute; z-index: 5; transform: translate(-50%, -50%);
+  pointer-events: none; filter: drop-shadow(0 5px 5px #0006);
+}
+.cg-capture-ghost {
+  position: absolute; width: 89%; height: 89%; z-index: 2; pointer-events: none;
+  animation: cg-capture-out .2s ease-out both;
+}
+@keyframes cg-capture-out { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(.65); } }
+@media (prefers-reduced-motion: reduce) { .cg-capture-ghost { animation: none; opacity: 0; } }

@@ -247,18 +247,22 @@ export const useChessUI = (
     [applyMove, availableDestinations, candidateMoves, game, onPromotion, selection, setMessage, t],
   );
 
-  const moveFromTo = useCallback((from: Position, to: Position) => {
-    if (game.getResult() !== null) return;
+  const clearSelection = useCallback(() => { setSelection(null); setMessage(null); }, [setMessage]);
+
+  const moveFromTo = useCallback((from: Position, to: Position): boolean => {
+    if (game.getResult() !== null) return false;
     const piece = game.getBoard().getPiece(from);
-    if (!piece || piece.team !== game.getTurn()) return;
+    if (!piece || piece.team !== game.getTurn()) return false;
     const move = game.generateMovesFor(piece.id).find(candidate => candidate.to.equals(to));
-    if (!move) return;
+    if (!move) { clearSelection(); return false; }
     if (move instanceof PromotionMove && onPromotion) {
       setSelection(null);
       setMessage(null);
       onPromotion(move);
-    } else applyMove(move);
-  }, [applyMove, game, onPromotion, setMessage]);
+      return true;
+    }
+    return applyMove(move);
+  }, [applyMove, clearSelection, game, onPromotion, setMessage]);
 
   const currentTurn = game.getTurn();
   const result: GameResult = game.getResult();
@@ -310,11 +314,13 @@ export const useChessUI = (
     message,
     onSquareClick: handleSquareClick,
     moveFromTo,
+    clearSelection,
     applyMove,
     undoLastMove,
     scenePieces,
     selectedSquareKey: selection?.originKey ?? null,
     currentTurn,
+    revision: version,
     result,
     inCheckSquareKey,
     checkmateSquareKey,
