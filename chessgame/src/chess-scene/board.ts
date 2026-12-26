@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { SQUARE_SIZE, BOARD_THICKNESS, BOARD_BOTTOM_Y } from './constants';
 import { beveledSlab } from './geometries';
-import { createSquareMaterials } from './materials';
+import { createSquareMaterials, createFrameMaterial } from './materials';
 
 export const createBoard = () => {
     const group = new THREE.Group();
@@ -46,7 +46,7 @@ export const createBoard = () => {
 
     group.add(darkSquares, lightSquares);
 
-    const frameMaterial = new THREE.MeshStandardMaterial({ color: '#6b4f2a', roughness: 0.65, metalness: 0.05 });
+    const frameMaterial = createFrameMaterial();
     // The upper deck ends exactly at the underside of the untouched square meshes.
     const lower = new THREE.Mesh(beveledSlab(8.68, 8.68, BOARD_BOTTOM_Y, .09, .025), frameMaterial);
     const upper = new THREE.Mesh(beveledSlab(8.56, 8.56, BOARD_BOTTOM_Y + .09, .125, .02), frameMaterial);

@@ -94,6 +94,11 @@ The board has 64 full-size instanced squares and two underlying beveled layers; 
 
 `__tests__/builders.test.ts` exercises the actual factories, bounds, finite normals/positions and triangle budget, all 64 square indices, frame and tabletop heights. Hardware rendering and interaction verification are tracked separately.
 
+## Appearance conventions
+The alpha uses a deterministic 128×128 RGBA wood-grain DataTexture with mipmaps and sRGB color encoding. Square colors remain distinct; the frame and table are tinted using the same procedural technique. Pieces use satin physical materials. Textures are scene-local and shared only between sibling materials; cleanup disposes each map once. The lighting rig uses one directional shadow map with a board-sized frustum plus non-shadowing fill and hemisphere light. The studio environment is generated in memory.
+
+Fixed player/studio cameras fit the board frame and tallest piece envelope at the current aspect ratio; free orbit is not refitted on resize. Rendering still invalidates on changes rather than running continuously. Real GPU profiling and full device validation remain separate tasks.
+
 ## Core Concepts
 - Layered helpers keep rendering concerns (geometry, materials, lighting) independent.
 - All geometry builders are pure functions, which makes cloning and testing easier.

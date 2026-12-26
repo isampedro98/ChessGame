@@ -1,111 +1,71 @@
 import * as THREE from 'three';
 
-// Wood palette; explicit texture paths can be provided by a future asset pack.
-const WOOD_FALLBACK_LIGHT = '#e9dfcc';
-const WOOD_FALLBACK_DARK = '#8a6e55';
-
 export type SquareMaterials = {
     light: THREE.MeshPhysicalMaterial;
     dark: THREE.MeshPhysicalMaterial;
 };
 
-type WoodTexturePaths = {
-    light?: string;
-    dark?: string;
-    lightNormal?: string;
-    darkNormal?: string;
-    lightRoughness?: string;
-    darkRoughness?: string;
-};
-
-// Tries to load board textures (color + optional normal/roughness);
-// if not found, keeps solid-color fallback.
-export const createSquareMaterials = (
-    paths: WoodTexturePaths = {},
-    options: { repeat?: number; anisotropy?: number } = {}
-): SquareMaterials => {
-    const repeat = options.repeat ?? 2;
-    const anisotropy = options.anisotropy ?? 8;
-
-    const matLight = new THREE.MeshPhysicalMaterial({
-        color: WOOD_FALLBACK_LIGHT,
-        roughness: 0.55,
-        metalness: 0.0,
-        clearcoat: 0.3,
-        clearcoatRoughness: 0.4,
-    });
-    const matDark = new THREE.MeshPhysicalMaterial({
-        color: WOOD_FALLBACK_DARK,
-        roughness: 0.5,
-        metalness: 0.0,
-        clearcoat: 0.3,
-        clearcoatRoughness: 0.4,
-    });
-
-    const applyMap = (p: string | undefined, target: THREE.MeshPhysicalMaterial, kind: 'color' | 'normal' | 'roughness') => {
-        if (!p) return;
-        const loader = new THREE.TextureLoader();
-        loader.load(
-            p,
-            (tex) => {
-                if (kind === 'color') {
-                    tex.colorSpace = THREE.SRGBColorSpace;
-                }
-                tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-                tex.repeat.set(repeat, repeat);
-                tex.anisotropy = Math.max(1, Math.min(16, anisotropy));
-                if (kind === 'color') {
-                    target.map = tex;
-                    target.color.set('#ffffff');
-                } else if (kind === 'normal') {
-                    target.normalMap = tex;
-                    target.normalScale = new THREE.Vector2(0.35, 0.35);
-                } else if (kind === 'roughness') {
-                    target.roughnessMap = tex;
-                }
-                target.needsUpdate = true;
-            },
-            undefined,
-            () => { /* keep fallback gracefully */ }
-        );
-    };
-
-    try {
-        applyMap(paths.light, matLight, 'color');
-        applyMap(paths.dark, matDark, 'color');
-        applyMap(paths.lightNormal, matLight, 'normal');
-        applyMap(paths.darkNormal, matDark, 'normal');
-        applyMap(paths.lightRoughness, matLight, 'roughness');
-        applyMap(paths.darkRoughness, matDark, 'roughness');
-    } catch {
-        // Running in a non-DOM environment or textures missing: leave fallbacks
+// Original, tileable wood grain generated locally. No texture downloads or DOM APIs.
+// The muted luminance modulation leaves the two square colors easy to distinguish.
+export const createWoodGrain = (repeatX = 1, repeatY = 1) => {
+    const size = 128;
+    const data = new Uint8Array(size * size * 4);
+    for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+            const u = x / size * Math.PI * 2;
+            const v = y / size * Math.PI * 2;
+            const warp = .55 * Math.sin(v) + .21 * Math.sin(3 * v + u);
+            const grain = Math.sin(11 * u + warp) + .48 * Math.sin(23 * u + 2 * warp);
+            const fine = Math.sin(47 * u + 3 * v) * .25;
+            const value = Math.round(235 + 9 * grain + 4 * fine + 3 * Math.cos(3 * u + v));
+            const offset = (y * size + x) * 4;
+            data.set([value, value, value, 255], offset);
+        }
     }
-
-    return { light: matLight, dark: matDark };
+    const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(repeatX, repeatY);
+    texture.magFilter = THREE.LinearFilter;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.generateMipmaps = true;
+    texture.anisotropy = 4;
+    texture.needsUpdate = true;
+    return texture;
 };
 
-// Painted-ebony and boxwood-like pieces with subtle clearcoat
+export const createSquareMaterials = (): SquareMaterials => {
+    const map = createWoodGrain();
+    const common = {
+        map, metalness: 0, roughness: .48, clearcoat: .22,
+        clearcoatRoughness: .42, envMapIntensity: .35,
+    };
+    return {
+        light: new THREE.MeshPhysicalMaterial({ ...common, color: '#d3b58b' }),
+        dark: new THREE.MeshPhysicalMaterial({ ...common, color: '#795034', roughness: .53 }),
+    };
+};
+
+// Satin boxwood and polished ebony. Black is lifted slightly to retain sculpted detail.
 export const createPieceMaterial = (team: 'WHITE' | 'BLACK') =>
     new THREE.MeshPhysicalMaterial({
-        color: team === 'WHITE' ? '#e8e3d6' : '#1b1b1b',
-        metalness: 0.0,
-        roughness: team === 'WHITE' ? 0.60 : 0.45,
-        clearcoat: team === 'WHITE' ? 0.10 : 0.25,
-        clearcoatRoughness: 0.5,
-        envMapIntensity: 0.12,
+        color: team === 'WHITE' ? '#f0dfbd' : '#292728',
+        metalness: 0,
+        roughness: team === 'WHITE' ? .38 : .31,
+        clearcoat: team === 'WHITE' ? .28 : .40,
+        clearcoatRoughness: .32,
+        envMapIntensity: .4,
     });
 
-// Warm wood table
-export const tableBaseMaterial = new THREE.MeshStandardMaterial({
-    color: '#7b5a40',
-    roughness: 0.78,
-    metalness: 0.04,
-    emissive: '#2a1b10',
-    emissiveIntensity: 0.04,
+export const createFrameMaterial = () => new THREE.MeshPhysicalMaterial({
+    color: '#704629', map: createWoodGrain(.65, .28),
+    roughness: .52, metalness: 0, clearcoat: .18, envMapIntensity: .3,
 });
 
-export const tableBevelMaterial = new THREE.MeshStandardMaterial({
-    color: '#9a7a5b',
-    roughness: 0.62,
-    metalness: 0.04,
-});
+export const createTableMaterials = () => {
+    const map = createWoodGrain(.42, .22);
+    return {
+        base: new THREE.MeshStandardMaterial({ color: '#483328', map, roughness: .73, metalness: 0, envMapIntensity: .25 }),
+        apron: new THREE.MeshStandardMaterial({ color: '#65462f', map, roughness: .62, metalness: 0, envMapIntensity: .25 }),
+    };
+};

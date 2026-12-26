@@ -2,12 +2,12 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
-## 0.9.2 3D geometry (implemented in develop)
+## 0.9.2-alpha.1 3D geometry and appearance
 - Six original procedural chess models with consistent proportions, sculpted silhouettes, and hollow/cut details instead of painted marks.
 - Beveled board and tabletop layers; preserved square dimensions, picking and scene placement.
-- Factory-level geometry and mapping tests. Materials, lights, camera framing and physical/cross-browser scene validation remain next on the backlog.
+- Factory-level geometry and mapping tests; procedural wood and satin materials, studio lighting with one shadow map, aspect-aware fixed cameras and texture disposal. Full in-scene result overlay and physical/cross-browser validation remain open.
 
-## 0.9.1 2D interaction (implemented in develop)
+## 0.9.1 2D interaction (included in alpha.1)
 - Original SVG pieces, board and piece palettes; unified persisted appearance, motion and sound preferences.
 - Pointer drag with cancellation, legal move highlights, touch and keyboard parity, move/capture/promotion animation.
 - Human-side selection (White, Black or random), automatic 2D orientation for training, rematch swaps colors.
@@ -25,7 +25,7 @@ Historical specifications and completed milestones. The active, prioritized back
 - Draw corrections: initial repetition, legal en passant in repetition keys, 100-ply threshold, checkmate precedence, common material edge cases.
 - SAN/PGN and JSON replay from original FEN; version 3 JSON validates post-move state.
 - Remaining: FIDE claim vs automatic draw workflow, broader perft/fuzz suite, cross-browser verification. Session/statistics refactor and CI are implemented.
-- Version remains 0.6.2 until release checks are green.
+- At the time of the correctness pass, the package version was 0.6.2.
 
 ## 0.8.0 AI search pass (implemented)
 - Alpha-beta/iterative deepening on the in-house rule engine, positional evaluation, legal move ordering, mate-distance scores.
