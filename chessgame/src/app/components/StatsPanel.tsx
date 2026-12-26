@@ -4,25 +4,7 @@ import { useState } from 'react';
 
 import { useTranslation } from '@/app/i18n/TranslationProvider';
 
-type GameSummary = {
-  id: string;
-  moves: number;
-  capturedWhite: number;
-  capturedBlack: number;
-  winner: 'WHITE' | 'BLACK' | null;
-  startedAt: string;
-  endedAt: string | null;
-  pgn?: string;
-  finalFen?: string;
-};
-
-export type Stats = {
-  schemaVersion: number;
-  totalGames: number;
-  winsWhite: number;
-  winsBlack: number;
-  games: GameSummary[];
-};
+import type { Stats } from '@/application/chess/statistics';
 
 export function StatsPanel({ stats, onExport }: { stats: Stats; onExport: () => void }) {
   const { t } = useTranslation();
@@ -71,7 +53,7 @@ export function StatsPanel({ stats, onExport }: { stats: Stats; onExport: () => 
                     <div className="flex items-center justify-between">
                       <span className="text-slate-300">{g.startedAt.slice(0,10)} - {g.moves} {t('stats.moves')}</span>
                       <span className="text-slate-400">W:{g.capturedWhite} / B:{g.capturedBlack}</span>
-                      <span className="text-slate-200">{g.winner ?? 'DRAW'}</span>
+                      <span className="text-slate-200">{g.terminationReason === 'ABANDONED' ? t('stats.abandoned') : g.winner ?? 'DRAW'}</span>
                     </div>
                     {g.pgn ? (
                       <div className="mt-1 flex gap-1">

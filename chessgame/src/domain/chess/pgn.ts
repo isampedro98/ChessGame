@@ -161,7 +161,7 @@ export function gameToSANMoves(game: Game): string[] {
  * Builds PGN text for a finished or in-progress game.
  * Replays history from its original FEN to resolve SAN (with correct piece IDs).
  */
-export function gameToPGN(game: Game): string {
+export function gameToPGN(game: Game, result = game.getResult()): string {
   const headers: string[] = [
     '[Event "?"]',
     '[Site "?"]',
@@ -169,7 +169,7 @@ export function gameToPGN(game: Game): string {
     '[Round "?"]',
     '[White "?"]',
     '[Black "?"]',
-    `[Result "${resultToPGN(game.getResult())}"]`,
+    `[Result "${resultToPGN(result)}"]`,
   ];
   const initialFEN = game.getInitialFEN();
   if (initialFEN !== createStandardGame().toFEN()) {
@@ -189,6 +189,6 @@ export function gameToPGN(game: Game): string {
     }
     whiteTurn = !whiteTurn;
   }
-  moves.push(resultToPGN(game.getResult()));
+  moves.push(resultToPGN(result));
   return headers.join('\n') + '\n\n' + moves.join(' ') + '\n';
 }

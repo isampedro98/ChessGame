@@ -17,3 +17,10 @@
 - Keep static export compatible with GitHub Pages. Any hosting/runtime migration requires an explicit decision.
 - Keep the in-house engine; external engines may be independent test/calibration references.
 - Distinguish local training rating from official ratings and casual draw behavior from tournament rules.
+
+## Application boundaries
+- `src/application/chess/`: game serialization, session termination and statistics. Pure TypeScript; no React or direct browser access.
+- `src/infrastructure/storage/`: browser storage and downloads; inject the storage port in tests.
+- `src/app/hooks/`: React orchestration; hold session identity and translate user interactions into application operations.
+- `src/app/page.tsx`: compose the interface, no parsing of archive formats or direct localStorage access.
+- Preserve existing storage keys and migrate/validate schemas explicitly. Do not overwrite unknown or malformed persisted data.

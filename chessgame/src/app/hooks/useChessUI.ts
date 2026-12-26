@@ -30,6 +30,7 @@ export type SquareInfo = {
 };
 
 type SelectionState = {
+  game: Game;
   pieceId: string;
   originKey: string;
 };
@@ -108,9 +109,15 @@ export const useChessUI = (
   options?: { onMove?: (event: MoveEvent) => void; onPromotion?: (move: PromotionMove) => void },
 ) => {
   const [version, setVersion] = useState(0);
-  const [selection, setSelection] = useState<SelectionState | null>(null);
-  const [candidateMoves, setCandidateMoves] = useState<Move[]>([]);
-  const [message, setMessage] = useState<string | null>(null);
+  const [selectionState, setSelection] = useState<SelectionState | null>(null);
+  const selection = selectionState?.game === game ? selectionState : null;
+  const candidateMoves = useMemo(() => {
+    void version;
+    return selection ? game.generateMovesFor(selection.pieceId) : [];
+  }, [game, selection, version]);
+  const [messageState, setMessageState] = useState<{ game: Game; text: string | null } | null>(null);
+  const message = messageState?.game === game ? messageState.text : null;
+  const setMessage = useCallback((text: string | null) => setMessageState({ game, text }), [game]);
   const { t } = useTranslation();
   const onMove = options?.onMove;
   const onPromotion = options?.onPromotion;
@@ -128,24 +135,25 @@ export const useChessUI = (
         });
       try {
         game.executeMove(move);
-        setSelection(null);
-        setCandidateMoves([]);
-        setVersion((value) => value + 1);
-        setMessage(null);
-        onMove?.({
-          move,
-          boardBefore,
-          turn,
-          legalMoves,
-          moveIndex: game.moveHistory().length - 1,
-        });
-        return true;
       } catch (error) {
         setMessage(error instanceof Error ? error.message : t('board.message.invalidMove'));
         return false;
       }
+      setSelection(null);
+      setVersion((value) => value + 1);
+      setMessage(null);
+      try {
+        onMove?.({
+          move: game.moveHistory().at(-1)!.move,
+          boardBefore, turn, legalMoves,
+          moveIndex: game.moveHistory().length - 1,
+        });
+      } catch (error) {
+        console.warn('Training feedback failed after a legal move', error);
+      }
+      return true;
     },
-    [game, onMove, t],
+    [game, onMove, setMessage, t],
   );
 
   const undoLastMove = useCallback((): boolean => {
@@ -154,11 +162,11 @@ export const useChessUI = (
     }
     game.undoLastMove();
     setSelection(null);
-    setCandidateMoves([]);
+
     setVersion((value) => value + 1);
     setMessage(null);
     return true;
-  }, [game]);
+  }, [game, setMessage]);
 
   const squares = useMemo(() => buildSquares(game, version), [game, version]);
 
@@ -207,7 +215,7 @@ export const useChessUI = (
         }
         if (move instanceof PromotionMove && onPromotion) {
           setSelection(null);
-          setCandidateMoves([]);
+
           setMessage(null);
           onPromotion(move);
           return;
@@ -218,27 +226,39 @@ export const useChessUI = (
 
       if (selection && selection.originKey === key) {
         setSelection(null);
-        setCandidateMoves([]);
+
         setMessage(null);
         return;
       }
 
       if (square.piece && square.piece.belongsTo(currentTurn)) {
         const moves = game.generateMovesFor(square.piece.id);
-        setSelection({ pieceId: square.piece.id, originKey: key });
-        setCandidateMoves(moves);
+        setSelection({ game, pieceId: square.piece.id, originKey: key });
         setMessage(moves.length === 0 ? t('board.message.noLegalMoves') : null);
         return;
       }
 
       if (selection) {
         setSelection(null);
-        setCandidateMoves([]);
+
         setMessage(null);
       }
     },
-    [applyMove, availableDestinations, candidateMoves, game, onPromotion, selection, t],
+    [applyMove, availableDestinations, candidateMoves, game, onPromotion, selection, setMessage, t],
   );
+
+  const moveFromTo = useCallback((from: Position, to: Position) => {
+    if (game.getResult() !== null) return;
+    const piece = game.getBoard().getPiece(from);
+    if (!piece || piece.team !== game.getTurn()) return;
+    const move = game.generateMovesFor(piece.id).find(candidate => candidate.to.equals(to));
+    if (!move) return;
+    if (move instanceof PromotionMove && onPromotion) {
+      setSelection(null);
+      setMessage(null);
+      onPromotion(move);
+    } else applyMove(move);
+  }, [applyMove, game, onPromotion, setMessage]);
 
   const currentTurn = game.getTurn();
   const result: GameResult = game.getResult();
@@ -252,13 +272,15 @@ export const useChessUI = (
   }, [game]);
 
   const inCheckSquareKey = useMemo(() => {
+    void version;
     if (result !== null) {
       return null;
     }
     return game.isKingInCheck(currentTurn) ? findKingSquareKey(currentTurn) : null;
-  }, [currentTurn, findKingSquareKey, game, result]);
+  }, [currentTurn, findKingSquareKey, game, result, version]);
 
   const checkmateSquareKey = useMemo(() => {
+    void version;
     if (!(result === Team.White || result === Team.Black)) {
       return null;
     }
@@ -267,7 +289,7 @@ export const useChessUI = (
       return null;
     }
     return findKingSquareKey(losingTeam);
-  }, [findKingSquareKey, game, result]);
+  }, [findKingSquareKey, game, result, version]);
 
   const instruction = result
     ? result === Team.White
@@ -287,6 +309,7 @@ export const useChessUI = (
     instruction,
     message,
     onSquareClick: handleSquareClick,
+    moveFromTo,
     applyMove,
     undoLastMove,
     scenePieces,

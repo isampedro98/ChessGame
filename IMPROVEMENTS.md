@@ -9,6 +9,11 @@ Ordered by importance and ROI.
 - Remaining: FIDE claim vs automatic draw workflow, broader perft/fuzz suite, full browser/CI verification, session/statistics refactor.
 - Version remains 0.6.2 until release checks are green.
 
+## 0.7.0 architecture pass (develop)
+- Extract application archive/statistics modules and infrastructure storage; maintain a thin page and session hooks.
+- Add stable session identity and idempotent recording; log abandoned games distinctly and lock completed sessions.
+- Next: split presentation components where useful, active game persistence/recovery, automated browser testing, AI engine.
+
 ## Execution order (tackling one by one)
 
 1. ~~**Fixes** (Sec 12) - duplicate game log + rematch box buttons~~
