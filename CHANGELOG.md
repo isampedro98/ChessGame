@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — engine identity and calibration
+- Add deterministic incremental 64-bit Zobrist position hashing across ordinary moves, captures, castling, en passant and all promotions; restore on undo.
+- Index repetition counts by hash with exact FEN-position collision checks; normalize en passant to legal captures only.
+- Add tactical and paired calibration profiles with per-side completed depth, node counts, seeds and explicit unfinished outcomes.
+
 ## [Unreleased] — 0.8.0 AI candidate
 - Add in-house iterative-deepening minimax/negamax with alpha-beta pruning, move ordering, mate-distance and positional evaluation.
 - Run AI search in a cancelable Web Worker with time/node/depth budgets and lightweight fallback.

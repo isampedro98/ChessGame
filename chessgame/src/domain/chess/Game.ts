@@ -7,6 +7,7 @@ import { Position } from './core/Position';
 import { CastleMove } from './moves/CastleMove';
 import { EnPassantMove } from './moves/EnPassantMove';
 import { PromotionMove } from './moves/PromotionMove';
+import { hashPosition, pieceHash, stateHash } from './zobrist';
 
 /** Half-moves (plies) since last capture or pawn move; used for 50-move rule. */
 const FIFTY_MOVE_THRESHOLD = 100;
@@ -37,7 +38,9 @@ export class Game {
   private enPassantTarget: Position | null;
   private fullMoveNumber: number;
   private readonly initialFEN: string;
-  private readonly positionKeys: string[] = [];
+  private readonly positions: { hash: bigint; exact: string; legalEp: Position | null }[] = [];
+  // Exact identity within a hash bucket prevents a Zobrist collision from drawing a game.
+  private readonly repetitions = new Map<bigint, Map<string, number>>();
   private readonly stateStack: {
     halfMove: number;
     fullMove: number;
@@ -53,7 +56,8 @@ export class Game {
     this.enPassantTarget = options?.enPassantTarget ?? null;
     this.castlingRights = options?.castlingRights ?? this.inferCastlingRights();
     this.initialFEN = this.toFEN();
-    this.positionKeys.push(this.getPositionKey());
+    const legalEp = this.getLegalEnPassantTarget();
+    this.recordPosition(hashPosition(this.board, this.turn, this.castlingRights, legalEp), legalEp);
   }
 
   getInitialFEN(): string {
@@ -188,8 +192,7 @@ export class Game {
       (nonKings[0].getPosition().row + nonKings[0].getPosition().column) % 2);
   }
 
-  private getPositionKey(): string {
-    const [placement, turn, castling] = this.toFEN().split(' ');
+  private getLegalEnPassantTarget(): Position | null {
     // An EP target distinguishes positions only when a legal capture exists.
     const canCapture = this.enPassantTarget !== null && this.board.getPiecesByTeam(this.turn)
       .some((piece) => this.enPassantMovesFor(piece).some((move) => {
@@ -197,12 +200,42 @@ export class Game {
         move.execute(clone);
         return !this.isInCheck(clone, this.turn);
       }));
-    return `${placement} ${turn} ${castling} ${canCapture ? this.enPassantTarget!.toAlgebraic() : '-'}`;
+    return canCapture ? this.enPassantTarget : null;
+  }
+
+  /** Position identity excludes clocks, but includes legal EP and castling rights. */
+  getZobristHash(): bigint {
+    return this.positions[this.positions.length - 1].hash;
+  }
+
+  getRepetitionCount(): number {
+    const { hash, exact } = this.positions[this.positions.length - 1];
+    return this.repetitions.get(hash)?.get(exact) ?? 0;
+  }
+
+  private recordPosition(hash: bigint, legalEp: Position | null): void {
+    const [placement, turn, castling] = this.toFEN().split(' ');
+    const exact = `${placement} ${turn} ${castling} ${legalEp?.toAlgebraic() ?? '-'}`;
+    let bucket = this.repetitions.get(hash);
+    if (!bucket) {
+      bucket = new Map();
+      this.repetitions.set(hash, bucket);
+    }
+    bucket.set(exact, (bucket.get(exact) ?? 0) + 1);
+    this.positions.push({ hash, exact, legalEp });
+  }
+
+  private forgetPosition(): void {
+    const { hash, exact } = this.positions.pop()!;
+    const bucket = this.repetitions.get(hash)!;
+    const count = bucket.get(exact)!;
+    if (count === 1) bucket.delete(exact);
+    else bucket.set(exact, count - 1);
+    if (bucket.size === 0) this.repetitions.delete(hash);
   }
 
   private hasThreefoldRepetition(): boolean {
-    const current = this.getPositionKey();
-    return this.positionKeys.filter((key) => key === current).length >= 3;
+    return this.getRepetitionCount() >= 3;
   }
 
   private hasFiftyMoveDraw(): boolean {
@@ -330,6 +363,17 @@ export class Game {
       castling: this.castlingRights,
       enPassant: this.enPassantTarget,
     };
+    // Only these squares can change; use the canonical move, not caller metadata.
+    const affected = [legal.from, legal.to];
+    if (legal instanceof CastleMove) {
+      const short = legal.to.column > legal.from.column;
+      affected.push(Position.fromCoordinates(legal.from.row, short ? 7 : 0),
+        Position.fromCoordinates(legal.from.row, short ? 5 : 3));
+    }
+    if (legal instanceof EnPassantMove) affected.push(Position.fromCoordinates(legal.from.row, legal.to.column));
+    const previous = this.positions[this.positions.length - 1];
+    let hash = previous.hash ^ stateHash(this.turn, this.castlingRights, previous.legalEp);
+    for (const square of affected) hash ^= pieceHash(this.board.getPiece(square));
     const captured = this.board.getPiece(legal.to);
     const resolution = legal.execute(this.board);
     let rights = this.castlingRights;
@@ -350,7 +394,9 @@ export class Game {
     if (this.turn === Team.Black) this.fullMoveNumber += 1;
     this.turn = oppositeTeam(this.turn);
     this.halfMovesWithoutCaptureOrPawn = resolution.capturedPiece || wasPawn ? 0 : before.halfMove + 1;
-    this.positionKeys.push(this.getPositionKey());
+    const legalEp = this.getLegalEnPassantTarget();
+    for (const square of affected) hash ^= pieceHash(this.board.getPiece(square));
+    this.recordPosition(hash ^ stateHash(this.turn, this.castlingRights, legalEp), legalEp);
   }
 
   undoLastMove(): void {
@@ -358,7 +404,7 @@ export class Game {
     const before = this.stateStack.pop();
     if (!record || !before) return;
     record.move.revert(this.board, record.resolution);
-    this.positionKeys.pop();
+    this.forgetPosition();
     this.halfMovesWithoutCaptureOrPawn = before.halfMove;
     this.fullMoveNumber = before.fullMove;
     this.castlingRights = before.castling;
