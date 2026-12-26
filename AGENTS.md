@@ -1,0 +1,19 @@
+# ChessGame development conventions
+
+## Workflow
+- Develop and review changes on `develop` or a feature branch; keep `main` deployable.
+- Run `npm ci --include=optional`, `npm run lint`, `npm test`, and `npm run build` from `chessgame/` before merging.
+- Add regression tests for every domain bug. Maintain perft counts and exact FEN round-trips, including undo.
+- Keep CHANGELOG and IMPROVEMENTS aligned with tested behavior; never mark a task complete merely because code exists.
+- Update package.json and package-lock.json together when cutting a release. Do not release from an unverified build.
+
+## Architecture
+- The TypeScript domain is the source of truth. Do not import React, browser APIs, storage or Three.js into it.
+- Validate move intents in the domain and execute canonical legal moves; UI restrictions are not validation.
+- Preserve all position state: turn, castling rights, en passant, half/full move counters and repetition history.
+- Keep SAN/PGN and FEN serialization independent of the UI. Never use a hard-coded starting board for replay.
+- Separate session, persistence and AI responsibilities from presentation; prefer incremental refactoring with tests over rewrites.
+- Rendering must not change chess coordinates or rules; board orientation is purely presentation.
+- Keep static export compatible with GitHub Pages. Any hosting/runtime migration requires an explicit decision.
+- Keep the in-house engine; external engines may be independent test/calibration references.
+- Distinguish local training rating from official ratings and casual draw behavior from tournament rules.

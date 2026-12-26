@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — 0.6.3 candidate
+- Validate move intents against legal moves; disallow king captures and generate all promotion targets.
+- Preserve the six FEN fields, castling rights, en passant and repetition history across moves and undo.
+- Correct the 50-move threshold (100 plies), count the initial position, and give checkmate precedence.
+- Correct common insufficient-material false positives.
+- Replay SAN/PGN from the original FEN with correct move numbers and result markers.
+- Game JSON schema 3 carries the starting FEN; legacy schema 1/2 move replay remains supported for legal moves.
+- Add regression and perft tests, develop/PR CI, and repository agent conventions.
+- Casual mode still automatically accepts claimable draws. Tournament draw claims and clocks remain future work.
+
 ## [0.6.2] - 2026-03-01
 ### Changes
 - Move history now renders SAN notation (human-readable) instead of raw coordinate descriptions.

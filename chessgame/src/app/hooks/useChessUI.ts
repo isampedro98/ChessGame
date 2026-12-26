@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useCallback, useMemo, useState } from 'react';
 
@@ -117,6 +117,7 @@ export const useChessUI = (
 
   const applyMove = useCallback(
     (move: Move): boolean => {
+      if (game.getResult() !== null) return false;
       const turn = game.getTurn();
       const boardBefore = game.getBoard().clone();
       const legalMoves: Move[] = [];
@@ -188,6 +189,7 @@ export const useChessUI = (
 
   const handleSquareClick = useCallback(
     (square: SquareInfo) => {
+      if (game.getResult() !== null) return;
       // Si hay ganador, ignoramos más clicks
       const board = game.getBoard();
       const whiteHasKing = board.getPiecesByTeam(Team.White).some((p) => p.type === PieceType.King);

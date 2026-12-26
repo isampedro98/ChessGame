@@ -6,6 +6,7 @@ import { Position } from './core/Position';
 import { Team } from './core/Team';
 import type { Game } from './Game';
 import { createStandardGame } from './factories/createStandardGame';
+import { createGameFromFEN } from './fromFEN';
 import { CastleMove } from './moves/CastleMove';
 import { EnPassantMove } from './moves/EnPassantMove';
 import { PromotionMove } from './moves/PromotionMove';
@@ -32,6 +33,7 @@ export function moveToSAN(
   isCheck: boolean,
   isCheckmate: boolean,
   promotionPiece?: PieceType,
+  legalAlternatives?: readonly Move[],
 ): string {
   const to = move.to.toAlgebraic().toLowerCase();
   const capture = board.getPiece(move.to) != null;
@@ -51,28 +53,21 @@ export function moveToSAN(
       return base + '=' + promo + (isCheckmate ? '#' : isCheck ? '+' : '');
     }
     if (move instanceof EnPassantMove) {
-      return `${fromFile}x${to} e.p.` + (isCheckmate ? '#' : isCheck ? '+' : '');
+      return `${fromFile}x${to}` + (isCheckmate ? '#' : isCheck ? '+' : '');
     }
     return base + (isCheckmate ? '#' : isCheck ? '+' : '');
   }
 
   const letter = PIECE_SAN[piece.type];
-  const samePieces = board.getPiecesByTeam(piece.team).filter((p) => p.type === piece.type && p.id !== piece.id);
+  const alternatives = board.getPiecesByTeam(piece.team).filter((p) =>
+    p.type === piece.type && p.id !== piece.id &&
+    (legalAlternatives ?? p.generateMoves(board)).some((m) => m.pieceId === p.id && m.to.equals(move.to)));
   let disambiguator = '';
-  for (const other of samePieces) {
-    const moves = other.generateMoves(board);
-    if (moves.some((m) => m.to.equals(move.to))) {
-      if (other.getPosition().column !== piece.getPosition().column && other.getPosition().row !== piece.getPosition().row) {
-        disambiguator = move.from.toAlgebraic().toLowerCase();
-        break;
-      }
-      if (other.getPosition().column !== piece.getPosition().column) {
-        disambiguator = move.from.toAlgebraic().toLowerCase()[0];
-        break;
-      }
-      disambiguator = move.from.toAlgebraic().toLowerCase()[1];
-      break;
-    }
+  const from = move.from.toAlgebraic();
+  if (alternatives.length > 0) {
+    if (alternatives.every((p) => p.getPosition().column !== piece.getPosition().column)) disambiguator = from[0];
+    else if (alternatives.every((p) => p.getPosition().row !== piece.getPosition().row)) disambiguator = from[1];
+    else disambiguator = from;
   }
   const captureStr = capture ? 'x' : '';
   return letter + disambiguator + captureStr + to + (isCheckmate ? '#' : isCheck ? '+' : '');
@@ -82,7 +77,7 @@ export function moveToSAN(
 export function resultToPGN(result: Team | 'DRAW' | null): string {
   if (result === Team.White) return '1-0';
   if (result === Team.Black) return '0-1';
-  return '1/2-1/2';
+  return result === 'DRAW' ? '1/2-1/2' : '*';
 }
 
 /** Builds a Move executable on the given board from a move record (same from/to/type, board’s piece IDs). */
@@ -128,7 +123,7 @@ export function gameToSANMoves(game: Game): string[] {
     return [];
   }
 
-  const temp = createStandardGame() as Game;
+  const temp = createGameFromFEN(game.getInitialFEN());
   const sanMoves: string[] = [];
 
   for (const record of history) {
@@ -146,13 +141,17 @@ export function gameToSANMoves(game: Game): string[] {
       continue;
     }
     const pieceSnapshot = piece.clone();
+    const legalAlternatives = temp.getBoard().getPiecesByTeam(temp.getTurn()).flatMap((p) => temp.generateMovesFor(p.id));
 
     const promotionPiece = record.resolution.promotedPiece?.type;
-    temp.executeMove(move);
+    try { temp.executeMove(move); } catch {
+      sanMoves.push(lanFallback(record.move));
+      continue;
+    }
     const isCheck = temp.isKingInCheck(temp.getTurn());
     const result = temp.getResult();
     const isCheckmate = result === Team.White || result === Team.Black;
-    sanMoves.push(moveToSAN(boardSnapshot, move, pieceSnapshot, isCheck, isCheckmate, promotionPiece));
+    sanMoves.push(moveToSAN(boardSnapshot, move, pieceSnapshot, isCheck, isCheckmate, promotionPiece, legalAlternatives));
   }
 
   return sanMoves;
@@ -160,7 +159,7 @@ export function gameToSANMoves(game: Game): string[] {
 
 /**
  * Builds PGN text for a finished or in-progress game.
- * Replays history on a fresh game to resolve SAN (with correct piece IDs).
+ * Replays history from its original FEN to resolve SAN (with correct piece IDs).
  */
 export function gameToPGN(game: Game): string {
   const headers: string[] = [
@@ -172,23 +171,24 @@ export function gameToPGN(game: Game): string {
     '[Black "?"]',
     `[Result "${resultToPGN(game.getResult())}"]`,
   ];
-  const sanMoves = gameToSANMoves(game);
-  if (sanMoves.length === 0) {
-    return headers.join('\n') + '\n\n';
+  const initialFEN = game.getInitialFEN();
+  if (initialFEN !== createStandardGame().toFEN()) {
+    headers.push('[SetUp "1"]', `[FEN "${initialFEN}"]`);
   }
-
+  const sanMoves = gameToSANMoves(game);
   const moves: string[] = [];
-  let fullMoveNumber = 1;
-  for (let index = 0; index < sanMoves.length; index += 1) {
-    const san = sanMoves[index];
-    const whiteTurn = index % 2 === 0;
-    if (whiteTurn) {
-      moves.push(`${fullMoveNumber}. ${san}`);
-    } else {
-      moves[moves.length - 1] += ` ${san}`;
+  const [, activeColor, , , , fullMove] = initialFEN.split(' ');
+  let fullMoveNumber = Number(fullMove);
+  let whiteTurn = activeColor === 'w';
+  for (const san of sanMoves) {
+    if (whiteTurn) moves.push(`${fullMoveNumber}. ${san}`);
+    else {
+      if (moves.length === 0) moves.push(`${fullMoveNumber}... ${san}`);
+      else moves[moves.length - 1] += ` ${san}`;
       fullMoveNumber += 1;
     }
+    whiteTurn = !whiteTurn;
   }
-  const moveText = moves.join(' ');
-  return headers.join('\n') + '\n\n' + moveText + '\n';
+  moves.push(resultToPGN(game.getResult()));
+  return headers.join('\n') + '\n\n' + moves.join(' ') + '\n';
 }

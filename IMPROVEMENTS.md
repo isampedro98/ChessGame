@@ -2,6 +2,13 @@
 
 Ordered by importance and ROI.
 
+## 0.6.3 correctness pass (develop)
+- Engine integrity: canonical legal moves, full FEN state/undo, all promotion choices, king-capture prevention.
+- Draw corrections: initial repetition, legal en passant in repetition keys, 100-ply threshold, checkmate precedence, common material edge cases.
+- SAN/PGN and JSON replay from original FEN; version 3 JSON validates post-move state.
+- Remaining: FIDE claim vs automatic draw workflow, broader perft/fuzz suite, full browser/CI verification, session/statistics refactor.
+- Version remains 0.6.2 until release checks are green.
+
 ## Execution order (tackling one by one)
 
 1. ~~**Fixes** (Sec 12) - duplicate game log + rematch box buttons~~
@@ -36,7 +43,7 @@ Ordered by importance and ROI.
 ## 4) ~~Draw rules: threefold repetition + 50-move rule~~ (done)
 - ~~Core chess rules for correctness.~~
 - ~~Domain: position key (board + turn + castling + ep), `positionKeys[]` for threefold; `halfMovesWithoutCaptureOrPawn` for 50-move; both checked in `getResult()`.~~
-- ~~Max moves select: added option "50 (professional max)" in InfoPanel.~~
+- The configurable move cap is a casual feature, not the FIDE 50-move rule.
 
 ## 5) ~~Legal move edge cases~~ (done)
 - ~~Pins, discovered checks, and double checks are covered by explicit tests.~~
