@@ -18,6 +18,10 @@ import {
 	createPieceMaterial,
 	positionPiece,
 	applyStudioEnvironment,
+  fitBoardCamera,
+  boardCameraTarget,
+  disposeSceneMaterials,
+  type FixedCameraMode,
 	SQUARE_SIZE,
 	BOARD_TOP_Y,
 } from '@/chess-scene';
@@ -52,9 +56,6 @@ const factoryByType: Record<PieceType, (m: THREE.Material) => THREE.Object3D> =
 		[PieceType.King]: createKing,
 	};
 
-const STUDIO_CAMERA = { x: 7.5, y: 10.5, z: 9.5 };
-const PLAYER_CAMERA = { x: 0, y: 8, z: 8 };
-
 export default function ChessScene({
   initialPieces,
   currentTurn,
@@ -71,6 +72,7 @@ export default function ChessScene({
   const invalidateRef = useRef<(() => void) | null>(null);
 	const sceneRef = useRef<THREE.Scene | null>(null);
 	const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const fixedCameraRef = useRef<{ mode: FixedCameraMode; team: Team } | null>(null);
 	const piecesRef = useRef<Map<string, THREE.Object3D>>(new Map());
 	const controlsRef = useRef<OrbitControls | null>(null);
 	const materialsRef = useRef<Map<'WHITE' | 'BLACK', THREE.Material> | null>(null);
@@ -115,7 +117,7 @@ export default function ChessScene({
 
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
-    controls.target.set(0, 0.3, 0);
+    controls.target.copy(boardCameraTarget());
     controls.update();
     controls.addEventListener('start', () => (isOrbitingRef.current = true));
     controls.addEventListener('end', () => (isOrbitingRef.current = false));
@@ -131,7 +133,13 @@ export default function ChessScene({
 			if (clientWidth === 0 || clientHeight === 0) return;
       rendererRef.current.setSize(clientWidth, clientHeight, false);
 			cameraRef.current.aspect = clientWidth / clientHeight;
-			cameraRef.current.updateProjectionMatrix();
+			const fixed = fixedCameraRef.current;
+      if (fixed) {
+        fitBoardCamera(cameraRef.current, fixed.mode, fixed.team);
+        controlsRef.current?.update();
+      } else {
+        cameraRef.current.updateProjectionMatrix();
+      }
       invalidateRef.current?.();
 		};
 
@@ -237,7 +245,8 @@ export default function ChessScene({
       });
       materialsRef.current?.forEach(material => materials.add(material));
       geometries.forEach(geometry => geometry.dispose());
-      materials.forEach(material => material.dispose());
+      disposeSceneMaterials(materials);
+      dirLight.shadow.dispose();
       disposeEnvironment();
       current.clear();
       currentAnimations.clear();
@@ -261,18 +270,13 @@ export default function ChessScene({
     controls.enableRotate = isFree;
     controls.enableZoom = isFree;
     controls.enablePan = isFree;
-    if (isFree) {
+    if (cameraMode === 'free') {
+      fixedCameraRef.current = null;
       return;
     }
-    const preset = cameraMode === 'studio' ? STUDIO_CAMERA : PLAYER_CAMERA;
-    // Vista correcta: Blancas miran desde z negativo; Negras desde z positivo
-    if (currentTurn === Team.White) {
-      camera.position.set(preset.x, preset.y, -preset.z);
-    } else {
-      camera.position.set(-preset.x, preset.y, preset.z);
-    }
-    camera.lookAt(0, 0, 0);
-    controls.target.set(0, 0.3, 0);
+    fixedCameraRef.current = { mode: cameraMode, team: currentTurn };
+    fitBoardCamera(camera, cameraMode, currentTurn);
+    controls.target.copy(boardCameraTarget());
     controls.update();
     invalidateRef.current?.();
   }, [cameraMode, currentTurn]);
@@ -354,6 +358,10 @@ export default function ChessScene({
 			if (!obj) {
 				const make = factoryByType[p.type] ?? createPawn;
 				obj = make(material);
+        // Show the carved knight in profile, angled toward the opposing ranks.
+        if (p.type === PieceType.Knight) {
+          obj.rotation.y = p.team === 'WHITE' ? -Math.PI / 4 : 3 * Math.PI / 4;
+        }
 				obj.name = p.id;
         obj.userData = { ...(obj.userData ?? {}), pieceType: p.type, team: p.team };
 				scene.add(obj);

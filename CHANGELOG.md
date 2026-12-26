@@ -2,7 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased] — 0.9.1 interaction and settings
+## [0.9.2-alpha.1] — 2026-12-26
+### 3D appearance
+- Add original deterministic tileable wood grain to squares, frame and table; tune satin boxwood and ebony physical materials without external textures or dependencies.
+- Use a warm shadow-casting key, cool back/fill, hemisphere light, ACES exposure and a local PMREM environment; use one 2048px soft shadow map covering the board.
+- Fit fixed player and studio camera presets to board and piece bounds on initialization, turn changes and resize; preserve free orbit and square picking.
+- Dispose shared texture maps and the shadow render target with the scene. Add material, shadow-frustum and multi-aspect camera regression tests.
+- Set package and lockfile version to 0.9.2-alpha.1 (includes prior unreleased engine, 2D and geometry increments). GFX-03 and GFX-04, including real-device validation, remain open.
+
+### 0.9.2 geometry increment
+- Rebuild all six original 3D pieces with consistent turned bases, explicit square-relative dimensions, a carved knight, notched bishop, hollow crenellated rook, sculpted queen crown and king cross.
+- Refine board and table with layered beveled solids; retain 64 instanced squares, their sizes, colors, picking indices and exact placement.
+- Test the actual model factories for dimensions, finite buffers, shadow flags, triangle budgets and independent geometry ownership; verify all 64 instance mappings and board/table bounds.
+- Preserve existing lighting, materials, camera presets, animation, domain rules and dependencies. Full in-game visual/physical hardware verification remains GFX-04; no formal version bump.
+
+### 0.9.1 interaction and settings
 - Add pointer drag-and-drop for mouse and touch, with a movement threshold, legal destination markers, cancellation and canonical move intents. Retain tap/click and keyboard controls.
 - Animate verified 2D moves (including castling), captured pieces and promotion; support off/fast/normal/slow and reduced-motion preferences.
 - Add a bilingual settings dialog with three board palettes and three piece colorways, persisted animation speed, optional short original non-musical sound effects (off by default) and volume.
@@ -10,12 +24,12 @@ All notable changes to this project will be documented in this file.
 - Add pure preference/transition tests and an optional reproducible Chromium desktop/touch smoke suite. Increase two deterministic perft/calibration test timeouts for slow hosts; assertions and search limits unchanged.
 - No new npm dependencies, storage changes to game data, engine rule changes, or formal version bump.
 
-## [Unreleased] — 0.9.1 2D visual increment
+### 0.9.1 2D visual increment
 - Replace Unicode board pieces with six original SVG silhouettes in two team colors; reuse the artwork in promotion and branding.
 - Add three 2D board palettes (olive, classic blue-gray, wood-toned) and a localized selector with validated local preference storage and safe fallback.
 - Preserve square coordinates, keyboard and pointer interaction, game/session state and existing 3D models. No new dependencies or formal version bump.
 
-## [Unreleased] — 0.9.0 UI candidate
+### 0.9.0 UI candidate
 - Consolidate remaining work and graphical roadmap in [TODOs.md](TODOs.md); preserve original improvement specifications.
 - Replace the development-oriented layout with a responsive chess workspace and shared charcoal/olive design tokens.
 - Make the 2D board playable via click/touch and keyboard, with orientation toggle, legal/capture indicators, last move and check highlights.
@@ -24,27 +38,27 @@ All notable changes to this project will be documented in this file.
 - Translate user-facing controls, native import/promotion dialogs and result messages in English and Spanish; remove external typeface requests.
 - Correct display-only board color parity (a1 dark). No changes to the chess rules, AI search, or archive schema.
 
-## [Unreleased] — engine identity and calibration
+### engine identity and calibration
 - Add deterministic incremental 64-bit Zobrist position hashing across ordinary moves, captures, castling, en passant and all promotions; restore on undo.
 - Index repetition counts by hash with exact FEN-position collision checks; normalize en passant to legal captures only.
 - Add tactical and paired calibration profiles with per-side completed depth, node counts, seeds and explicit unfinished outcomes.
 - Remediate npm audit findings: patched Next 15, updated Vitest/Vite and Tailwind, scoped PostCSS override; move CI to Node 24 and gate on high/critical advisories.
 
-## [Unreleased] — 0.8.0 AI candidate
+### 0.8.0 AI candidate
 - Add in-house iterative-deepening minimax/negamax with alpha-beta pruning, move ordering, mate-distance and positional evaluation.
 - Run AI search in a cancelable Web Worker with time/node/depth budgets and lightweight fallback.
 - Add five relative difficulty presets and persist the chosen level; expose search depth, nodes and elapsed time.
 - Preserve FEN and move history across the worker boundary, validate all returned intents and reject stale work.
 - Add tactical, resource-budget and calibration regression tests. Relative strength remains uncalibrated; no Elo claims.
 
-## [Unreleased] — 0.7.0 architecture candidate
+### 0.7.0 architecture candidate
 - Extract gameplay session, training feedback, archive handling and local statistics from the Next.js page into focused hooks.
 - Introduce pure application modules for archives, termination and idempotent statistics, and an injectable browser storage adapter.
 - Game archive validation is atomic; v3 replay validates every position, while legal legacy archives remain readable.
 - Preserve completed sessions after dismissing their summary, distinguish abandoned sessions and move-limit draws, and clear stale selection on game replacement.
 - Add application and storage regression tests. Frontend layout and public hosting remain unchanged.
 
-## [Unreleased] — 0.6.3 candidate
+### 0.6.3 candidate
 - Validate move intents against legal moves; disallow king captures and generate all promotion targets.
 - Preserve the six FEN fields, castling rights, en passant and repetition history across moves and undo.
 - Correct the 50-move threshold (100 plies), count the initial position, and give checkmate precedence.

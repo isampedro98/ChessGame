@@ -1,10 +1,10 @@
 # ChessGame — TODOs and release roadmap
 
-Single active backlog, consolidated on 2026-12-26. See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the original detailed specifications and [CHANGELOG.md](CHANGELOG.md) for completed work. Milestone numbers are planning targets, not released package versions. Keep the current static GitHub Pages deployment and in-house chess engine unless a separate architecture decision changes them.
+Single active backlog, consolidated on 2026-12-26. See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the original detailed specifications and [CHANGELOG.md](CHANGELOG.md) for completed work. Milestone numbers are planning targets; the current package pre-release is 0.9.2-alpha.1. Keep the current static GitHub Pages deployment and in-house chess engine unless a separate architecture decision changes them.
 
 Check items only after implementation and relevant verification. Priorities within each milestone may change based on measured results.
 
-## 0.9.1 — 2D interaction and personalisation (implemented in develop)
+## 0.9.1 — 2D interaction and personalisation (included in 0.9.2-alpha.1)
 
 - [x] UI-01: Original, scalable vector piece set covering all six types and both colours; replace platform-dependent Unicode glyphs. Check recognisability and contrast at phone sizes.
 - [x] UI-02: Pointer drag-and-drop for mouse and touch alongside existing click/tap and keyboard interaction. Validate every completed move through the same domain move-intent path; handle cancelled/illegal drops, flipped boards, promotion and bot turns.
@@ -14,12 +14,12 @@ Check items only after implementation and relevant verification. Priorities with
 - [x] UI-06: Choose human side versus AI (white, black, random); retain rematch and safe worker cancellation (original improvement #16).
 - [x] UI-07: Automated browser regression tests for the above, including touch, keyboard, flip, import, undo and invalid moves. Reproducible optional Chromium desktop/emulated mobile suite in `chessgame/scripts/ui_smoke.py`; default CI integration and physical/cross-browser testing remain under ENG-01/PERF-04.
 
-## 0.9.2 — 3D visual redesign (next)
+## 0.9.2 — 3D visual redesign (alpha.1: GFX-01 and GFX-02)
 
-- [ ] GFX-01: Rework original piece geometry, silhouettes, proportional scale and board/table assets; maintain correct square mapping.
-- [ ] GFX-02: Improve materials, textures, lighting, shadows and camera framing. Use bundled/licensed assets only, no missing-resource requests.
+- [x] GFX-01: Rework original piece geometry, silhouettes, proportional scale and board/table assets; maintain correct square mapping. Six procedural models with dimension/buffer/triangle tests, exact 64-square mapping and board/table alignment; full scene/device validation remains GFX-04.
+- [x] GFX-02: Improve materials, textures, lighting, shadows and camera framing. Original deterministic procedural grain, tuned physical materials, one shadow pass, aspect-aware camera fitting and resource cleanup; real-device validation remains GFX-04.
 - [ ] GFX-03: In-scene result overlay and quick actions for new game, rematch and keep viewing (original #18); accessible and consistent with the shared session result.
-- [ ] GFX-04: Verify complete 3D appearance, selection, animations and camera modes on real hardware; the previous software-rendered screenshot timed out.
+- [ ] GFX-04: Verify complete 3D appearance, selection, animations and camera modes on real hardware; isolated software previews do not replace real-device gameplay checks.
 
 ## 0.9.3 — Graphics performance, options and compatibility
 
