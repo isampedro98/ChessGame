@@ -32,3 +32,15 @@ describe('lighting builder', () => {
     expect(warmLight).toBeInstanceOf(THREE.SpotLight);
   });
 });
+
+describe('board presentation', () => {
+  test('a1 is dark and h1 light, with 32 squares of each color', async () => {
+    const { createBoard } = await import('@/chess-scene/board');
+    const board = createBoard();
+    const [dark, light] = board.children;
+    expect(dark.userData.instanceToCell).toHaveLength(32);
+    expect(light.userData.instanceToCell).toHaveLength(32);
+    expect(dark.userData.instanceToCell).toContainEqual({ row: 0, col: 0 });
+    expect(light.userData.instanceToCell).toContainEqual({ row: 0, col: 7 });
+  });
+});

@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 import { fallbackLocale, translations, type Locale } from './translations';
 
@@ -25,6 +25,8 @@ const format = (template: string, params?: TranslationParams) => {
 
 export const TranslationProvider = ({ children }: { children: React.ReactNode }) => {
   const [locale, setLocale] = useState<Locale>(() => fallbackLocale);
+
+  useEffect(() => { document.documentElement.lang = locale; }, [locale]);
 
   const value = useMemo<TranslationContextValue>(() => {
     const dictionary = translations[locale] ?? translations[fallbackLocale];

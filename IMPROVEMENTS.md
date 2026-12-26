@@ -1,25 +1,32 @@
 # Improvements (Prioritized)
 
-Ordered by importance and ROI.
+Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
-## 0.6.3 correctness pass (develop)
+## 0.9.0 UI candidate (implemented)
+- Shared design system and board-first responsive workspace.
+- Playable 2D by click/touch and keyboard; flip, legal/capture/last-move highlights, a1 dark, same domain intents as 3D.
+- Lazy 3D view with resize handling, render invalidation and cleanup. Existing geometry/material design remains; absent texture paths no longer produce speculative requests.
+- Localized controls, tabs and dialogs, readable statistics, SAN history and guide.
+- Next: drag-to-move in 2D, distinct 3D asset/material/lighting pass with quality presets, historical evaluation data and charts, automated cross-browser/device regression suite.
+
+## 0.6.3 correctness pass (implemented)
 - Engine integrity: canonical legal moves, full FEN state/undo, all promotion choices, king-capture prevention.
 - Draw corrections: initial repetition, legal en passant in repetition keys, 100-ply threshold, checkmate precedence, common material edge cases.
 - SAN/PGN and JSON replay from original FEN; version 3 JSON validates post-move state.
-- Remaining: FIDE claim vs automatic draw workflow, broader perft/fuzz suite, full browser/CI verification, session/statistics refactor.
+- Remaining: FIDE claim vs automatic draw workflow, broader perft/fuzz suite, cross-browser verification. Session/statistics refactor and CI are implemented.
 - Version remains 0.6.2 until release checks are green.
 
-## 0.8.0 AI search pass (develop)
+## 0.8.0 AI search pass (implemented)
 - Alpha-beta/iterative deepening on the in-house rule engine, positional evaluation, legal move ordering, mate-distance scores.
 - Five relative levels, persisted preference, worker isolation/cancellation, time and node budgets, legal fallback.
 - Incremental deterministic 64-bit Zobrist keys, exact collision-safe repetition counts and parity/undo tests.
 - Tactical smoke and deterministic color-swapped calibration profiles; report unfinished games separately and completed depths by level.
 - Remaining: statistically useful completed-game calibration, quiescence search, repetition/history-aware transposition table, search-driven coaching/hints and browser interaction tests.
 
-## 0.7.0 architecture pass (develop)
+## 0.7.0 architecture pass (implemented)
 - Extract application archive/statistics modules and infrastructure storage; maintain a thin page and session hooks.
 - Add stable session identity and idempotent recording; log abandoned games distinctly and lock completed sessions.
-- Next: split presentation components where useful, active game persistence/recovery, automated browser testing, AI engine.
+- Next: active game persistence/recovery and automated browser testing. The AI engine and presentation split are implemented.
 
 ## Execution order (tackling one by one)
 
@@ -36,7 +43,7 @@ Ordered by importance and ROI.
 11. **Engine hints** (Sec 17) - basic move suggestions and mini decision tree guidance
 12. **Three.js endgame overlay** (Sec 18) - in-scene end-of-game status banner and actions
 13. **Local skill rating** (Sec 19) - offline ELO-like rating vs bot with honest claims
-14. **Bot difficulty selector** (Sec 20) - target-rating levels with concrete engine params
+14. **Bot difficulty calibration** (Sec 20) - relative selector implemented; numerical target ratings remain unverified
 15. **Multiplayer path decision** (Sec 21/22) - static Firebase path vs server-authoritative path
 
 ---
@@ -185,7 +192,7 @@ Ordered by importance and ROI.
 - Paste-ready text:
   - "Add Local Skill Rating (ELO-like, offline) versus the training bot. Keep claims honest: local estimate only, not FIDE/Chess.com equivalent. Persist rating history in `localStorage` with schema versioning and update once per finished rated game."
 
-## 20) Bot difficulty selector (Skill level / target rating)
+## 20) Bot difficulty selector (historical proposal; relative selector implemented)
 - Naming (non-misleading):
   - Public: `Bot Skill Level (target rating)`.
   - Do not claim official Elo equivalence; call it "target rating band."

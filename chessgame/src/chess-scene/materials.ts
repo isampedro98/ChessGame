@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-// Cooler wood palette (fallback if textures are missing)
+// Wood palette; explicit texture paths can be provided by a future asset pack.
 const WOOD_FALLBACK_LIGHT = '#e9dfcc';
 const WOOD_FALLBACK_DARK = '#8a6e55';
 
@@ -10,8 +10,8 @@ export type SquareMaterials = {
 };
 
 type WoodTexturePaths = {
-    light: string;
-    dark: string;
+    light?: string;
+    dark?: string;
     lightNormal?: string;
     darkNormal?: string;
     lightRoughness?: string;
@@ -21,14 +21,7 @@ type WoodTexturePaths = {
 // Tries to load board textures (color + optional normal/roughness);
 // if not found, keeps solid-color fallback.
 export const createSquareMaterials = (
-    paths: WoodTexturePaths = {
-        light: '/textures/wood_oak_light.jpg',
-        dark: '/textures/wood_walnut_dark.jpg',
-        lightNormal: '/textures/wood_oak_light_normal.jpg',
-        darkNormal: '/textures/wood_walnut_dark_normal.jpg',
-        lightRoughness: '/textures/wood_oak_light_rough.jpg',
-        darkRoughness: '/textures/wood_walnut_dark_rough.jpg',
-    },
+    paths: WoodTexturePaths = {},
     options: { repeat?: number; anisotropy?: number } = {}
 ): SquareMaterials => {
     const repeat = options.repeat ?? 2;

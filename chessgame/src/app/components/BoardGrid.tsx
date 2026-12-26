@@ -1,83 +1,76 @@
-﻿'use client';
+'use client';
 
+import { useRef, useState, type KeyboardEvent } from 'react';
+import { orientSquares, adjacentSquareIndex } from '@/app/chess-ui/boardPresentation';
 import type { SquareInfo } from '@/app/hooks/useChessUI';
-import { FILES, RANKS, pieceCssClass } from '@/app/chess-ui/helpers';
 import { useTranslation } from '@/app/i18n/TranslationProvider';
-import { Team } from '@/domain/chess';
+import { PieceType, Team } from '@/domain/chess';
+
+const glyphs: Record<PieceType, string> = {
+  [PieceType.King]: '♚', [PieceType.Queen]: '♛', [PieceType.Rook]: '♜',
+  [PieceType.Bishop]: '♝', [PieceType.Knight]: '♞', [PieceType.Pawn]: '♟',
+};
 
 interface BoardGridProps {
   squares: SquareInfo[];
   availableDestinations: Set<string>;
+  captureDestinations: Set<string>;
   selectedSquareKey: string | null;
   inCheckSquareKey?: string | null;
   checkmateSquareKey?: string | null;
-  currentTurn: Team;
+  lastMoveKeys?: readonly string[];
+  flipped: boolean;
+  onPickSquare: (row: number, column: number) => void;
 }
 
-export const BoardGrid = ({
-  squares,
-  availableDestinations,
-  selectedSquareKey,
-  inCheckSquareKey = null,
-  checkmateSquareKey = null,
-  currentTurn,
-}: BoardGridProps) => {
+export function BoardGrid({
+  squares, availableDestinations, captureDestinations, selectedSquareKey,
+  inCheckSquareKey, checkmateSquareKey, lastMoveKeys = [], flipped, onPickSquare,
+}: BoardGridProps) {
   const { t } = useTranslation();
+  const [focusKey, setFocusKey] = useState('e2');
+  const refs = useRef(new Map<string, HTMLButtonElement>());
+  const ordered = orientSquares(squares, flipped);
+  const focused = ordered.some(s => s.id === focusKey) ? focusKey : ordered[0]?.id;
+
+  function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const targetIndex = adjacentSquareIndex(index, event.key);
+    const next = targetIndex === null ? undefined : ordered[targetIndex];
+    if (!next) return;
+    event.preventDefault();
+    setFocusKey(next.id);
+    refs.current.get(next.id)?.focus();
+  }
 
   return (
-    <div className="relative mb-6 ml-6 inline-block">
-      <div className="grid grid-cols-8 grid-rows-8 overflow-hidden rounded-xl border border-slate-800 shadow-inner">
-        {squares.map((square) => {
-          const key = square.position.toKey();
-          const isSelected = selectedSquareKey === key;
-          const isTarget = availableDestinations.has(key);
-          const isInCheck = inCheckSquareKey === key;
-          const isCheckmate = checkmateSquareKey === key;
-          const hasEnemyPiece =
-            isTarget && square.piece && !square.piece.belongsTo(currentTurn);
-
-          const base = square.isDark ? 'bg-slate-800' : 'bg-slate-700/40';
-          const highlight = isCheckmate
-            ? 'ring-2 ring-rose-500 ring-inset bg-rose-500/20'
-            : isInCheck
-            ? 'ring-2 ring-amber-400/80 ring-inset bg-amber-500/15'
-            : isSelected
-            ? 'ring-2 ring-emerald-400/70 ring-inset'
-            : isTarget
-            ? hasEnemyPiece
-              ? 'bg-rose-500/40'
-              : 'bg-emerald-400/25'
-            : '';
-
-          return (
-            <div
-              key={square.id}
-              className={`relative aspect-square flex items-center justify-center text-lg font-semibold ${base} ${highlight}`}
-              aria-label={t('board.squareAria', { id: square.id })}
-            >
-              {square.piece ? (
-                <span
-                  className={`inline-flex h-4 w-4 rounded-full shadow-inner ${pieceCssClass(
-                    square.piece,
-                  )}`}
-                />
-              ) : isTarget ? (
-                <span className={`h-3 w-3 rounded-full ${hasEnemyPiece ? 'bg-rose-300/80' : 'bg-emerald-200/70'}`} />
-              ) : null}
-            </div>
-          );
-        })}
-      </div>
-      <div className="pointer-events-none absolute -left-6 inset-y-0 grid grid-rows-8 place-items-center text-xs font-semibold text-slate-500">
-        {RANKS.map((rank) => (
-          <span key={rank}>{rank}</span>
-        ))}
-      </div>
-      <div className="pointer-events-none absolute left-0 top-full mt-1 grid w-full grid-cols-8 place-items-center text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">
-        {FILES.map((file) => (
-          <span key={file}>{file}</span>
-        ))}
-      </div>
+    <div className="cg-board" role="group" aria-label={t('board.title')}>
+      {ordered.map((square, index) => {
+        const key = square.position.toKey();
+        const selected = selectedSquareKey === key;
+        const target = availableDestinations.has(key);
+        const captured = captureDestinations.has(key);
+        const check = inCheckSquareKey === key || checkmateSquareKey === key;
+        const piece = square.piece;
+        const label = piece
+          ? t('board.pieceAria', { id: square.id, team: t(`team.${piece.team.toLowerCase()}`), piece: t(`piece.${piece.type.toLowerCase()}`) })
+          : t('board.squareAria', { id: square.id });
+        return (
+          <button key={square.id} type="button" className="cg-square"
+            ref={el => { if (el) refs.current.set(square.id, el); else refs.current.delete(square.id); }}
+            data-square={square.id} data-dark={square.isDark}
+            data-selected={selected} data-target={target} data-capture={target && captured}
+            data-check={check} data-last={lastMoveKeys.includes(key)}
+            aria-label={label + (target ? `, ${t(captured ? 'board.captureTarget' : 'board.legalTarget')}` : '') + (check ? `, ${t('status.state.check')}` : '')}
+            aria-pressed={selected} tabIndex={square.id === focused ? 0 : -1}
+            onFocus={() => setFocusKey(square.id)}
+            onKeyDown={event => navigate(event, index)}
+            onClick={() => onPickSquare(square.position.row, square.position.column)}>
+            {index % 8 === 0 && <span aria-hidden="true" className="cg-coordinate left-1 top-1">{square.id[1]}</span>}
+            {index >= 56 && <span aria-hidden="true" className="cg-coordinate bottom-1 right-1">{square.id[0]}</span>}
+            {piece && <span aria-hidden="true" className="cg-piece" data-team={piece.team === Team.White ? 'WHITE' : 'BLACK'}>{glyphs[piece.type]}</span>}
+          </button>
+        );
+      })}
     </div>
   );
-};
+}

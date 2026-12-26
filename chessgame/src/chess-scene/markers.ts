@@ -20,9 +20,12 @@ export const updateMarkers = (
   inCheckKey: string | null = null,
   checkmateKey: string | null = null,
 ): void => {
-  while (root.children.length > 0) {
-    const c = root.children.pop();
-    if (c) root.remove(c);
+  for (const child of [...root.children]) {
+    root.remove(child);
+    if (child instanceof THREE.Mesh) {
+      child.geometry.dispose();
+      for (const material of Array.isArray(child.material) ? child.material : [child.material]) material.dispose();
+    }
   }
 
   if (selectedKey) {
