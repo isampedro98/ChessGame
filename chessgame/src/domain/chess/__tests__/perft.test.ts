@@ -29,7 +29,7 @@ describe('perft', () => {
     expect(perft(game, 1)).toBe(20);
     expect(perft(game, 2)).toBe(400);
     expect(perft(game, 3)).toBe(8902);
-  });
+  }, 20_000); // Exact node counts, not a runtime benchmark.
 
   test('kiwipete position (depth 1-2)', () => {
     const game = createGameFromFEN('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1');

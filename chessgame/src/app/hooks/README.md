@@ -6,7 +6,13 @@ React hooks that encapsulate UI state management for the chess application. Hook
 ## Module Layout
 ```
 hooks/
-  useChessUI.ts   Derives board, history, and selection state for the UI layer
+  useChessUI.ts       Derives board, history, and selection; commits canonical moves
+  useGameSession.ts   Session, side choice, legality/turn guard, bot lifecycle
+  useBoardDrag.ts     Pointer gesture threshold/capture and coordinate intents
+  useBoardMotion.ts   Visual snapshots and move/capture/promotion animations
+  useBoardTheme.ts    Local board palette
+  useUiPreferences.ts Versioned appearance/audio preferences
+  useGameSound.ts     Optional feedback after committed moves
 ```
 
 ## Responsibilities

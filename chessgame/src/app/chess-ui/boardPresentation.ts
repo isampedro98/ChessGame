@@ -17,3 +17,23 @@ export function adjacentSquareIndex(index: number, key: string): number | null {
     default: return null;
   }
 }
+
+export type BoardPoint = { x: number; y: number };
+export function crossedDragThreshold(start: BoardPoint, end: BoardPoint, threshold = 6): boolean {
+  return Math.hypot(end.x - start.x, end.y - start.y) >= threshold;
+}
+
+/** Immutable visual snapshots (never retain mutable domain Piece references). */
+export type VisualPiece = { id: string; square: string; type: string; team: string };
+export function pieceTransitions(before: readonly VisualPiece[], after: readonly VisualPiece[]) {
+  const previous = new Map(before.map(piece => [piece.id, piece]));
+  const current = new Set(after.map(piece => piece.id));
+  return {
+    moved: after.flatMap(piece => {
+      const old = previous.get(piece.id);
+      return old && (old.square !== piece.square || old.type !== piece.type)
+        ? [{ before: old, after: piece, promoted: old.type !== piece.type }] : [];
+    }),
+    captured: before.filter(piece => !current.has(piece.id)),
+  };
+}

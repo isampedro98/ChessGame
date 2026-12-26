@@ -40,3 +40,5 @@
 - The 2D and 3D views share the same `useGameSession.handlePickSquare` and canonical domain rules. Flip only changes presentation order; a1 is dark. WebGL is optional and must not gate basic play.
 - Keep user-facing strings in both English and Spanish; avoid developer-facing filler in the game view. New game, undo, result and promotion must remain accessible independently of sidebar tabs.
 - Avoid unnecessary WebGL renders while idle; release scene resources when leaving the 3D view. Do not add dependencies or request missing texture assets just for cosmetic changes.
+- 2D pointer gestures and animations are presentation only; keep explicit origin/destination routed through session and domain legality. Do not block legal moves on visual animation; support reduced motion and keyboard/touch alternatives.
+- Keep appearance preferences versioned and separate from game archives. Sounds are off by default, non-musical and unlocked only by user gesture. Run the optional `chessgame/scripts/ui_smoke.py` against a static export for interaction changes.

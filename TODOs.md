@@ -4,17 +4,17 @@ Single active backlog, consolidated on 2026-12-26. See [IMPROVEMENTS.md](IMPROVE
 
 Check items only after implementation and relevant verification. Priorities within each milestone may change based on measured results.
 
-## 0.9.1 — 2D interaction and personalisation (next)
+## 0.9.1 — 2D interaction and personalisation (implemented in develop)
 
-- [ ] UI-01: Original, scalable vector piece set covering all six types and both colours; replace platform-dependent Unicode glyphs. Check recognisability and contrast at phone sizes.
-- [ ] UI-02: Pointer drag-and-drop for mouse and touch alongside existing click/tap and keyboard interaction. Validate every completed move through the same domain move-intent path; handle cancelled/illegal drops, flipped boards, promotion and bot turns.
-- [ ] UI-03: Smooth move/capture/promotion animations, with configurable speeds and reduced-motion support.
-- [ ] UI-04: Optional original sound effects (move, capture, check, result); mute and volume settings, no autoplay music.
-- [ ] UI-05: Board/piece themes and a settings panel; persist validated preferences and preserve accessibility.
-- [ ] UI-06: Choose human side versus AI (white, black, random); retain rematch and safe worker cancellation (original improvement #16).
-- [ ] UI-07: Automated browser regression tests for the above, including touch, keyboard, flip, import, undo and invalid moves.
+- [x] UI-01: Original, scalable vector piece set covering all six types and both colours; replace platform-dependent Unicode glyphs. Check recognisability and contrast at phone sizes.
+- [x] UI-02: Pointer drag-and-drop for mouse and touch alongside existing click/tap and keyboard interaction. Validate every completed move through the same domain move-intent path; handle cancelled/illegal drops, flipped boards, promotion and bot turns.
+- [x] UI-03: Smooth move/capture/promotion animations, with configurable speeds and reduced-motion support.
+- [x] UI-04: Optional original sound effects (move, capture, check, result); mute and volume settings, no autoplay music.
+- [x] UI-05: Board/piece themes and a settings panel; persist validated preferences and preserve accessibility. Three board palettes, three piece colorways and versioned UI preferences.
+- [x] UI-06: Choose human side versus AI (white, black, random); retain rematch and safe worker cancellation (original improvement #16).
+- [x] UI-07: Automated browser regression tests for the above, including touch, keyboard, flip, import, undo and invalid moves. Reproducible optional Chromium desktop/emulated mobile suite in `chessgame/scripts/ui_smoke.py`; default CI integration and physical/cross-browser testing remain under ENG-01/PERF-04.
 
-## 0.9.2 — 3D visual redesign
+## 0.9.2 — 3D visual redesign (next)
 
 - [ ] GFX-01: Rework original piece geometry, silhouettes, proportional scale and board/table assets; maintain correct square mapping.
 - [ ] GFX-02: Improve materials, textures, lighting, shadows and camera framing. Use bundled/licensed assets only, no missing-resource requests.
@@ -51,7 +51,7 @@ Check items only after implementation and relevant verification. Priorities with
 - [ ] AI-03: Profile and optimize legal move generation and make/undo/search hot paths; keep domain as legality authority.
 - [ ] AI-04: Expand calibration to more openings, middlegames/endgames, seeds and full preset budgets. Run colour-swapped adjacent-level matchups with adequate completed samples and confidence intervals; report unfinished games separately, depth, nodes, response latency and legal fallback. Investigate Expert/Advanced tie; do not fit to the initial two endgame positions.
 - [ ] AI-05: Independent engine or human-rated reference for external calibration, if available. Existing five-level selector is implemented; actual relative strength is not established, and the old numerical rating bands are proposals, not current parameters (original #20).
-- [ ] ENG-01: Extend application/worker/browser tests: stale replies, cancel, restart, persistence failures and archive compatibility; keep CI perft/lint/build gates. Add useful coverage thresholds and consider optional pre-commit formatting/lint (original #13).
+- [ ] ENG-01: Extend application/worker/browser tests: stale replies, cancel, restart, persistence failures and archive compatibility; keep CI perft/lint/build gates. Integrate optional browser smoke into CI; add useful coverage thresholds and consider optional pre-commit formatting/lint (original #13).
 - [ ] ENG-02: Continue dependency audits (full and production), investigate any new advisories, remove scoped PostCSS override once upstream resolves it and tests are green; keep Node/lockfile compatible. Audit scope is npm advisories, not a full security assessment.
 
 See [engine calibration](docs/ENGINE-CALIBRATION.md), [AI ADR](docs/adr/0002-chess-ai-search.md), and [dependency audit](docs/DEPENDENCY-AUDIT.md) for evidence and current constraints.

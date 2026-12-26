@@ -2,12 +2,18 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
+## 0.9.1 2D interaction (implemented in develop)
+- Original SVG pieces, board and piece palettes; unified persisted appearance, motion and sound preferences.
+- Pointer drag with cancellation, legal move highlights, touch and keyboard parity, move/capture/promotion animation.
+- Human-side selection (White, Black or random), automatic 2D orientation for training, rematch swaps colors.
+- Local reproducible Chromium desktop/emulated touch smoke; default CI browser integration and physical/cross-browser coverage remain open.
+
 ## 0.9.0 UI candidate (implemented)
 - Shared design system and board-first responsive workspace.
 - Playable 2D by click/touch and keyboard; flip, legal/capture/last-move highlights, a1 dark, same domain intents as 3D.
 - Lazy 3D view with resize handling, render invalidation and cleanup. Existing geometry/material design remains; absent texture paths no longer produce speculative requests.
 - Localized controls, tabs and dialogs, readable statistics, SAN history and guide.
-- Next: drag-to-move in 2D, distinct 3D asset/material/lighting pass with quality presets, historical evaluation data and charts, automated cross-browser/device regression suite.
+- Next: distinct 3D asset/material/lighting pass with quality presets, historical evaluation data and charts, cross-browser/device regression suite. 2D drag is implemented in 0.9.1.
 
 ## 0.6.3 correctness pass (implemented)
 - Engine integrity: canonical legal moves, full FEN state/undo, all promotion choices, king-capture prevention.
