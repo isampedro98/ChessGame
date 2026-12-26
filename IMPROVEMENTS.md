@@ -2,6 +2,11 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
+## 0.9.2 3D geometry (implemented in develop)
+- Six original procedural chess models with consistent proportions, sculpted silhouettes, and hollow/cut details instead of painted marks.
+- Beveled board and tabletop layers; preserved square dimensions, picking and scene placement.
+- Factory-level geometry and mapping tests. Materials, lights, camera framing and physical/cross-browser scene validation remain next on the backlog.
+
 ## 0.9.1 2D interaction (implemented in develop)
 - Original SVG pieces, board and piece palettes; unified persisted appearance, motion and sound preferences.
 - Pointer drag with cancellation, legal move highlights, touch and keyboard parity, move/capture/promotion animation.

@@ -8,7 +8,7 @@ This package contains the Three.js building blocks used to render the 3D chess s
 chess-scene/
   board.ts        Board mesh with alternating squares and trim
   constants.ts    Shared numeric constants, colours, and z-levels
-  geometries.ts   Reusable BufferGeometry builders for every piece
+  geometries.ts   Indexed turned profiles, sculpted silhouettes, crowns, beveled slabs
   lighting.ts     Ambient, hemisphere, directional, and spot lights
   materials.ts    Materials for board, table, and team-specific pieces
   pieces.ts       Piece factories that combine geometries and materials
@@ -86,6 +86,13 @@ export function ChessScene({ initialPieces }) {
   return <canvas ref={canvasRef} className="h-full w-full" />;
 }
 ```
+
+## Geometry conventions
+All models are original procedural geometry with no asset downloads. Heights and base diameters are in square widths, defined in `PIECE_DIMENSIONS` (pawn .76/.48, rook .90/.60, knight 1.05/.62, bishop 1.12/.60, queen 1.27/.66, king 1.42/.70). These are artistic proportions, not certified FIDE measurements. Every model has its origin at the center of the base at y = 0; `positionPiece` preserves the square-centered world mapping and existing .01 clearance. The knight is angled toward the opposing ranks in the React scene.
+
+The board has 64 full-size instanced squares and two underlying beveled layers; only the square meshes participate in board picking. The table top meets the bottom of the board. Geometry is owned by each factory result, not shared globally, so individual piece disposal cannot invalidate other models. Team materials are supplied by the caller.
+
+`__tests__/builders.test.ts` exercises the actual factories, bounds, finite normals/positions and triangle budget, all 64 square indices, frame and tabletop heights. Hardware rendering and interaction verification are tracked separately.
 
 ## Core Concepts
 - Layered helpers keep rendering concerns (geometry, materials, lighting) independent.

@@ -16,7 +16,7 @@ Check items only after implementation and relevant verification. Priorities with
 
 ## 0.9.2 — 3D visual redesign (next)
 
-- [ ] GFX-01: Rework original piece geometry, silhouettes, proportional scale and board/table assets; maintain correct square mapping.
+- [x] GFX-01: Rework original piece geometry, silhouettes, proportional scale and board/table assets; maintain correct square mapping. Six procedural models with dimension/buffer/triangle tests, exact 64-square mapping and board/table alignment; full scene/device validation remains GFX-04.
 - [ ] GFX-02: Improve materials, textures, lighting, shadows and camera framing. Use bundled/licensed assets only, no missing-resource requests.
 - [ ] GFX-03: In-scene result overlay and quick actions for new game, rematch and keep viewing (original #18); accessible and consistent with the shared session result.
 - [ ] GFX-04: Verify complete 3D appearance, selection, animations and camera modes on real hardware; the previous software-rendered screenshot timed out.

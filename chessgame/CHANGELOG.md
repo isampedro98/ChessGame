@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — 0.9.2 geometry increment
+- Rebuild all six original 3D pieces with consistent turned bases, explicit square-relative dimensions, a carved knight, notched bishop, hollow crenellated rook, sculpted queen crown and king cross.
+- Refine board and table with layered beveled solids; retain 64 instanced squares, their sizes, colors, picking indices and exact placement.
+- Test the actual model factories for dimensions, finite buffers, shadow flags, triangle budgets and independent geometry ownership; verify all 64 instance mappings and board/table bounds.
+- Preserve existing lighting, materials, camera presets, animation, domain rules and dependencies. Full in-game visual/physical hardware verification remains GFX-04; no formal version bump.
+
 ## [Unreleased] — 0.9.1 interaction and settings
 - Add pointer drag-and-drop for mouse and touch, with a movement threshold, legal destination markers, cancellation and canonical move intents. Retain tap/click and keyboard controls.
 - Animate verified 2D moves (including castling), captured pieces and promotion; support off/fast/normal/slow and reduced-motion preferences.

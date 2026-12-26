@@ -1,45 +1,60 @@
 import * as THREE from 'three';
 
-const createLathe = (profile: Array<[number, number]>, segments = 80) =>
-  new THREE.LatheGeometry(profile.map(([r, h]) => new THREE.Vector2(r, h)), segments);
+export type ProfilePoint = readonly [radius: number, height: number];
 
-export const pawnGeometry = createLathe([
-  [0, 0], [0.38, 0], [0.40, 0.06], [0.35, 0.10],
-  [0.30, 0.12], [0.28, 0.16],
-  [0.22, 0.24], [0.19, 0.50],
-  [0.16, 0.64], [0.12, 0.74], [0.08, 0.82], [0, 0.88],
-]);
+/** Indexed, closed turned profiles in units of base radius and total height. */
+export const turnedGeometry = (profile: readonly ProfilePoint[], radius: number, height: number) =>
+  new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r * radius, y * height)), 40);
 
-export const bishopGeometry = createLathe([
-  [0, 0], [0.36, 0], [0.38, 0.06], [0.36, 0.10],
-  [0.28, 0.22], [0.24, 0.62], [0.20, 0.78], [0.16, 0.90],
-  [0.10, 1.00], [0.06, 1.06], [0, 1.12],
-]);
+/** A symmetrical sculpted silhouette, centered on the XY plane. */
+export const sculptedGeometry = (shape: THREE.Shape, depth: number, bevel: number) => {
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel,
+    bevelSegments: 3, curveSegments: 10, steps: 1,
+  });
+  geometry.translate(0, 0, -depth / 2);
+  return geometry;
+};
 
-export const queenGeometry = createLathe([
-  [0, 0], [0.38, 0], [0.40, 0.08], [0.38, 0.14],
-  [0.30, 0.36], [0.26, 0.76], [0.22, 1.04], [0.16, 1.16], [0.08, 1.22], [0, 1.30],
-]);
+/** Closed, hollow crown; successive rings run from the outer wall to the inner wall. */
+export const crownGeometry = (
+  rings: readonly { radius: number; height: (angle: number) => number }[],
+  segments = 80,
+) => {
+  const positions: number[] = [];
+  const indices: number[] = [];
+  for (const ring of rings) {
+    for (let i = 0; i < segments; i++) {
+      const angle = i * Math.PI * 2 / segments;
+      positions.push(ring.radius * Math.sin(angle), ring.height(angle), ring.radius * Math.cos(angle));
+    }
+  }
+  for (let j = 0; j < rings.length; j++) {
+    const next = (j + 1) % rings.length;
+    for (let i = 0; i < segments; i++) {
+      const k = (i + 1) % segments;
+      const a = j * segments + i, b = j * segments + k;
+      const c = next * segments + i, d = next * segments + k;
+      indices.push(a, b, c, b, d, c);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+};
 
-export const kingGeometry = createLathe([
-  [0, 0], [0.40, 0], [0.42, 0.08], [0.40, 0.14],
-  [0.32, 0.38], [0.28, 0.80], [0.22, 1.10], [0.12, 1.24], [0, 1.34],
-]);
-
-export const rookBody = new THREE.CylinderGeometry(0.21, 0.21, 0.70, 64);
-export const rookBase = new THREE.CylinderGeometry(0.29, 0.29, 0.14, 64);
-export const rookCrown = new THREE.CylinderGeometry(0.25, 0.25, 0.06, 48);
-export const rookMerlon = new THREE.BoxGeometry(0.07, 0.18, 0.11);
-
-export const knightBaseLower = new THREE.CylinderGeometry(0.30, 0.36, 0.16, 48);
-export const knightBaseUpper = new THREE.CylinderGeometry(0.24, 0.30, 0.16, 48);
-export const knightBody = new THREE.BoxGeometry(0.24, 0.52, 0.16);
-export const knightHead = new THREE.BoxGeometry(0.18, 0.30, 0.12);
-export const knightSnout = new THREE.BoxGeometry(0.14, 0.12, 0.08);
-export const knightEar = new THREE.ConeGeometry(0.045, 0.11, 10);
-
-export const crownSphere = new THREE.SphereGeometry(0.065, 20, 20);
-export const regalSphere = new THREE.SphereGeometry(0.09, 20, 20);
-export const crossVertical = new THREE.BoxGeometry(0.06, 0.32, 0.06);
-export const crossHorizontal = new THREE.BoxGeometry(0.22, 0.06, 0.06);
-
+/** A solid table/board layer, with its top and bottom specified in world units. */
+export const beveledSlab = (width: number, depth: number, bottom: number, height: number, bevel: number) => {
+  const x = width / 2 - bevel, z = depth / 2 - bevel;
+  const shape = new THREE.Shape();
+  shape.moveTo(-x, -z); shape.lineTo(x, -z);
+  shape.lineTo(x, z); shape.lineTo(-x, z); shape.closePath();
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth: height - bevel * 2, bevelEnabled: true, bevelSize: bevel,
+    bevelThickness: bevel, bevelSegments: 2, steps: 1,
+  });
+  geometry.rotateX(-Math.PI / 2).translate(0, bottom + bevel, 0);
+  return geometry;
+};

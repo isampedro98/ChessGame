@@ -354,6 +354,10 @@ export default function ChessScene({
 			if (!obj) {
 				const make = factoryByType[p.type] ?? createPawn;
 				obj = make(material);
+        // Show the carved knight in profile, angled toward the opposing ranks.
+        if (p.type === PieceType.Knight) {
+          obj.rotation.y = p.team === 'WHITE' ? -Math.PI / 4 : 3 * Math.PI / 4;
+        }
 				obj.name = p.id;
         obj.userData = { ...(obj.userData ?? {}), pieceType: p.type, team: p.team };
 				scene.add(obj);
