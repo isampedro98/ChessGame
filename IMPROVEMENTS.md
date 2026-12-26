@@ -2,6 +2,13 @@
 
 Ordered by importance and ROI.
 
+## 0.9.0 UI candidate (develop)
+- Shared design system and board-first responsive workspace.
+- Playable 2D by click/touch and keyboard; flip, legal/capture/last-move highlights, a1 dark, same domain intents as 3D.
+- Lazy 3D view with resize handling, render invalidation and cleanup. Existing geometry/material design remains; absent texture paths no longer produce speculative requests.
+- Localized controls, tabs and dialogs, readable statistics, SAN history and guide.
+- Next: drag-to-move in 2D, distinct 3D asset/material/lighting pass with quality presets, historical evaluation data and charts, automated cross-browser/device regression suite.
+
 ## 0.6.3 correctness pass (develop)
 - Engine integrity: canonical legal moves, full FEN state/undo, all promotion choices, king-capture prevention.
 - Draw corrections: initial repetition, legal en passant in repetition keys, 100-ply threshold, checkmate precedence, common material edge cases.

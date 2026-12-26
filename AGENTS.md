@@ -34,3 +34,9 @@
 ## Dependency hygiene
 - Use Node 24 for CI parity. Check both `npm audit` and `npm audit --omit=dev`; never use a blind forced fix.
 - Document remaining advisories and dependency overrides; CI fails for high or critical findings. Revalidate npm ci, lint, tests and static export after dependency changes.
+
+## UI design
+- Use shared `cg-*` controls and semantic color tokens in `src/app/globals.css`; preserve readable contrast, keyboard focus and touch targets.
+- The 2D and 3D views share the same `useGameSession.handlePickSquare` and canonical domain rules. Flip only changes presentation order; a1 is dark. WebGL is optional and must not gate basic play.
+- Keep user-facing strings in both English and Spanish; avoid developer-facing filler in the game view. New game, undo, result and promotion must remain accessible independently of sidebar tabs.
+- Avoid unnecessary WebGL renders while idle; release scene resources when leaving the 3D view. Do not add dependencies or request missing texture assets just for cosmetic changes.

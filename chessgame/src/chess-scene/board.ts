@@ -25,7 +25,7 @@ export const createBoard = () => {
 
     for (let row = 0; row < 8; row += 1) {
         for (let col = 0; col < 8; col += 1) {
-            const isDark = (row + col) % 2 === 1;
+            const isDark = (row + col) % 2 === 0;
             temp.position.set((col - 3.5) * SQUARE_SIZE, 0, (row - 3.5) * SQUARE_SIZE);
             temp.updateMatrix();
             if (isDark) {

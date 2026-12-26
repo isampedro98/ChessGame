@@ -66,7 +66,7 @@ const buildSquares = (game: Game, version: number): SquareInfo[] => {
         id: position.toAlgebraic(),
         position,
         piece: board.getPiece(position),
-        isDark: (row + column) % 2 === 1,
+        isDark: (row + column) % 2 === 0,
       });
     }
   }

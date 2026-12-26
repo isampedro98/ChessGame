@@ -1,34 +1,16 @@
-﻿import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { TranslationProvider } from "./i18n/TranslationProvider";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import type { Metadata } from 'next';
+import './globals.css';
+import { TranslationProvider } from './i18n/TranslationProvider';
 
 export const metadata: Metadata = {
-  title: "Chess Lab",
-  description: "Chess engine with Three.js scene",
+  title: 'ChessGame',
+  description: 'Play and train at your own pace with ChessGame.',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <TranslationProvider>{children}</TranslationProvider>
-      </body>
+      <body className="antialiased"><TranslationProvider>{children}</TranslationProvider></body>
     </html>
   );
 }
-

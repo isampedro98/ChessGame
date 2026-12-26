@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { PieceType, Team } from '@/domain/chess';
@@ -68,6 +68,7 @@ export default function ChessScene({
 }: ChessSceneProps) {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 	const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
+  const invalidateRef = useRef<(() => void) | null>(null);
 	const sceneRef = useRef<THREE.Scene | null>(null);
 	const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
 	const piecesRef = useRef<Map<string, THREE.Object3D>>(new Map());
@@ -96,7 +97,7 @@ export default function ChessScene({
 
 		const renderer = createRenderer(canvas);
 		const { scene, camera } = createSceneAndCamera(canvas);
-		applyStudioEnvironment(renderer, scene);
+		const disposeEnvironment = applyStudioEnvironment(renderer, scene);
 		const { ambient, hemi, dirLight, warmLight } = createLights();
 		scene.add(ambient, hemi, dirLight, warmLight, warmLight.target);
 
@@ -127,12 +128,15 @@ export default function ChessScene({
 		const onResize = () => {
 			if (!canvas || !rendererRef.current || !cameraRef.current) return;
 			const { clientWidth, clientHeight } = canvas;
-			rendererRef.current.setSize(clientWidth, clientHeight);
+			if (clientWidth === 0 || clientHeight === 0) return;
+      rendererRef.current.setSize(clientWidth, clientHeight, false);
 			cameraRef.current.aspect = clientWidth / clientHeight;
 			cameraRef.current.updateProjectionMatrix();
+      invalidateRef.current?.();
 		};
 
-		window.addEventListener('resize', onResize);
+		const observer = new ResizeObserver(onResize);
+		observer.observe(canvas);
 
     const raycaster = new THREE.Raycaster();
     raycasterRef.current = raycaster;
@@ -198,24 +202,50 @@ export default function ChessScene({
 			});
 		};
 
-		let raf = 0;
-		const animate = () => {
-			if (!rendererRef.current || !sceneRef.current || !cameraRef.current)
-				return;
-			controlsRef.current?.update();
-			applyAnimations();
-			rendererRef.current.render(sceneRef.current, cameraRef.current);
-			raf = requestAnimationFrame(animate);
-		};
-		animate();
+    // Render only on changes. Damping dispatches change while the camera is moving;
+    // piece animations request additional frames until complete.
+    let raf: number | null = null;
+    function invalidate() {
+      if (raf === null) raf = requestAnimationFrame(animate);
+    }
+    function animate() {
+      raf = null;
+      if (!rendererRef.current || !sceneRef.current || !cameraRef.current) return;
+      controlsRef.current?.update();
+      applyAnimations();
+      rendererRef.current.render(sceneRef.current, cameraRef.current);
+      if (animationsRef.current.size > 0) invalidate();
+    }
+    invalidateRef.current = invalidate;
+    controls.addEventListener('change', invalidate);
+    invalidate();
 		const current = piecesRef.current;
+    const currentAnimations = animationsRef.current;
 		
 		return () => {
-			window.removeEventListener('resize', onResize);
-			cancelAnimationFrame(raf);
-			current.clear();
-			controls.dispose();
-			renderer.dispose();
+			observer.disconnect();
+			if (raf !== null) cancelAnimationFrame(raf);
+      invalidateRef.current = null;
+      controls.removeEventListener('change', invalidate);
+			const geometries = new Set<THREE.BufferGeometry>();
+      const materials = new Set<THREE.Material>();
+      scene.traverse(object => {
+        if (object instanceof THREE.Mesh) {
+          geometries.add(object.geometry);
+          for (const material of Array.isArray(object.material) ? object.material : [object.material]) materials.add(material);
+        }
+      });
+      materialsRef.current?.forEach(material => materials.add(material));
+      geometries.forEach(geometry => geometry.dispose());
+      materials.forEach(material => material.dispose());
+      disposeEnvironment();
+      current.clear();
+      currentAnimations.clear();
+      controls.dispose();
+      renderer.dispose();
+      rendererRef.current = null;
+      sceneRef.current = null;
+      cameraRef.current = null;
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('click', onClick);
 		};
@@ -244,6 +274,7 @@ export default function ChessScene({
     camera.lookAt(0, 0, 0);
     controls.target.set(0, 0.3, 0);
     controls.update();
+    invalidateRef.current?.();
   }, [cameraMode, currentTurn]);
 
   // Sync changing props into refs for handlers
@@ -273,6 +304,7 @@ export default function ChessScene({
       inCheckSquareKey,
       checkmateSquareKey,
     );
+    invalidateRef.current?.();
 	}, [selectedSquareKey, availableDestinations, captureDestinations, inCheckSquareKey, checkmateSquareKey]);
 
 	const targetPosition = (row: number, col: number): THREE.Vector3 =>
@@ -291,12 +323,30 @@ export default function ChessScene({
 		const remaining = new Set(piecesMap.keys());
 		const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
 		const duration = 220;
+  const disposePiece = (object: THREE.Object3D) => {
+    const teamMaterials = new Set(materials.values());
+    const geometry = new Set<THREE.BufferGeometry>();
+    const ownedMaterials = new Set<THREE.Material>();
+    object.traverse(child => {
+      if (child instanceof THREE.Mesh) {
+        geometry.add(child.geometry);
+        for (const material of Array.isArray(child.material) ? child.material : [child.material]) {
+          if (!teamMaterials.has(material)) ownedMaterials.add(material);
+        }
+      }
+    });
+    geometry.forEach(value => value.dispose());
+    ownedMaterials.forEach(value => value.dispose());
+  };
+
+
 
 		initialPieces.forEach((p) => {
 			const material = materials.get(p.team)!;
 			let obj = piecesMap.get(p.id);
       if (obj && (obj.userData?.pieceType !== p.type || obj.userData?.team !== p.team)) {
         scene.remove(obj);
+        disposePiece(obj);
         piecesMap.delete(p.id);
         animationsRef.current.delete(p.id);
         obj = undefined;
@@ -327,16 +377,20 @@ export default function ChessScene({
 
 		remaining.forEach((id) => {
 			const obj = piecesMap.get(id);
-			if (obj) scene.remove(obj);
-			piecesMap.delete(id);
-			animationsRef.current.delete(id);
+			if (obj) {
+        scene.remove(obj);
+        disposePiece(obj);
+      }
+      piecesMap.delete(id);
+      animationsRef.current.delete(id);
 		});
+    invalidateRef.current?.();
 	}, [initialPieces]);
 
 	return (
 		<canvas
 			ref={canvasRef}
-			className="h-full w-full"
+			className="block h-full w-full"
 		/>
 	);
 }

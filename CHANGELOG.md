@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — 0.9.0 UI candidate
+- Replace the development-oriented layout with a responsive chess workspace and shared charcoal/olive design tokens.
+- Make the 2D board playable via click/touch and keyboard, with orientation toggle, legal/capture indicators, last move and check highlights.
+- Keep the 3D board and cameras as an optional view of the same session; lazy load WebGL, render only as needed, release resources on view changes and fall back to 2D if initialization fails.
+- Group game controls, SAN move history, local statistics and guide in keyboard-accessible tabs; keep new game and undo near the board.
+- Translate user-facing controls, native import/promotion dialogs and result messages in English and Spanish; remove external typeface requests.
+- Correct display-only board color parity (a1 dark). No changes to the chess rules, AI search, or archive schema.
+
 ## [Unreleased] — engine identity and calibration
 - Add deterministic incremental 64-bit Zobrist position hashing across ordinary moves, captures, castling, en passant and all promotions; restore on undo.
 - Index repetition counts by hash with exact FEN-position collision checks; normalize en passant to legal captures only.
