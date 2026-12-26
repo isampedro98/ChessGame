@@ -6,11 +6,11 @@ Check items only after implementation and relevant verification. Priorities with
 
 ## 0.9.1 — 2D interaction and personalisation (next)
 
-- [ ] UI-01: Original, scalable vector piece set covering all six types and both colours; replace platform-dependent Unicode glyphs. Check recognisability and contrast at phone sizes.
+- [x] UI-01: Original, scalable vector piece set covering all six types and both colours; replace platform-dependent Unicode glyphs. Check recognisability and contrast at phone sizes.
 - [ ] UI-02: Pointer drag-and-drop for mouse and touch alongside existing click/tap and keyboard interaction. Validate every completed move through the same domain move-intent path; handle cancelled/illegal drops, flipped boards, promotion and bot turns.
 - [ ] UI-03: Smooth move/capture/promotion animations, with configurable speeds and reduced-motion support.
 - [ ] UI-04: Optional original sound effects (move, capture, check, result); mute and volume settings, no autoplay music.
-- [ ] UI-05: Board/piece themes and a settings panel; persist validated preferences and preserve accessibility.
+- [ ] UI-05: Board/piece themes and a settings panel; persist validated preferences and preserve accessibility. **Partial:** three 2D board palettes and persistent selector implemented; additional piece styles and unified settings panel remain open.
 - [ ] UI-06: Choose human side versus AI (white, black, random); retain rematch and safe worker cancellation (original improvement #16).
 - [ ] UI-07: Automated browser regression tests for the above, including touch, keyboard, flip, import, undo and invalid moves.
 

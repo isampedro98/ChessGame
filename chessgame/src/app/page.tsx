@@ -2,6 +2,9 @@
 
 import { useState, type JSX } from 'react';
 import dynamic from 'next/dynamic';
+import { ChessPieceIcon } from '@/app/components/ChessPieceIcon';
+import { useBoardTheme } from '@/app/hooks/useBoardTheme';
+import { BOARD_THEMES } from '@/application/chess/boardTheme';
 import { BoardGrid } from '@/app/components/BoardGrid';
 import { HistoryPanel } from '@/app/components/HistoryPanel';
 import { GameStatusPanel } from '@/app/components/GameStatusPanel';
@@ -25,6 +28,7 @@ export default function Home(): JSX.Element {
   const appVersion = process.env.NEXT_PUBLIC_APP_VERSION ?? '0.0.0';
   const { t } = useTranslation();
   const [view, setView] = useState<'2d' | '3d'>('2d');
+  const { theme, changeTheme, themeWarning } = useBoardTheme();
   const [flipped, setFlipped] = useState(false);
   const [cameraMode, setCameraMode] = useState<typeof cameras[number]>('player');
   const {
@@ -49,7 +53,7 @@ export default function Home(): JSX.Element {
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-7">
           <div className="flex items-center gap-3">
-            <div aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-accent text-3xl leading-none text-accent-ink">♞</div>
+            <div aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-accent"><ChessPieceIcon className="h-8 w-8" type={PieceType.Knight} team={Team.Black} /></div>
             <div>
               <h1 className="text-xl font-bold tracking-tight">{t('app.title')}</h1>
             </div>
@@ -90,15 +94,23 @@ export default function Home(): JSX.Element {
                 <span aria-hidden="true" className={`inline-block h-3.5 w-3.5 rounded-full border border-muted ${currentTurn === Team.White ? 'bg-[#f2ebd8]' : 'bg-[#222a23]'}`} />
                 {result ? resultText : t('workspace.turn', { team: t(`team.${currentTurn.toLowerCase()}`) })}
               </span>
-              {view === '2d' && <button type="button" className="cg-button cg-button--small cg-button--ghost" aria-pressed={flipped} onClick={() => setFlipped(value => !value)}>
-                <span aria-hidden="true">↻</span> {t('workspace.flip')}
-              </button>}
+              {view === '2d' && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <label htmlFor="board-theme" className="cg-label">{t('theme.title')}</label>
+                  <select id="board-theme" className="cg-input cg-theme-select" value={theme} onChange={e => changeTheme(e.target.value)}>
+                    {BOARD_THEMES.map(value => <option key={value} value={value}>{t('theme.' + value)}</option>)}
+                  </select>
+                  <button type="button" className="cg-button cg-button--small cg-button--ghost" aria-pressed={flipped} onClick={() => setFlipped(value => !value)}>
+                    <span aria-hidden="true">↻</span> {t('workspace.flip')}
+                  </button>
+                </div>
+              )}
             </div>
-
+            {view === '2d' && themeWarning && <p role="status" className="mb-2 text-xs text-amber-300">{t('theme.storageWarning')}</p>}
             {view === '2d' ? (
               <BoardGrid squares={squares} availableDestinations={availableDestinations} captureDestinations={captureDestinations}
                 selectedSquareKey={selectedSquareKey} inCheckSquareKey={inCheckSquareKey} checkmateSquareKey={checkmateSquareKey}
-                lastMoveKeys={lastMoveKeys} flipped={flipped} onPickSquare={handlePickSquare} />
+                lastMoveKeys={lastMoveKeys} flipped={flipped} theme={theme} onPickSquare={handlePickSquare} />
             ) : (
               <div className="aspect-[1/1] overflow-hidden rounded-xl border border-line bg-background sm:aspect-[5/4]">
                 <SceneFallback message={t('workspace.sceneUnavailable')} action={t('workspace.return2d')} onFallback={() => setView('2d')}>
@@ -165,7 +177,7 @@ export default function Home(): JSX.Element {
         <GameDialog title={t('promotion.title')} titleId="promotion-modal-title" onClose={cancelPromotion}>
           <p className="mb-4 text-sm text-muted">{t('promotion.subtitle')}</p>
           <div className="grid grid-cols-2 gap-2">
-            {promotionTypes.map(type => <button type="button" key={type} className="cg-button" onClick={() => promote(type)}>{t(`piece.${type.toLowerCase()}`)}</button>)}
+            {promotionTypes.map(type => <button type="button" key={type} className="cg-button" onClick={() => promote(type)}><ChessPieceIcon className="h-9 w-9 shrink-0" type={type} team={currentTurn} />{t(`piece.${type.toLowerCase()}`)}</button>)}
           </div>
           <button type="button" className="cg-button mt-3 w-full" onClick={cancelPromotion}>{t('promotion.cancel')}</button>
         </GameDialog>

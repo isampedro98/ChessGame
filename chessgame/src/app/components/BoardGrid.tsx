@@ -4,12 +4,8 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { orientSquares, adjacentSquareIndex } from '@/app/chess-ui/boardPresentation';
 import type { SquareInfo } from '@/app/hooks/useChessUI';
 import { useTranslation } from '@/app/i18n/TranslationProvider';
-import { PieceType, Team } from '@/domain/chess';
-
-const glyphs: Record<PieceType, string> = {
-  [PieceType.King]: '♚', [PieceType.Queen]: '♛', [PieceType.Rook]: '♜',
-  [PieceType.Bishop]: '♝', [PieceType.Knight]: '♞', [PieceType.Pawn]: '♟',
-};
+import { ChessPieceIcon } from '@/app/components/ChessPieceIcon';
+import type { BoardTheme } from '@/application/chess/boardTheme';
 
 interface BoardGridProps {
   squares: SquareInfo[];
@@ -20,12 +16,13 @@ interface BoardGridProps {
   checkmateSquareKey?: string | null;
   lastMoveKeys?: readonly string[];
   flipped: boolean;
+  theme: BoardTheme;
   onPickSquare: (row: number, column: number) => void;
 }
 
 export function BoardGrid({
   squares, availableDestinations, captureDestinations, selectedSquareKey,
-  inCheckSquareKey, checkmateSquareKey, lastMoveKeys = [], flipped, onPickSquare,
+  inCheckSquareKey, checkmateSquareKey, lastMoveKeys = [], flipped, theme, onPickSquare,
 }: BoardGridProps) {
   const { t } = useTranslation();
   const [focusKey, setFocusKey] = useState('e2');
@@ -43,7 +40,7 @@ export function BoardGrid({
   }
 
   return (
-    <div className="cg-board" role="group" aria-label={t('board.title')}>
+    <div className="cg-board" data-theme={theme} role="group" aria-label={t('board.title')}>
       {ordered.map((square, index) => {
         const key = square.position.toKey();
         const selected = selectedSquareKey === key;
@@ -67,7 +64,7 @@ export function BoardGrid({
             onClick={() => onPickSquare(square.position.row, square.position.column)}>
             {index % 8 === 0 && <span aria-hidden="true" className="cg-coordinate left-1 top-1">{square.id[1]}</span>}
             {index >= 56 && <span aria-hidden="true" className="cg-coordinate bottom-1 right-1">{square.id[0]}</span>}
-            {piece && <span aria-hidden="true" className="cg-piece" data-team={piece.team === Team.White ? 'WHITE' : 'BLACK'}>{glyphs[piece.type]}</span>}
+            {piece && <ChessPieceIcon className="cg-piece" team={piece.team} type={piece.type} />}
           </button>
         );
       })}

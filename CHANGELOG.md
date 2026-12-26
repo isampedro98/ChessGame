@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — 0.9.1 2D visual increment
+- Replace Unicode board pieces with six original SVG silhouettes in two team colors; reuse the artwork in promotion and branding.
+- Add three 2D board palettes (olive, classic blue-gray, wood-toned) and a localized selector with validated local preference storage and safe fallback.
+- Preserve square coordinates, keyboard and pointer interaction, game/session state and existing 3D models. No new dependencies or formal version bump.
+
 ## [Unreleased] — 0.9.0 UI candidate
 - Consolidate remaining work and graphical roadmap in [TODOs.md](TODOs.md); preserve original improvement specifications.
 - Replace the development-oriented layout with a responsive chess workspace and shared charcoal/olive design tokens.
