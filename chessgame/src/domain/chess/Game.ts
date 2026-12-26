@@ -9,7 +9,8 @@ import { EnPassantMove } from './moves/EnPassantMove';
 import { PromotionMove } from './moves/PromotionMove';
 
 /** Half-moves (plies) since last capture or pawn move; used for 50-move rule. */
-const FIFTY_MOVE_THRESHOLD = 50;
+const FIFTY_MOVE_THRESHOLD = 100;
+const PROMOTIONS = [PieceType.Queen, PieceType.Rook, PieceType.Bishop, PieceType.Knight];
 
 interface MoveRecord {
   move: Move;
@@ -22,6 +23,8 @@ export interface GameFromFENOptions {
   turn?: Team;
   halfMoveClock?: number;
   castlingRights?: string;
+  enPassantTarget?: Position | null;
+  fullMoveNumber?: number;
 }
 
 export class Game {
@@ -30,18 +33,47 @@ export class Game {
   private readonly history: MoveRecord[] = [];
   /** Half-move count for 50-move rule: resets on capture or pawn move. */
   private halfMovesWithoutCaptureOrPawn = 0;
-  /** Stack of halfMove values before each move, for undo. */
-  private readonly halfMoveStack: number[] = [];
-  /** Position keys after each move (board + turn + castling + ep) for threefold repetition. */
+  private castlingRights: string;
+  private enPassantTarget: Position | null;
+  private fullMoveNumber: number;
+  private readonly initialFEN: string;
   private readonly positionKeys: string[] = [];
-  /** When set (e.g. from FEN), used instead of hasMoved for castling; updated on king/rook move. */
-  private castlingRightsOverride: string | null = null;
+  private readonly stateStack: {
+    halfMove: number;
+    fullMove: number;
+    castling: string;
+    enPassant: Position | null;
+  }[] = [];
 
   constructor(pieces: Piece[], options?: GameFromFENOptions) {
     this.board = new Board(pieces);
     if (options?.turn !== undefined) this.turn = options.turn;
     if (options?.halfMoveClock !== undefined) this.halfMovesWithoutCaptureOrPawn = options.halfMoveClock;
-    if (options?.castlingRights !== undefined) this.castlingRightsOverride = options.castlingRights || '-';
+    this.fullMoveNumber = options?.fullMoveNumber ?? 1;
+    this.enPassantTarget = options?.enPassantTarget ?? null;
+    this.castlingRights = options?.castlingRights ?? this.inferCastlingRights();
+    this.initialFEN = this.toFEN();
+    this.positionKeys.push(this.getPositionKey());
+  }
+
+  getInitialFEN(): string {
+    return this.initialFEN;
+  }
+
+  private inferCastlingRights(): string {
+    let rights = '';
+    for (const [team, row, kingSide, queenSide] of [
+      [Team.White, 0, 'K', 'Q'],
+      [Team.Black, 7, 'k', 'q'],
+    ] as const) {
+      const king = this.board.getPiece(Position.fromCoordinates(row, 4));
+      if (king?.type !== PieceType.King || king.team !== team) continue;
+      for (const [col, right] of [[7, kingSide], [0, queenSide]] as const) {
+        const rook = this.board.getPiece(Position.fromCoordinates(row, col));
+        if (rook?.team === team && rook.type === PieceType.Rook) rights += right;
+      }
+    }
+    return rights || '-';
   }
 
   getBoard(): Board {
@@ -59,7 +91,7 @@ export class Game {
 
   /** Full move number (1-based); for FEN. */
   getFullMoveNumber(): number {
-    return 1 + Math.floor(this.history.length / 2);
+    return this.fullMoveNumber;
   }
 
   /** Whether the given team's king is in check in the current position. */
@@ -104,41 +136,8 @@ export class Game {
     }
     const placement = ranks.join('/');
     const activeColor = this.turn === Team.White ? 'w' : 'b';
-    const e1 = Position.fromCoordinates(0, 4);
-    const a1 = Position.fromCoordinates(0, 0);
-    const h1 = Position.fromCoordinates(0, 7);
-    const e8 = Position.fromCoordinates(7, 4);
-    const a8 = Position.fromCoordinates(7, 0);
-    const h8 = Position.fromCoordinates(7, 7);
-    let castling = '';
-    const wk = board.getPiece(e1);
-    if (wk?.type === PieceType.King && wk.team === Team.White && !this.hasMoved(wk.id)) {
-      const rh = board.getPiece(h1);
-      if (rh?.type === PieceType.Rook && rh.team === Team.White && !this.hasMoved(rh.id)) castling += 'K';
-      const ra = board.getPiece(a1);
-      if (ra?.type === PieceType.Rook && ra.team === Team.White && !this.hasMoved(ra.id)) castling += 'Q';
-    }
-    const bk = board.getPiece(e8);
-    if (bk?.type === PieceType.King && bk.team === Team.Black && !this.hasMoved(bk.id)) {
-      const rh = board.getPiece(h8);
-      if (rh?.type === PieceType.Rook && rh.team === Team.Black && !this.hasMoved(rh.id)) castling += 'k';
-      const ra = board.getPiece(a8);
-      if (ra?.type === PieceType.Rook && ra.team === Team.Black && !this.hasMoved(ra.id)) castling += 'q';
-    }
-    if (!castling) castling = '-';
-    let ep = '-';
-    const last = this.history[this.history.length - 1];
-    if (last) {
-      const { move } = last;
-      const piece = board.getPiece(move.to);
-      if (piece?.type === PieceType.Pawn && Math.abs(move.to.row - move.from.row) === 2) {
-        const epRow = (move.from.row + move.to.row) / 2;
-        ep = Position.fromCoordinates(epRow, move.to.column).toAlgebraic();
-      }
-    }
-    const halfMove = this.getHalfMoveClock();
-    const fullMove = this.getFullMoveNumber();
-    return `${placement} ${activeColor} ${castling} ${ep} ${halfMove} ${fullMove}`;
+    const ep = this.enPassantTarget?.toAlgebraic() ?? '-';
+    return `${placement} ${activeColor} ${this.castlingRights} ${ep} ${this.getHalfMoveClock()} ${this.getFullMoveNumber()}`;
   }
 
   // Winner detection helpers
@@ -176,141 +175,34 @@ export class Game {
   }
 
   private hasLegalMove(team: Team): boolean {
-    const pieces = this.board.getPiecesByTeam(team);
-    for (const piece of pieces) {
-      const moves = this.generateMovesFor(piece.id);
-      for (const move of moves) {
-        const clone = this.board.clone();
-        try {
-          move.execute(clone);
-        } catch {
-          continue;
-        }
-        if (!this.isInCheck(clone, team)) {
-          return true;
-        }
-      }
-    }
-    return false;
+    return this.board.getPiecesByTeam(team).some((piece) => this.generateMovesFor(piece.id).length > 0);
   }
 
   private hasInsufficientMaterial(): boolean {
-    const pieces = this.board.allPieces();
-    const nonKings = pieces.filter((piece) => piece.type !== PieceType.King);
-
-    if (nonKings.length === 0) {
-      return true;
-    }
-
-    const counts = {
-      white: { bishops: [] as number[], knights: 0 },
-      black: { bishops: [] as number[], knights: 0 },
-    };
-
-    for (const piece of nonKings) {
-      if ([PieceType.Pawn, PieceType.Rook, PieceType.Queen].includes(piece.type)) {
-        return false;
-      }
-      const key = piece.team === Team.White ? 'white' : 'black';
-      if (piece.type === PieceType.Bishop) {
-        const pos = piece.getPosition();
-        counts[key].bishops.push((pos.row + pos.column) % 2);
-      } else if (piece.type === PieceType.Knight) {
-        counts[key].knights += 1;
-      }
-    }
-
-    const whiteMinors = counts.white.bishops.length + counts.white.knights;
-    const blackMinors = counts.black.bishops.length + counts.black.knights;
-    const totalMinors = whiteMinors + blackMinors;
-
-    if (totalMinors <= 1) {
-      return true;
-    }
-
-    if (totalMinors === 2) {
-      if (whiteMinors === 1 && blackMinors === 1) {
-        return true;
-      }
-
-      if (whiteMinors === 2 && blackMinors === 0) {
-        return counts.white.knights === 2;
-      }
-
-      if (blackMinors === 2 && whiteMinors === 0) {
-        return counts.black.knights === 2;
-      }
-    }
-
-    return false;
+    const nonKings = this.board.allPieces().filter((p) => p.type !== PieceType.King);
+    if (nonKings.some((p) => [PieceType.Pawn, PieceType.Rook, PieceType.Queen].includes(p.type))) return false;
+    if (nonKings.length <= 1) return true;
+    // Only bishops on squares of the same color cannot produce a legal mate.
+    return nonKings.every((p) => p.type === PieceType.Bishop &&
+      (p.getPosition().row + p.getPosition().column) % 2 ===
+      (nonKings[0].getPosition().row + nonKings[0].getPosition().column) % 2);
   }
 
-  private hasMoved(pieceId: string): boolean {
-    return this.history.some((record) => record.move.pieceId === pieceId);
-  }
-
-  /** Builds a key for the current position (board + turn + castling + ep) for threefold repetition. */
   private getPositionKey(): string {
-    const board = this.board;
-    let boardPart = '';
-    for (let row = 7; row >= 0; row -= 1) {
-      for (let col = 0; col < 8; col += 1) {
-        const pos = Position.fromCoordinates(row, col);
-        const piece = board.getPiece(pos);
-        if (!piece) {
-          boardPart += '.';
-          continue;
-        }
-        const c = { [PieceType.Pawn]: 'P', [PieceType.Knight]: 'N', [PieceType.Bishop]: 'B', [PieceType.Rook]: 'R', [PieceType.Queen]: 'Q', [PieceType.King]: 'K' }[piece.type];
-        boardPart += piece.team === Team.White ? c : c.toLowerCase();
-      }
-    }
-    const turnChar = this.turn === Team.White ? 'w' : 'b';
-    let castling: string;
-    if (this.castlingRightsOverride !== null) {
-      castling = this.castlingRightsOverride || '-';
-    } else {
-      const e1 = Position.fromCoordinates(0, 4);
-      const a1 = Position.fromCoordinates(0, 0);
-      const h1 = Position.fromCoordinates(0, 7);
-      const e8 = Position.fromCoordinates(7, 4);
-      const a8 = Position.fromCoordinates(7, 0);
-      const h8 = Position.fromCoordinates(7, 7);
-      castling = '';
-      const wk = board.getPiece(e1);
-      if (wk?.type === PieceType.King && wk.team === Team.White && !this.hasMoved(wk.id)) {
-        const rh = board.getPiece(h1);
-        if (rh?.type === PieceType.Rook && rh.team === Team.White && !this.hasMoved(rh.id)) castling += 'K';
-        const ra = board.getPiece(a1);
-        if (ra?.type === PieceType.Rook && ra.team === Team.White && !this.hasMoved(ra.id)) castling += 'Q';
-      }
-      const bk = board.getPiece(e8);
-      if (bk?.type === PieceType.King && bk.team === Team.Black && !this.hasMoved(bk.id)) {
-        const rh = board.getPiece(h8);
-        if (rh?.type === PieceType.Rook && rh.team === Team.Black && !this.hasMoved(rh.id)) castling += 'k';
-        const ra = board.getPiece(a8);
-        if (ra?.type === PieceType.Rook && ra.team === Team.Black && !this.hasMoved(ra.id)) castling += 'q';
-      }
-      if (!castling) castling = '-';
-    }
-    let ep = '-';
-    const last = this.history[this.history.length - 1];
-    if (last) {
-      const { move } = last;
-      const piece = board.getPiece(move.to);
-      if (piece?.type === PieceType.Pawn && Math.abs(move.to.row - move.from.row) === 2) {
-        const epRow = (move.from.row + move.to.row) / 2;
-        ep = Position.fromCoordinates(epRow, move.to.column).toAlgebraic();
-      }
-    }
-    return `${boardPart}${turnChar}${castling}${ep}`;
+    const [placement, turn, castling] = this.toFEN().split(' ');
+    // An EP target distinguishes positions only when a legal capture exists.
+    const canCapture = this.enPassantTarget !== null && this.board.getPiecesByTeam(this.turn)
+      .some((piece) => this.enPassantMovesFor(piece).some((move) => {
+        const clone = this.board.clone();
+        move.execute(clone);
+        return !this.isInCheck(clone, this.turn);
+      }));
+    return `${placement} ${turn} ${castling} ${canCapture ? this.enPassantTarget!.toAlgebraic() : '-'}`;
   }
 
   private hasThreefoldRepetition(): boolean {
-    if (this.positionKeys.length === 0) return false;
     const current = this.getPositionKey();
-    const count = this.positionKeys.filter((k) => k === current).length;
-    return count >= 3;
+    return this.positionKeys.filter((key) => key === current).length >= 3;
   }
 
   private hasFiftyMoveDraw(): boolean {
@@ -326,15 +218,8 @@ export class Game {
       return [];
     }
     const team = king.team;
-    if (this.castlingRightsOverride !== null) {
-      const canK = team === Team.White ? this.castlingRightsOverride.includes('K') : this.castlingRightsOverride.includes('k');
-      const canQ = team === Team.White ? this.castlingRightsOverride.includes('Q') : this.castlingRightsOverride.includes('q');
-      if (!canK && !canQ) return [];
-    } else if (this.hasMoved(king.id)) {
-      return [];
-    }
-
-    const row = king.getPosition().row;
+    const row = team === Team.White ? 0 : 7;
+    if (!king.getPosition().equals(Position.fromCoordinates(row, 4))) return [];
     if (this.isInCheck(this.board, team)) {
       return [];
     }
@@ -344,14 +229,10 @@ export class Game {
 
     const kingSideRookFrom = Position.fromCoordinates(row, 7);
     const kingSideRook = this.board.getPiece(kingSideRookFrom);
-    const canCastleKingside = this.castlingRightsOverride !== null
-      ? (team === Team.White ? this.castlingRightsOverride.includes('K') : this.castlingRightsOverride.includes('k'))
-      : !this.hasMoved(king.id);
+    const canCastleKingside = this.castlingRights.includes(team === Team.White ? 'K' : 'k');
     if (
-      kingSideRook &&
-      kingSideRook.type === PieceType.Rook &&
-      kingSideRook.team === team &&
-      (this.castlingRightsOverride !== null ? canCastleKingside : !this.hasMoved(kingSideRook.id))
+      kingSideRook && kingSideRook.type === PieceType.Rook &&
+      kingSideRook.team === team && canCastleKingside
     ) {
       const f = Position.fromCoordinates(row, 5);
       const g = Position.fromCoordinates(row, 6);
@@ -367,14 +248,10 @@ export class Game {
 
     const queenSideRookFrom = Position.fromCoordinates(row, 0);
     const queenSideRook = this.board.getPiece(queenSideRookFrom);
-    const canCastleQueenside = this.castlingRightsOverride !== null
-      ? (team === Team.White ? this.castlingRightsOverride.includes('Q') : this.castlingRightsOverride.includes('q'))
-      : !this.hasMoved(king.id);
+    const canCastleQueenside = this.castlingRights.includes(team === Team.White ? 'Q' : 'q');
     if (
-      queenSideRook &&
-      queenSideRook.type === PieceType.Rook &&
-      queenSideRook.team === team &&
-      (this.castlingRightsOverride !== null ? canCastleQueenside : !this.hasMoved(queenSideRook.id))
+      queenSideRook && queenSideRook.type === PieceType.Rook &&
+      queenSideRook.team === team && canCastleQueenside
     ) {
       const b = Position.fromCoordinates(row, 1);
       const c = Position.fromCoordinates(row, 2);
@@ -394,40 +271,16 @@ export class Game {
   }
 
   private enPassantMovesFor(pawn: Piece): Move[] {
-    if (pawn.type !== PieceType.Pawn) {
-      return [];
-    }
-    const lastMove = this.history[this.history.length - 1]?.move;
-    if (!lastMove) {
-      return [];
-    }
-
-    const lastPiece = this.board.getPiece(lastMove.to);
-    if (!lastPiece || lastPiece.type !== PieceType.Pawn || lastPiece.team === pawn.team) {
-      return [];
-    }
-
-    const rowDelta = Math.abs(lastMove.to.row - lastMove.from.row);
-    if (rowDelta !== 2) {
-      return [];
-    }
-
-    const pawnPos = pawn.getPosition();
-    if (pawnPos.row !== lastMove.to.row) {
-      return [];
-    }
-    if (Math.abs(pawnPos.column - lastMove.to.column) !== 1) {
-      return [];
-    }
-
+    const target = this.enPassantTarget;
+    if (pawn.type !== PieceType.Pawn || !target || !this.board.isEmpty(target)) return [];
+    const from = pawn.getPosition();
     const direction = pawn.team === Team.White ? 1 : -1;
-    const destination = pawnPos.shift(direction, lastMove.to.column - pawnPos.column);
-    if (!destination) {
-      return [];
-    }
-
-    const capturedPos = Position.fromCoordinates(lastMove.to.row, lastMove.to.column);
-    return [new EnPassantMove(pawn.id, pawnPos, destination, capturedPos)];
+    if (from.row !== (pawn.team === Team.White ? 4 : 3) ||
+        target.row !== from.row + direction || Math.abs(target.column - from.column) !== 1) return [];
+    const capturedPos = Position.fromCoordinates(from.row, target.column);
+    const captured = this.board.getPiece(capturedPos);
+    if (captured?.type !== PieceType.Pawn || captured.team === pawn.team) return [];
+    return [new EnPassantMove(pawn.id, from, target, capturedPos)];
   }
 
   getResult(): GameResult {
@@ -437,21 +290,11 @@ export class Game {
       return 'DRAW';
     }
 
-    if (this.hasInsufficientMaterial()) {
-      return 'DRAW';
-    }
-
-    if (this.hasThreefoldRepetition()) {
-      return 'DRAW';
-    }
-
-    if (this.hasFiftyMoveDraw()) {
-      return 'DRAW';
-    }
-
     const current = this.turn;
-    if (this.hasLegalMove(current)) return null;
-    return this.isInCheck(this.board, current) ? oppositeTeam(current) : 'DRAW';
+    if (!this.hasLegalMove(current)) return this.isInCheck(this.board, current) ? oppositeTeam(current) : 'DRAW';
+    // Casual policy: automatically accept the claimable threefold/50-move draws.
+    if (this.hasInsufficientMaterial() || this.hasThreefoldRepetition() || this.hasFiftyMoveDraw()) return 'DRAW';
+    return null;
   }
 
   getWinner(): Team | null {
@@ -471,51 +314,55 @@ export class Game {
       throw new Error('The piece specified does not match the move descriptor.');
     }
 
+    // Validate untrusted move intents against the current legal move set.
+    // Execute only the canonical move, never externally supplied special-move metadata.
+    if (move instanceof PromotionMove) move.validate(this.board);
+    const legal = this.generateMovesFor(piece.id).find((candidate) =>
+      candidate.from.equals(move.from) && candidate.to.equals(move.to) &&
+      candidate.constructor === move.constructor &&
+      (!(candidate instanceof PromotionMove) ||
+        (move instanceof PromotionMove && candidate.promotionType === move.promotionType)));
+    if (!legal) throw new Error('Illegal move in the current position.');
     const wasPawn = piece.type === PieceType.Pawn;
-    move.validate(this.board);
-    const resolution = move.execute(this.board);
-    if (this.isInCheck(this.board, this.turn)) {
-      move.revert(this.board, resolution);
-      throw new Error('Move leaves the king in check.');
-    }
-    if (this.castlingRightsOverride !== null && this.castlingRightsOverride !== '-') {
-      let next = this.castlingRightsOverride;
-      if (piece.type === PieceType.King) {
-        if (piece.team === Team.White) next = next.replace(/K/g, '').replace(/Q/g, '');
-        else next = next.replace(/k/g, '').replace(/q/g, '');
-      } else if (piece.type === PieceType.Rook) {
-        const from = move.from;
-        if (from.row === 0 && from.column === 7) next = next.replace(/K/g, '');
-        if (from.row === 0 && from.column === 0) next = next.replace(/Q/g, '');
-        if (from.row === 7 && from.column === 7) next = next.replace(/k/g, '');
-        if (from.row === 7 && from.column === 0) next = next.replace(/q/g, '');
-      }
-      this.castlingRightsOverride = next || '-';
-    }
-
-    this.history.push({ move, resolution });
+    const before = {
+      halfMove: this.halfMovesWithoutCaptureOrPawn,
+      fullMove: this.fullMoveNumber,
+      castling: this.castlingRights,
+      enPassant: this.enPassantTarget,
+    };
+    const captured = this.board.getPiece(legal.to);
+    const resolution = legal.execute(this.board);
+    let rights = this.castlingRights;
+    const removeRookRight = (team: Team, square: Position) => {
+      if (square.row !== (team === Team.White ? 0 : 7)) return;
+      if (square.column === 0) rights = rights.replace(team === Team.White ? 'Q' : 'q', '');
+      if (square.column === 7) rights = rights.replace(team === Team.White ? 'K' : 'k', '');
+    };
+    if (piece.type === PieceType.King) rights = rights.replace(piece.team === Team.White ? /[KQ]/g : /[kq]/g, '');
+    if (piece.type === PieceType.Rook) removeRookRight(piece.team, legal.from);
+    if (captured?.type === PieceType.Rook) removeRookRight(captured.team, legal.to);
+    this.castlingRights = rights || '-';
+    this.enPassantTarget = wasPawn && Math.abs(legal.to.row - legal.from.row) === 2
+      ? Position.fromCoordinates((legal.from.row + legal.to.row) / 2, legal.to.column)
+      : null;
+    this.history.push({ move: legal, resolution });
+    this.stateStack.push(before);
+    if (this.turn === Team.Black) this.fullMoveNumber += 1;
     this.turn = oppositeTeam(this.turn);
-
-    this.halfMoveStack.push(this.halfMovesWithoutCaptureOrPawn);
-    if (resolution.capturedPiece || wasPawn) {
-      this.halfMovesWithoutCaptureOrPawn = 0;
-    } else {
-      this.halfMovesWithoutCaptureOrPawn += 1;
-    }
+    this.halfMovesWithoutCaptureOrPawn = resolution.capturedPiece || wasPawn ? 0 : before.halfMove + 1;
     this.positionKeys.push(this.getPositionKey());
   }
 
   undoLastMove(): void {
     const record = this.history.pop();
-    if (!record) {
-      return;
-    }
-    this.positionKeys.pop();
-    const prevHalf = this.halfMoveStack.pop();
-    if (prevHalf !== undefined) {
-      this.halfMovesWithoutCaptureOrPawn = prevHalf;
-    }
+    const before = this.stateStack.pop();
+    if (!record || !before) return;
     record.move.revert(this.board, record.resolution);
+    this.positionKeys.pop();
+    this.halfMovesWithoutCaptureOrPawn = before.halfMove;
+    this.fullMoveNumber = before.fullMove;
+    this.castlingRights = before.castling;
+    this.enPassantTarget = before.enPassant;
     this.turn = oppositeTeam(this.turn);
   }
 
@@ -531,8 +378,8 @@ export class Game {
     let candidates = piece.generateMoves(this.board);
     if (piece.type === PieceType.Pawn) {
       const promotionRow = this.promotionRow(piece.team);
-      candidates = candidates.map((move) =>
-        move.to.row === promotionRow ? new PromotionMove(piece.id, move.from, move.to) : move,
+      candidates = candidates.flatMap((move) =>
+        move.to.row === promotionRow ? PROMOTIONS.map((type) => new PromotionMove(piece.id, move.from, move.to, type)) : [move],
       );
       candidates = [...candidates, ...this.enPassantMovesFor(piece)];
     }
@@ -541,6 +388,7 @@ export class Game {
     }
 
     return candidates.filter((move) => {
+      if (this.board.getPiece(move.to)?.type === PieceType.King) return false;
       const clone = this.board.clone();
       try {
         move.execute(clone);

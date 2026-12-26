@@ -23,6 +23,10 @@ export class PromotionMove extends Move {
     super(pieceId, from, to);
   }
 
+  get promotionType(): PieceType {
+    return this.promoteTo;
+  }
+
   description(): string {
     return `${this.from.toAlgebraic()} -> ${this.to.toAlgebraic()} = ${this.promoteTo}`;
   }

@@ -5,6 +5,7 @@ import { Position } from '@/domain/chess/core/Position';
 import { Team } from '@/domain/chess/core/Team';
 import { King, Pawn, Rook } from '@/domain/chess/pieces';
 import { createStandardGame } from '@/domain/chess';
+import { createGameFromFEN } from '@/domain/chess/fromFEN';
 
 const perft = (game: Game, depth: number): number => {
   if (depth === 0) return 1;
@@ -23,10 +24,17 @@ const perft = (game: Game, depth: number): number => {
 };
 
 describe('perft', () => {
-  test('starting position (depth 1-2)', () => {
+  test('starting position (depth 1-3)', () => {
     const game = createStandardGame();
     expect(perft(game, 1)).toBe(20);
     expect(perft(game, 2)).toBe(400);
+    expect(perft(game, 3)).toBe(8902);
+  });
+
+  test('kiwipete position (depth 1-2)', () => {
+    const game = createGameFromFEN('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1');
+    expect(perft(game, 1)).toBe(48);
+    expect(perft(game, 2)).toBe(2039);
   });
 
   test('castling availability', () => {

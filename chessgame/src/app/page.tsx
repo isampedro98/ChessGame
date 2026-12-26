@@ -15,7 +15,6 @@ import { useTranslation } from '@/app/i18n/TranslationProvider';
 import ChessScene from '@/app/components/ChessScene';
 import {
 	createStandardGame,
-	createSwappedGame,
 	Move,
 	Position,
 	Team,
@@ -31,7 +30,7 @@ import { createGameFromFEN } from '@/domain/chess/fromFEN';
 
 const STATS_KEY = 'chess.stats';
 const STATS_SCHEMA_VERSION = 1;
-const GAME_SCHEMA_VERSION = 2;
+const GAME_SCHEMA_VERSION = 3;
 
 type GameSummary = {
 	id: string;
@@ -232,7 +231,7 @@ const currentGameStartRef = useRef<string>(new Date().toISOString());
 	}, [game]);
 
 	const handleNewGame = () => {
-		if (game.moveHistory().length > 0) {
+		if (game.moveHistory().length > 0 && !gameEndPersistedRef.current) {
 			const summary = summarizeGame();
 			const winsWhite = stats.winsWhite + (summary.winner === 'WHITE' ? 1 : 0);
 			const winsBlack = stats.winsBlack + (summary.winner === 'BLACK' ? 1 : 0);
@@ -258,7 +257,7 @@ const currentGameStartRef = useRef<string>(new Date().toISOString());
 	const handleExportGame = () => {
 		const history = game.moveHistory();
 		const records: Record<string, unknown>[] = [];
-		const temp = createStandardGame();
+		const temp = createGameFromFEN(game.getInitialFEN());
 		for (const record of history) {
 			const move = buildMoveForBoard(temp.getBoard(), record);
 			if (!move) break;
@@ -286,7 +285,7 @@ const currentGameStartRef = useRef<string>(new Date().toISOString());
 			}
 			records.push(rec);
 		}
-		const blob = new Blob([JSON.stringify({ schemaVersion: GAME_SCHEMA_VERSION, moves: records }, null, 2)], { type: 'application/json' });
+		const blob = new Blob([JSON.stringify({ schemaVersion: GAME_SCHEMA_VERSION, initialFEN: game.getInitialFEN(), moves: records }, null, 2)], { type: 'application/json' });
 		const url = URL.createObjectURL(blob);
 		const a = document.createElement('a'); a.href = url; a.download = 'chess-game.json'; a.click();
 		URL.revokeObjectURL(url);
@@ -308,13 +307,15 @@ const currentGameStartRef = useRef<string>(new Date().toISOString());
 				persistStats(coerceStats(json));
 			}
 			if (Array.isArray(json.moves)) {
-				const fresh = createStandardGame();
+				if (json.schemaVersion > GAME_SCHEMA_VERSION) throw new Error('Unsupported game schema version');
+				if (json.schemaVersion === 3 && typeof json.initialFEN !== 'string') throw new Error('Missing initial FEN');
+				const fresh = typeof json.initialFEN === 'string' ? createGameFromFEN(json.initialFEN) : createStandardGame();
 				let lastError: string | null = null;
 				for (const m of json.moves) {
 					try {
 						const from = typeof m.from === 'string' ? Position.fromAlgebraic(m.from) : Position.fromCoordinates(m.from.row, m.from.column);
 						const to = typeof m.to === 'string' ? Position.fromAlgebraic(m.to) : Position.fromCoordinates(m.to.row, m.to.column);
-						let pieceId: string | null = typeof m.pieceId === 'string' ? m.pieceId : null;
+						let pieceId: string | null = json.schemaVersion !== 3 && typeof m.pieceId === 'string' ? m.pieceId : null;
 						if (!pieceId) {
 							const pieceAtFrom = fresh.getBoard().getPiece(from);
 							pieceId = pieceAtFrom ? pieceAtFrom.id : null;
@@ -353,6 +354,7 @@ const currentGameStartRef = useRef<string>(new Date().toISOString());
 							move = new SimpleMove(pieceId, from, to);
 						}
 						fresh.executeMove(move);
+						if (json.schemaVersion === 3 && m.fen !== fresh.toFEN()) throw new Error('Move FEN does not match replay');
 					} catch (err) {
 						lastError = err instanceof Error ? err.message : 'Invalid move in JSON';
 						break;
@@ -363,6 +365,11 @@ const currentGameStartRef = useRef<string>(new Date().toISOString());
 					ev.target.value = '';
 					return;
 				}
+				gameEndPersistedRef.current = false;
+				setPendingSummary(null);
+				setTrainingFeedback(null);
+				setPendingPromotion(null);
+				currentGameStartRef.current = new Date().toISOString();
 				setGame(fresh);
 				setShowImportModal(false);
 			}
@@ -376,6 +383,11 @@ const currentGameStartRef = useRef<string>(new Date().toISOString());
 		setImportError(null);
 		try {
 			const fresh = createGameFromFEN(fenInput.trim());
+			gameEndPersistedRef.current = false;
+			setPendingSummary(null);
+			setTrainingFeedback(null);
+			setPendingPromotion(null);
+			currentGameStartRef.current = new Date().toISOString();
 			setGame(fresh);
 			setFenInput('');
 			setShowImportModal(false);
@@ -386,7 +398,7 @@ const currentGameStartRef = useRef<string>(new Date().toISOString());
   // Bot move effect: when it's bot's turn, pick a capture-first move and simulate clicks
   const performBotMove = useCallback(() => {
     if (!botEnabled) return;
-    if (pendingSummary) return;
+    if (pendingSummary || game.getResult() !== null || (maxMoves !== null && history.length >= maxMoves)) return;
     if (botBusyRef.current) return;
     if (game.getTurn() !== botSide) return;
 
@@ -414,14 +426,15 @@ const currentGameStartRef = useRef<string>(new Date().toISOString());
     }
     applyMove(selection.move);
     botBusyRef.current = false;
-  }, [applyMove, botEnabled, botSide, game, history.length, pendingSummary]);
+  }, [applyMove, botEnabled, botSide, game, history.length, maxMoves, pendingSummary]);
 
   useEffect(() => { performBotMove(); }, [history.length, performBotMove]);
 
   const handleRematchSwapColors = () => {
     gameEndPersistedRef.current = false;
     setPendingSummary(null);
-    setGame(createSwappedGame());
+    setGame(createStandardGame());
+    if (botEnabled) setBotSide((side) => side === Team.White ? Team.Black : Team.White);
     currentGameStartRef.current = new Date().toISOString();
     setTrainingFeedback(null);
     setPendingPromotion(null);

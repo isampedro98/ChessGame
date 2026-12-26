@@ -39,10 +39,10 @@ export function createGameFromFEN(fen: string): Game {
     throw new Error('Invalid FEN: empty string');
   }
   const parts = trimmed.split(/\s+/);
-  if (parts.length < 6) {
+  if (parts.length !== 6) {
     throw new Error('Invalid FEN: expected 6 fields (placement active castling ep halfMove fullMove)');
   }
-  const [placement, activeColor, castlingRights, , halfMoveStr] = parts;
+  const [placement, activeColor, castlingRights, ep, halfMoveStr, fullMoveStr] = parts;
 
   const ranks = placement.split('/');
   if (ranks.length !== 8) {
@@ -101,15 +101,45 @@ export function createGameFromFEN(fen: string): Game {
     throw new Error('Invalid FEN: active color must be "w" or "b"');
   }
 
-  const halfMove = Number.parseInt(halfMoveStr, 10);
-  if (!Number.isInteger(halfMove) || halfMove < 0) {
+  const halfMove = Number(halfMoveStr);
+  if (!/^\d+$/.test(halfMoveStr) || !Number.isSafeInteger(halfMove) || halfMove < 0) {
     throw new Error('Invalid FEN: halfmove clock must be a non-negative integer');
   }
 
+  if (!/^(?:-|K?Q?k?q?)$/.test(castlingRights) || !castlingRights) {
+    throw new Error('Invalid FEN: castling rights');
+  }
+  if (ep !== '-' && !new RegExp(turn === Team.White ? '^[a-h]6$' : '^[a-h]3$').test(ep)) {
+    throw new Error('Invalid FEN: en passant target');
+  }
+  // Rights are state, not inferred later from pieces that arrive on home squares.
+  for (const [right, team, row, col] of [
+    ['K', Team.White, 0, 7], ['Q', Team.White, 0, 0],
+    ['k', Team.Black, 7, 7], ['q', Team.Black, 7, 0],
+  ] as const) {
+    if (!castlingRights.includes(right)) continue;
+    const king = pieces.find((p) => p.team === team && p.type === PieceType.King && p.getPosition().equals(Position.fromCoordinates(row, 4)));
+    const rook = pieces.find((p) => p.team === team && p.type === PieceType.Rook && p.getPosition().equals(Position.fromCoordinates(row, col)));
+    if (!king || !rook) throw new Error('Invalid FEN: castling rights require home king and rook');
+  }
+  if (ep !== '-') {
+    const target = Position.fromAlgebraic(ep);
+    const pawnRow = target.row + (turn === Team.White ? -1 : 1);
+    const pawn = pieces.find((p) => p.getPosition().equals(Position.fromCoordinates(pawnRow, target.column)));
+    if (pieces.some((p) => p.getPosition().equals(target)) || pawn?.type !== PieceType.Pawn || pawn.team === turn) {
+      throw new Error('Invalid FEN: en passant target has no matching opposing pawn');
+    }
+  }
+  const fullMove = Number(fullMoveStr);
+  if (!/^\d+$/.test(fullMoveStr) || !Number.isSafeInteger(fullMove) || fullMove < 1) {
+    throw new Error('Invalid FEN: fullmove number must be a positive integer');
+  }
   const options: GameFromFENOptions = {
     turn,
     halfMoveClock: halfMove,
-    castlingRights: castlingRights === '-' ? '-' : castlingRights,
+    castlingRights,
+    enPassantTarget: ep === '-' ? null : Position.fromAlgebraic(ep),
+    fullMoveNumber: fullMove,
   };
 
   return new Game(pieces, options);

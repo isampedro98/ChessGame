@@ -5,6 +5,7 @@ import { Position } from '@/domain/chess/core/Position';
 import { Team } from '@/domain/chess/core/Team';
 import { Bishop, King, Knight, Pawn, Queen } from '@/domain/chess/pieces';
 import { SimpleMove } from '@/domain/chess/moves/SimpleMove';
+import { createGameFromFEN } from '@/domain/chess/fromFEN';
 import { createStandardGame } from '@/domain/chess/factories/createStandardGame';
 
 describe('game result (draws)', () => {
@@ -70,28 +71,16 @@ describe('game result (draws)', () => {
     play('g8', 'f6'); // 3...Nf6
     play('f3', 'g1'); // 4.Ng1
     play('f6', 'g8'); // 4...Ng8
-    play('g1', 'f3'); // 5.Nf3 - position (black to move) now occurred 3rd time
     expect(game.getResult()).toBe('DRAW');
   });
 
-  test('50-move rule: 50 half-moves without capture or pawn move is draw', () => {
-    const wk = new King('wk', Team.White, Position.fromAlgebraic('e1'));
-    const wn = new Knight('wn', Team.White, Position.fromAlgebraic('c3'));
-    const bk = new King('bk', Team.Black, Position.fromAlgebraic('e8'));
-    const bn = new Knight('bn', Team.Black, Position.fromAlgebraic('c6'));
-    const game = new Game([wk, wn, bk, bn]);
-    const cycle = [
-      ['c3', 'd5'],
-      ['c6', 'e5'],
-      ['d5', 'c3'],
-      ['e5', 'c6'],
-    ];
-    for (let i = 0; i < 50; i += 1) {
-      const [from, to] = cycle[i % 4];
-      const piece = game.getBoard().getPiece(Position.fromAlgebraic(from));
-      if (!piece) throw new Error(`No piece at ${from}`);
-      game.executeMove(new SimpleMove(piece.id, Position.fromAlgebraic(from), Position.fromAlgebraic(to)));
-    }
-    expect(game.getResult()).toBe('DRAW');
+  test('50-move rule: 100 half-moves without capture or pawn move', () => {
+    const before = createGameFromFEN('r3k2r/8/8/8/8/8/8/R3K2R w - - 99 1');
+    expect(before.getResult()).toBeNull();
+    const rook = before.getBoard().getPiece(Position.fromAlgebraic('a1'))!;
+    before.executeMove(new SimpleMove(rook.id, Position.fromAlgebraic('a1'), Position.fromAlgebraic('a2')));
+    expect(before.getResult()).toBe('DRAW');
+    before.undoLastMove();
+    expect(before.getResult()).toBeNull();
   });
 });
