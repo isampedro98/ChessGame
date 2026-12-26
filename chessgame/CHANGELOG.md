@@ -3,6 +3,7 @@
 All notable changes to this project will be documented in this file.
 
 ## [Unreleased] — 0.9.0 UI candidate
+- Consolidate remaining work and graphical roadmap in [TODOs.md](../TODOs.md); preserve original improvement specifications.
 - Replace the development-oriented layout with a responsive chess workspace and shared charcoal/olive design tokens.
 - Make the 2D board playable via click/touch and keyboard, with orientation toggle, legal/capture indicators, last move and check highlights.
 - Keep the 3D board and cameras as an optional view of the same session; lazy load WebGL, render only as needed, release resources on view changes and fall back to 2D if initialization fails.

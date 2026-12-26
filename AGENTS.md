@@ -4,7 +4,7 @@
 - Develop and review changes on `develop` or a feature branch; keep `main` deployable.
 - Run `npm ci --include=optional`, `npm run lint`, `npm test`, and `npm run build` from `chessgame/` before merging.
 - Add regression tests for every domain bug. Maintain perft counts and exact FEN round-trips, including undo.
-- Keep CHANGELOG and IMPROVEMENTS aligned with tested behavior; never mark a task complete merely because code exists.
+- Keep [TODOs.md](TODOs.md) as the active backlog and CHANGELOG and IMPROVEMENTS aligned with tested behavior; never mark a task complete merely because code exists.
 - Update package.json and package-lock.json together when cutting a release. Do not release from an unverified build.
 
 ## Architecture
