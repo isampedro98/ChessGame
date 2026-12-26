@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "npm"
           cache-dependency-path: chessgame/package-lock.json
 
@@ -46,6 +46,12 @@ jobs:
         env:
           NPM_CONFIG_OPTIONAL: "true"
         run: npm ci --include=optional
+
+      - name: Audit dependencies
+        working-directory: ./chessgame
+        run: |
+          npm audit --omit=dev --audit-level=high
+          npm audit --audit-level=high
 
       - name: Lint
         working-directory: ./chessgame
