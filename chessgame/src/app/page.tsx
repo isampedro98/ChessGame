@@ -22,7 +22,7 @@ export default function Home(): JSX.Element {
     game, squares, availableDestinations, history, instruction, message, scenePieces,
     selectedSquareKey, currentTurn, captureDestinations, inCheckSquareKey, checkmateSquareKey,
     result, stats, replaceStats, storageWarning, maxMoves, setMaxMoves, trainingFeedback,
-    botEnabled, pendingSummary, pendingPromotion, canUndo, handleNewGame, handleRematchSwapColors,
+    botEnabled, botLevel, setBotLevel, botThinking, botFallback, botSearch, pendingSummary, pendingPromotion, canUndo, handleNewGame, handleRematchSwapColors,
     handleToggleBot, handleUndoMove, handlePickSquare, replaceGame, promote, cancelPromotion, dismissSummary,
   } = useGameSession();
   const {
@@ -210,6 +210,11 @@ export default function Home(): JSX.Element {
                             onUndoMove={handleUndoMove}
                             canUndo={canUndo}
                             botEnabled={botEnabled}
+                            botLevel={botLevel}
+                            onBotLevelChange={setBotLevel}
+                            botThinking={botThinking}
+                            botFallback={botFallback}
+                            botSearch={botSearch}
                         />
                         {pendingPromotion ? (
                           <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-4 text-sm text-amber-100">

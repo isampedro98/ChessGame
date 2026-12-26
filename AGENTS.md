@@ -24,3 +24,8 @@
 - `src/app/hooks/`: React orchestration; hold session identity and translate user interactions into application operations.
 - `src/app/page.tsx`: compose the interface, no parsing of archive formats or direct localStorage access.
 - Preserve existing storage keys and migrate/validate schemas explicitly. Do not overwrite unknown or malformed persisted data.
+
+## AI search
+- `src/domain/chess-ai/`: pure evaluation, move intents, bounded search and calibration. Do not bypass domain legality or leave simulated moves applied.
+- `src/infrastructure/chess-ai/`: worker protocol and worker entry point. Pass full initial position and history; cancel obsolete work and validate replies.
+- Difficulty labels are relative until sufficiently calibrated; never claim an official Elo. Record seed, positions, limits and unfinished results in calibration reports.

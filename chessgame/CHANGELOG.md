@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — 0.8.0 AI candidate
+- Add in-house iterative-deepening minimax/negamax with alpha-beta pruning, move ordering, mate-distance and positional evaluation.
+- Run AI search in a cancelable Web Worker with time/node/depth budgets and lightweight fallback.
+- Add five relative difficulty presets and persist the chosen level; expose search depth, nodes and elapsed time.
+- Preserve FEN and move history across the worker boundary, validate all returned intents and reject stale work.
+- Add tactical, resource-budget and calibration regression tests. Relative strength remains uncalibrated; no Elo claims.
+
 ## [Unreleased] — 0.7.0 architecture candidate
 - Extract gameplay session, training feedback, archive handling and local statistics from the Next.js page into focused hooks.
 - Introduce pure application modules for archives, termination and idempotent statistics, and an injectable browser storage adapter.

@@ -9,6 +9,12 @@ Ordered by importance and ROI.
 - Remaining: FIDE claim vs automatic draw workflow, broader perft/fuzz suite, full browser/CI verification, session/statistics refactor.
 - Version remains 0.6.2 until release checks are green.
 
+## 0.8.0 AI search pass (develop)
+- Alpha-beta/iterative deepening on the in-house rule engine, positional evaluation, legal move ordering, mate-distance scores.
+- Five relative levels, persisted preference, worker isolation/cancellation, time and node budgets, legal fallback.
+- Deterministic color-swapped calibration harness; short smoke results are not strength calibration.
+- Remaining: completed-game calibration, quiescence search, transposition table, search-driven coaching/hints and browser interaction tests.
+
 ## 0.7.0 architecture pass (develop)
 - Extract application archive/statistics modules and infrastructure storage; maintain a thin page and session hooks.
 - Add stable session identity and idempotent recording; log abandoned games distinctly and lock completed sessions.
