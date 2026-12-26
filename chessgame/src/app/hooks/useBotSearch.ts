@@ -65,7 +65,7 @@ export function useBotSearch(game: Game, ply: number, enabled: boolean, applyMov
       stop();
       setThinking(false);
     };
-    const useFallback = () => {
+    const playFallback = () => {
       if (!isCurrent()) return;
       finish();
       setFallback(true);
@@ -84,22 +84,22 @@ export function useBotSearch(game: Game, ply: number, enabled: boolean, applyMov
       job.worker = worker;
       worker.onmessage = (event: MessageEvent<SearchResponse>) => {
         if (event.data.id !== id || !isCurrent()) return;
-        if ('error' in event.data || !event.data.result.move) { useFallback(); return; }
+        if ('error' in event.data || !event.data.result.move) { playFallback(); return; }
         let move: Move | null = null;
         try { move = resolveIntent(game, event.data.result.move); } catch { /* reject invalid worker response */ }
-        if (!move) { useFallback(); return; }
+        if (!move) { playFallback(); return; }
         finish();
         setLastSearch(event.data.result);
         applyMove(move);
       };
-      worker.onerror = () => useFallback();
-      worker.onmessageerror = () => useFallback();
+      worker.onerror = () => playFallback();
+      worker.onmessageerror = () => playFallback();
       const request: SearchRequest = { id, position, level };
       worker.postMessage(request);
       // Include worker startup and replay overhead. Hard cancellation prevents a stuck worker.
-      job.timer = setTimeout(useFallback, LEVELS[level].timeBudgetMs + 2500);
+      job.timer = setTimeout(playFallback, LEVELS[level].timeBudgetMs + 2500);
     } catch {
-      job.timer = setTimeout(useFallback, 0);
+      job.timer = setTimeout(playFallback, 0);
     }
     return () => {
       if (jobRef.current?.id === id) stop();
