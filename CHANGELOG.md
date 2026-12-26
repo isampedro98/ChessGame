@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 - Add deterministic incremental 64-bit Zobrist position hashing across ordinary moves, captures, castling, en passant and all promotions; restore on undo.
 - Index repetition counts by hash with exact FEN-position collision checks; normalize en passant to legal captures only.
 - Add tactical and paired calibration profiles with per-side completed depth, node counts, seeds and explicit unfinished outcomes.
+- Remediate npm audit findings: patched Next 15, updated Vitest/Vite and Tailwind, scoped PostCSS override; move CI to Node 24 and gate on high/critical advisories.
 
 ## [Unreleased] — 0.8.0 AI candidate
 - Add in-house iterative-deepening minimax/negamax with alpha-beta pruning, move ordering, mate-distance and positional evaluation.

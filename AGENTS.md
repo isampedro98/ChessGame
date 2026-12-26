@@ -30,3 +30,7 @@
 - `src/infrastructure/chess-ai/`: worker protocol and worker entry point. Pass full initial position and history; cancel obsolete work and validate replies.
 - Difficulty labels are relative until sufficiently calibrated; never claim an official Elo. Record seed, positions, limits and unfinished results in calibration reports.
 - Zobrist position identity omits clocks and normalizes legal en passant. Repetition must retain exact equality checks. A future transposition table must account for halfmove clock, repetition context and mate-distance scoring; hash equality alone is insufficient.
+
+## Dependency hygiene
+- Use Node 24 for CI parity. Check both `npm audit` and `npm audit --omit=dev`; never use a blind forced fix.
+- Document remaining advisories and dependency overrides; CI fails for high or critical findings. Revalidate npm ci, lint, tests and static export after dependency changes.
