@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — 0.7.0 architecture candidate
+- Extract gameplay session, training feedback, archive handling and local statistics from the Next.js page into focused hooks.
+- Introduce pure application modules for archives, termination and idempotent statistics, and an injectable browser storage adapter.
+- Game archive validation is atomic; v3 replay validates every position, while legal legacy archives remain readable.
+- Preserve completed sessions after dismissing their summary, distinguish abandoned sessions and move-limit draws, and clear stale selection on game replacement.
+- Add application and storage regression tests. Frontend layout and public hosting remain unchanged.
+
 ## [Unreleased] — 0.6.3 candidate
 - Validate move intents against legal moves; disallow king captures and generate all promotion targets.
 - Preserve the six FEN fields, castling rights, en passant and repetition history across moves and undo.
