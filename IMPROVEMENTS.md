@@ -12,8 +12,9 @@ Ordered by importance and ROI.
 ## 0.8.0 AI search pass (develop)
 - Alpha-beta/iterative deepening on the in-house rule engine, positional evaluation, legal move ordering, mate-distance scores.
 - Five relative levels, persisted preference, worker isolation/cancellation, time and node budgets, legal fallback.
-- Deterministic color-swapped calibration harness; short smoke results are not strength calibration.
-- Remaining: completed-game calibration, quiescence search, transposition table, search-driven coaching/hints and browser interaction tests.
+- Incremental deterministic 64-bit Zobrist keys, exact collision-safe repetition counts and parity/undo tests.
+- Tactical smoke and deterministic color-swapped calibration profiles; report unfinished games separately and completed depths by level.
+- Remaining: statistically useful completed-game calibration, quiescence search, repetition/history-aware transposition table, search-driven coaching/hints and browser interaction tests.
 
 ## 0.7.0 architecture pass (develop)
 - Extract application archive/statistics modules and infrastructure storage; maintain a thin page and session hooks.
