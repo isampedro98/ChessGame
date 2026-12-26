@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "calibrate": "vitest run src/domain/chess-ai/__tests__/calibration.test.ts"
+    "calibrate": "vitest run src/domain/chess-ai/__tests__/calibration.test.ts --reporter=verbose --silent=false"
   },
   "dependencies": {
     "next": "15.5.31",
