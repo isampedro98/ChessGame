@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createStandardGame, Position, PromotionMove, Team, type Game, type PieceType } from '@/domain/chess';
 import { getTermination, summarizeGame, type GameSummary } from '@/application/chess/statistics';
-import { chooseTrainingMove } from '@/app/chess-ui/training';
+import { useBotSearch } from '@/app/hooks/useBotSearch';
 import { useChessUI } from '@/app/hooks/useChessUI';
 import { useGameStats } from '@/app/hooks/useGameStats';
 import { useTrainingFeedback } from '@/app/hooks/useTrainingFeedback';
@@ -38,6 +38,13 @@ export function useGameSession() {
   const termination = getTermination(game, maxMoves);
   const isFinished = finishedSummary !== null || termination !== null;
   const pendingSummary = showSummary ? finishedSummary : null;
+  const bot = useBotSearch(game, history.length,
+    ready && botEnabled && !isFinished && !pendingPromotion && game.getTurn() === botSide, applyMove);
+  const { cancel: cancelBot } = bot;
+  const changeMaxMoves = useCallback((value: number | null) => {
+    if (value !== null && history.length >= value) cancelBot();
+    setMaxMoves(value);
+  }, [cancelBot, history.length, setMaxMoves]);
 
   // Record each terminal session exactly once, even if the summary is dismissed.
   useEffect(() => {
@@ -52,13 +59,14 @@ export function useGameSession() {
   }, [game, history.length, maxMoves, ready, recordSummary, session.identity]);
 
   const replaceGame = useCallback((replacement: Game) => {
+    cancelBot();
     finishedRef.current = null;
     setSession(createSession(replacement));
     setFinishedSummary(null);
     setShowSummary(false);
     setPendingPromotion(null);
     clearFeedback();
-  }, [clearFeedback]);
+  }, [cancelBot, clearFeedback]);
 
   const handleNewGame = useCallback(() => {
     if (ready && game.moveHistory().length > 0 && finishedRef.current !== session.identity.id) {
@@ -75,30 +83,22 @@ export function useGameSession() {
 
   const handleToggleBot = useCallback(() => {
     if (isFinished) return;
+    cancelBot();
     setBotEnabled(value => !value);
     setBotSide(Team.Black);
     setPendingPromotion(null);
     clearFeedback();
-  }, [clearFeedback, isFinished]);
-
-  useEffect(() => {
-    if (!ready || !botEnabled || isFinished || pendingPromotion || game.getTurn() !== botSide) return;
-    const board = game.getBoard();
-    const legalMoves = board.getPiecesByTeam(botSide).flatMap(piece => game.generateMovesFor(piece.id));
-    const selection = chooseTrainingMove({
-      board, legalMoves, turn: botSide, moveIndex: history.length,
-      config: { randomness: 0.2, preferTop: 0.4 },
-    });
-    if (selection) applyMove(selection.move);
-  }, [applyMove, botEnabled, botSide, game, history.length, isFinished, pendingPromotion, ready]);
+  }, [cancelBot, clearFeedback, isFinished]);
 
   const handleUndoMove = useCallback(() => {
-    if (pendingPromotion || isFinished || !undoLastMove()) return;
+    if (pendingPromotion || isFinished || game.moveHistory().length === 0) return;
+    cancelBot();
+    if (!undoLastMove()) return;
     if (botEnabled) while (game.getTurn() === botSide && game.moveHistory().length > 0) {
       if (!undoLastMove()) break;
     }
     clearFeedback();
-  }, [botEnabled, botSide, clearFeedback, game, isFinished, pendingPromotion, undoLastMove]);
+  }, [botEnabled, botSide, cancelBot, clearFeedback, game, isFinished, pendingPromotion, undoLastMove]);
 
   const handlePickSquare = useCallback((row: number, column: number, originKey?: string) => {
     if (pendingPromotion || isFinished || (botEnabled && game.getTurn() === botSide)) return;
@@ -120,9 +120,10 @@ export function useGameSession() {
   }, [applyMove, isFinished, pendingPromotion]);
 
   return {
-    ...ui, game, stats, replaceStats, storageWarning, maxMoves, setMaxMoves,
+    ...ui, game, stats, replaceStats, storageWarning, maxMoves, setMaxMoves: changeMaxMoves,
     result: finishedSummary ? (finishedSummary.winner === 'WHITE' ? Team.White : finishedSummary.winner === 'BLACK' ? Team.Black : 'DRAW' as const) : termination?.result ?? ui.result,
     trainingFeedback, botEnabled, pendingSummary, pendingPromotion,
+    botLevel: bot.level, setBotLevel: bot.changeLevel, botThinking: bot.thinking, botFallback: bot.fallback, botSearch: bot.lastSearch,
     canUndo: history.length > 0 && !isFinished && !pendingPromotion,
     handleNewGame, handleRematchSwapColors, handleToggleBot, handleUndoMove, handlePickSquare,
     replaceGame, promote, cancelPromotion: () => setPendingPromotion(null),

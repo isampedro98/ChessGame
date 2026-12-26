@@ -1,5 +1,7 @@
-﻿'use client';
+'use client';
 
+import { LEVEL_IDS, DEFAULT_LEVEL, isBotLevel, type BotLevel } from '@/domain/chess-ai/levels';
+import type { SearchResult } from '@/domain/chess-ai/search';
 import { useTranslation } from '@/app/i18n/TranslationProvider';
 
 interface InfoPanelProps {
@@ -13,6 +15,11 @@ interface InfoPanelProps {
   onUndoMove: () => void;
   canUndo?: boolean;
   botEnabled?: boolean;
+  botLevel?: BotLevel;
+  onBotLevelChange?: (level: BotLevel) => void;
+  botThinking?: boolean;
+  botFallback?: boolean;
+  botSearch?: SearchResult | null;
 }
 
 export const InfoPanel = ({
@@ -26,6 +33,7 @@ export const InfoPanel = ({
   onUndoMove,
   canUndo = false,
   botEnabled = false,
+  botLevel = DEFAULT_LEVEL, onBotLevelChange, botThinking = false, botFallback = false, botSearch,
 }: InfoPanelProps) => {
   const { t } = useTranslation();
 
@@ -64,6 +72,21 @@ export const InfoPanel = ({
               {botEnabled ? (t('menu.playBotOn') || 'Training: ON') : (t('menu.playBot') || 'Train vs AI')}
             </button>
           </div>
+          <label className="mt-3 block text-xs text-slate-400">
+            {t('bot.level')}
+            <select
+              value={botLevel}
+              onChange={event => { if (isBotLevel(event.target.value)) onBotLevelChange?.(event.target.value); }}
+              className="mt-1 w-full rounded-md border border-slate-700 bg-slate-800 px-2 py-1.5 text-xs text-slate-100"
+            >
+              {LEVEL_IDS.map(level => <option key={level} value={level}>{t(`bot.level.${level}`)}</option>)}
+            </select>
+          </label>
+          {botEnabled && botThinking ? <p role="status" className="mt-2 text-xs text-emerald-300">{t('bot.thinking')}</p> : null}
+          {botEnabled && botFallback ? <p role="status" className="mt-2 text-xs text-amber-300">{t('bot.fallback')}</p> : null}
+          {botEnabled && !botThinking && botSearch ? (
+            <p className="mt-2 text-xs text-slate-400">{t('bot.searchStats', { depth: botSearch.depthCompleted, nodes: botSearch.nodes, ms: botSearch.elapsedMs })}</p>
+          ) : null}
         </div>
 
         <div className="rounded-md border border-slate-800 bg-slate-900/60 p-3">
