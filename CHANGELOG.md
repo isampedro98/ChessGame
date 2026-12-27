@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — 3D interaction verification
+- Resolve piece raycasts to canonical square metadata even while they animate; keep decorative markers out of picking and reject out-of-board hits.
+- Reset free-camera damping before switching to a fixed preset, snap new/imported sessions to their position, honor system reduced-motion preferences and guard 3D picking during blocking dialogs/bot turns.
+- Add real raycast tests and a Chromium software-WebGL interaction smoke: capture, undo, both fixed cameras, free orbit, castling, promotion, resize and 2D continuity. Add a reproducible physical-device checklist; GFX-04 remains open until hardware verification.
+- No new dependencies, engine rule changes or version bump.
+
 ## [Unreleased] — shared result overlay
 - Add one bilingual result panel, inline in 2D and overlaid on the 3D canvas, showing the recorded winner/draw, known checkmate or move-limit reason, and played moves.
 - Provide new game, rematch (with color swap in training), and keep viewing; allow reopening the summary without changing the finished position or recording statistics again.

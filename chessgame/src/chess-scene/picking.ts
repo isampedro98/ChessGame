@@ -42,3 +42,19 @@ export const deriveBoardCoordsFromObject = (
   const row = Math.round(world.z / SQUARE_SIZE + 3.5);
   return { row, col };
 };
+
+/** Only squares and piece geometry participate in picking. Visual rings/dots
+ * can overhang a cell, and must never change the user's logical target. */
+export const pickBoardSquare = (
+  raycaster: THREE.Raycaster, squares: readonly THREE.Object3D[], pieces: readonly THREE.Object3D[],
+): { row: number; col: number } | null => {
+  const [hit] = raycaster.intersectObjects([...squares, ...pieces], true);
+  if (!hit) return null;
+  const cell = deriveBoardCoordsFromObject(hit.object, { instanceId: hit.instanceId, point: hit.point });
+  return [cell.row, cell.col].every(value => Number.isInteger(value) && value >= 0 && value < 8) ? cell : null;
+};
+
+export const setPieceBoardCoords = (piece: THREE.Object3D, row: number, col: number) => {
+  piece.userData.row = row;
+  piece.userData.col = col;
+};

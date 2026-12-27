@@ -31,8 +31,11 @@ python -m pip install playwright==1.62.0
 python -m playwright install chromium
 python scripts/ui_smoke.py
 python scripts/result_smoke.py
+python scripts/scene_smoke.py
 ```
 
 Set `CHESS_BROWSER_EXECUTABLE` to an existing Chromium executable if necessary. The smoke script exercises real desktop pointer events, emulated mobile touch, legal/illegal/cancelled drops, settings and persistence, promotions, castling, en passant, undo, keyboard, bot sides and rematch. It is separate from the default Node CI; cross-browser/physical device coverage remains open.
 
 The result smoke additionally tests legal mate and imported stalemate, overlay layout at desktop and narrow viewports, view switching, dismissal/reopening, rematch, new game, localization, keyboard focus and one statistics entry per completed session. It uses software WebGL when necessary; GFX-04 still requires real hardware.
+
+The 3D smoke tests real projected canvas clicks, captures, undo, all camera modes, FEN replacement, castling, promotion at a narrow viewport and the same session in 2D. The pure raycast tests cover all 64 squares at two aspect ratios, both fixed cameras and both turns. See [physical-device checklist](../../../../docs/3D-VALIDATION.md).

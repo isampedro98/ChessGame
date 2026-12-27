@@ -146,8 +146,8 @@ export default function Home(): JSX.Element {
             ) : (
               <div className="cg-scene-stage relative aspect-[1/1] overflow-hidden rounded-xl border border-line bg-background sm:aspect-[5/4]">
                 <SceneFallback message={t('workspace.sceneUnavailable')} action={t('workspace.return2d')} onFallback={() => setView('2d')}>
-                  <ChessScene initialPieces={scenePieces} currentTurn={currentTurn} cameraMode={cameraMode}
-                    onPickSquare={handlePickSquare} selectedSquareKey={selectedSquareKey} availableDestinations={availableDestinations}
+                  <ChessScene initialPieces={scenePieces} currentTurn={currentTurn} sessionId={sessionId} cameraMode={cameraMode}
+                    onPickSquare={canInteract && !settingsOpen && !showImportModal ? handlePickSquare : undefined} selectedSquareKey={selectedSquareKey} availableDestinations={availableDestinations}
                     captureDestinations={captureDestinations} inCheckSquareKey={inCheckSquareKey} checkmateSquareKey={checkmateSquareKey} />
                 </SceneFallback>
                 {resultPanel && <div className="cg-scene-result">{resultPanel}</div>}

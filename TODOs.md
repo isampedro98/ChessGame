@@ -19,7 +19,7 @@ Check items only after implementation and relevant verification. Priorities with
 - [x] GFX-01: Rework original piece geometry, silhouettes, proportional scale and board/table assets; maintain correct square mapping. Six procedural models with dimension/buffer/triangle tests, exact 64-square mapping and board/table alignment; full scene/device validation remains GFX-04.
 - [x] GFX-02: Improve materials, textures, lighting, shadows and camera framing. Original deterministic procedural grain, tuned physical materials, one shadow pass, aspect-aware camera fitting and resource cleanup; real-device validation remains GFX-04.
 - [x] GFX-03: Shared 2D/3D result card with in-scene overlay, new game, rematch and keep viewing; reopen result without replay or duplicate statistics. Chromium software-rendered desktop/mobile-viewport result regression verified; real-device scene validation remains GFX-04.
-- [ ] GFX-04: Verify complete 3D appearance, selection, animations and camera modes on real hardware; isolated software previews do not replace real-device gameplay checks.
+- [ ] GFX-04: Automated 3D regression verified (actual canvas picking, 64 squares across both fixed cameras, capture/castling/promotion, undo, free-to-fixed camera, view continuity and narrow viewport); fixed decorative hit interception and piece/camera state during transitions. Remaining: physical-device visual, animation and interaction checks using [3D validation checklist](docs/3D-VALIDATION.md). Software rendering is not a real GPU benchmark.
 
 ## 0.9.3 — Graphics performance, options and compatibility
 
