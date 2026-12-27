@@ -7,7 +7,8 @@ Code-reviewed on 2026-12-27; current engine (0.9.2-alpha.1 package). This is an 
 | Algorithm / technique | Where | Why |
 |---|---|---|
 | Directional traversal and displacement rules | [SlidingPiece](../chessgame/src/domain/chess/pieces/SlidingPiece.ts), individual piece classes | Enumerate pseudo-legal moves; sliding pieces stop at blockers, pawns and knight/king use specialized rules. |
-| Legal move generation by simulation | [Game](../chessgame/src/domain/chess/Game.ts) | Add castling, legal en passant and four promotions; clone board for each candidate and reject self-check/king capture. Canonical validation also runs on execution. |
+| Legal move generation by simulation | [Game](../chessgame/src/domain/chess/Game.ts) | Add castling, legal en passant and four promotions; clone board for each tested candidate and reject self-check/king capture. Canonical validation on execution tests the matching candidate only; terminal detection stops at the first legal move. |
+| Target-centric attack detection | Game.ts, Board.ts | Check reverse pawn/knight offsets and eight blocked rays (adjacent kings included) by numeric square index instead of generating every enemy pseudo-legal move. |
 | Make/undo and state stack | Game.ts | Simulate alternatives and restore board, turn, castling, en passant, clocks and repetition history. |
 | Terminal result detection | Game.ts | Checkmate precedes stalemate and casual draw detection (threefold/50-move automatically accepted, common insufficient-material cases). Tournament claim/automatic draw distinction remains CORE-01. |
 | 64-bit incremental Zobrist hashing (SplitMix64 keys, XOR) | [zobrist.ts](../chessgame/src/domain/chess/zobrist.ts), Game.ts | Identify placement, side, castling and legally available en passant without recomputing the piece hash from scratch. Exact canonical position within hash buckets prevents hash collisions from adjudicating false repetitions. Clocks intentionally excluded from repetition identity. |
@@ -62,7 +63,7 @@ Material-only evaluation, no root noise, fixed clock, 20,000-node cap; quiescenc
 The third fixture also verifies that depth-one quiescence avoids the poisoned rook that static depth-one search captures. Coverage includes legal check evasions, promotion and en passant, cap/budget abort and exact undo, forced hash collision, mate normalization, bounds, bounded memory and actual repetition history. These are small deterministic fixtures, not wall-time or Elo evidence; an expanded baseline and a targeted fallback regression are documented in [engine calibration](ENGINE-CALIBRATION.md); larger independent and post-fix samples remain pending. Novice retains the previous baseline; other difficulty budgets are unchanged.
 
 ### Subsequent work
-- AI-03: profile move generation and clone/revalidation/terminal checks before optimizing hot paths; protect perft and state parity.
+- AI-03: profiled and optimized numeric square access, attacks and canonical legality checks; measured fixed-work speedups with exact parity in [engine performance](ENGINE-PERFORMANCE.md). Further clone/board-model changes deferred.
 - AI-04/05: expanded baseline and fallback fix delivered; broaden post-fix seeded calibration and independent reference before rating or preset changes.
 - TRAIN-01: implement ranked legal candidates and principal variations (not yet returned by searchBestMove), then derive faithful reasons from actual evaluated features and tactical lines, with progressive hints. Keep evaluation depth/budget/uncertainty visible; do not claim the current heuristic feedback is the search's rationale.
 

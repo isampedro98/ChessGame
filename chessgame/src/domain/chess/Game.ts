@@ -12,6 +12,9 @@ import { hashPosition, pieceHash, stateHash } from './zobrist';
 /** Half-moves (plies) since last capture or pawn move; used for 50-move rule. */
 const FIFTY_MOVE_THRESHOLD = 100;
 const PROMOTIONS = [PieceType.Queen, PieceType.Rook, PieceType.Bishop, PieceType.Knight];
+const KNIGHT_OFFSETS = [[-2,-1], [-2,1], [-1,-2], [-1,2], [1,-2], [1,2], [2,-1], [2,1]] as const;
+const ATTACK_RAYS = [[1,0], [-1,0], [0,1], [0,-1], [1,1], [1,-1], [-1,1], [-1,-1]] as const;
+const inBounds = (row: number, col: number) => row >= 0 && row < 8 && col >= 0 && col < 8;
 
 interface MoveRecord {
   move: Move;
@@ -103,11 +106,8 @@ export class Game {
     return this.isInCheck(this.board, team);
   }
 
-  /**
-   * Returns the current position in standard FEN (Forsyth–Edwards Notation).
-   * Format: piecePlacement activeColor castlingRights enPassantTarget halfmoveClock fullMoveNumber
-   */
-  toFEN(): string {
+  /** Canonical piece placement shared by FEN and exact repetition identity. */
+  private placementFEN(): string {
     const board = this.board;
     const pieceToChar: Record<PieceType, string> = {
       [PieceType.Pawn]: 'P',
@@ -122,8 +122,7 @@ export class Game {
       let rank = '';
       let empty = 0;
       for (let col = 0; col < 8; col += 1) {
-        const pos = Position.fromCoordinates(row, col);
-        const piece = board.getPiece(pos);
+        const piece = board.getPieceAt(row, col);
         if (!piece) {
           empty += 1;
           continue;
@@ -138,7 +137,15 @@ export class Game {
       if (empty > 0) rank += String(empty);
       ranks.push(rank);
     }
-    const placement = ranks.join('/');
+    return ranks.join('/');
+  }
+
+  /**
+   * Returns the current position in standard FEN (Forsyth–Edwards Notation).
+   * Format: piecePlacement activeColor castlingRights enPassantTarget halfmoveClock fullMoveNumber
+   */
+  toFEN(): string {
+    const placement = this.placementFEN();
     const activeColor = this.turn === Team.White ? 'w' : 'b';
     const ep = this.enPassantTarget?.toAlgebraic() ?? '-';
     return `${placement} ${activeColor} ${this.castlingRights} ${ep} ${this.getHalfMoveClock()} ${this.getFullMoveNumber()}`;
@@ -146,25 +153,35 @@ export class Game {
 
   // Winner detection helpers
   private kingPosition(board: Board, team: Team): Position | null {
-    const king = board.getPiecesByTeam(team).find((p) => p.type === PieceType.King);
+    const king = board.findPiece(team, PieceType.King);
     return king ? king.getPosition() : null;
   }
 
+  /** Geometric attack detection, not legal moves: pinned attackers still attack. */
   private isSquareAttacked(board: Board, square: Position, byTeam: Team): boolean {
-    const enemyPieces = board.getPiecesByTeam(byTeam);
-    for (const piece of enemyPieces) {
-      if (piece.type === PieceType.Pawn) {
-        const direction = piece.team === Team.White ? 1 : -1;
-        const left = piece.getPosition().shift(direction, -1);
-        const right = piece.getPosition().shift(direction, 1);
-        if (left?.equals(square) || right?.equals(square)) {
-          return true;
-        }
-        continue;
-      }
-      const moves = piece.generateMoves(board);
-      if (moves.some((m) => m.to.equals(square))) {
-        return true;
+    const { row, column } = square;
+    const pawnRow = row + (byTeam === Team.White ? -1 : 1);
+    for (const pawnColumn of [column - 1, column + 1]) {
+      const pawn = board.getPieceAt(pawnRow, pawnColumn);
+      if (pawn?.team === byTeam && pawn.type === PieceType.Pawn) return true;
+    }
+    for (const [dr, dc] of KNIGHT_OFFSETS) {
+      const knight = board.getPieceAt(row + dr, column + dc);
+      if (knight?.team === byTeam && knight.type === PieceType.Knight) return true;
+    }
+    for (const [dr, dc] of ATTACK_RAYS) {
+      const diagonal = dr !== 0 && dc !== 0;
+      for (let distance = 1; ; distance++) {
+        const r = row + dr * distance, c = column + dc * distance;
+        if (!inBounds(r, c)) break;
+        const piece = board.getPieceAt(r, c);
+        if (!piece) continue;
+        if (piece.team === byTeam && (
+          piece.type === PieceType.Queen ||
+          piece.type === (diagonal ? PieceType.Bishop : PieceType.Rook) ||
+          (distance === 1 && piece.type === PieceType.King)
+        )) return true;
+        break; // The first occupied square blocks the ray, regardless of color.
       }
     }
     return false;
@@ -179,7 +196,10 @@ export class Game {
   }
 
   private hasLegalMove(team: Team): boolean {
-    return this.board.getPiecesByTeam(team).some((piece) => this.generateMovesFor(piece.id).length > 0);
+    if (team !== this.turn) return false;
+    const king = this.kingPosition(this.board, team);
+    return this.board.getPiecesByTeam(team).some((piece) =>
+      this.pseudoMovesFor(piece).some(move => this.isLegalCandidate(move, piece, king)));
   }
 
   private hasInsufficientMaterial(): boolean {
@@ -230,8 +250,7 @@ export class Game {
   }
 
   private recordPosition(hash: bigint, legalEp: Position | null): void {
-    const [placement, turn, castling] = this.toFEN().split(' ');
-    const exact = `${placement} ${turn} ${castling} ${legalEp?.toAlgebraic() ?? '-'}`;
+    const exact = `${this.placementFEN()} ${this.turn === Team.White ? 'w' : 'b'} ${this.castlingRights} ${legalEp?.toAlgebraic() ?? '-'}`;
     let bucket = this.repetitions.get(hash);
     if (!bucket) {
       bucket = new Map();
@@ -366,11 +385,14 @@ export class Game {
     // Validate untrusted move intents against the current legal move set.
     // Execute only the canonical move, never externally supplied special-move metadata.
     if (move instanceof PromotionMove) move.validate(this.board);
-    const legal = this.generateMovesFor(piece.id).find((candidate) =>
+    // Only matching pseudo-legal candidates need the expensive king-safety check.
+    const king = this.kingPosition(this.board, piece.team);
+    const legal = this.pseudoMovesFor(piece).find((candidate) =>
       candidate.from.equals(move.from) && candidate.to.equals(move.to) &&
       candidate.constructor === move.constructor &&
       (!(candidate instanceof PromotionMove) ||
-        (move instanceof PromotionMove && candidate.promotionType === move.promotionType)));
+        (move instanceof PromotionMove && candidate.promotionType === move.promotionType)) &&
+      this.isLegalCandidate(candidate, piece, king));
     if (!legal) throw new Error('Illegal move in the current position.');
     const wasPawn = piece.type === PieceType.Pawn;
     const before = {
@@ -432,11 +454,7 @@ export class Game {
     return this.history.slice();
   }
 
-  generateMovesFor(pieceId: string): Move[] {
-    const piece = this.board.getPieceById(pieceId);
-    if (!piece || piece.team !== this.turn) {
-      return [];
-    }
+  private pseudoMovesFor(piece: Piece): Move[] {
     let candidates = piece.generateMoves(this.board);
     if (piece.type === PieceType.Pawn) {
       const promotionRow = this.promotionRow(piece.team);
@@ -449,15 +467,25 @@ export class Game {
       candidates = [...candidates, ...this.castlingMovesFor(piece)];
     }
 
-    return candidates.filter((move) => {
-      if (this.board.getPiece(move.to)?.type === PieceType.King) return false;
-      const clone = this.board.clone();
-      try {
-        move.execute(clone);
-      } catch {
-        return false;
-      }
-      return !this.isInCheck(clone, piece.team);
-    });
+    return candidates;
+  }
+
+  private isLegalCandidate(move: Move, piece: Piece, king: Position | null): boolean {
+    if (!king || this.board.getPiece(move.to)?.type === PieceType.King) return false;
+    const clone = this.board.clone();
+    try {
+      move.execute(clone);
+    } catch {
+      return false;
+    }
+    const kingAfter = piece.type === PieceType.King ? move.to : king;
+    return !this.isSquareAttacked(clone, kingAfter, oppositeTeam(piece.team));
+  }
+
+  generateMovesFor(pieceId: string): Move[] {
+    const piece = this.board.getPieceById(pieceId);
+    if (!piece || piece.team !== this.turn) return [];
+    const king = this.kingPosition(this.board, piece.team);
+    return this.pseudoMovesFor(piece).filter(move => this.isLegalCandidate(move, piece, king));
   }
 }

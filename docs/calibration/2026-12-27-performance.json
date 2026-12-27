@@ -1,0 +1,541 @@
+{
+  "date": "2026-12-27",
+  "baselineCommit": "feb9ea6298f4a788e1061773791f210acdf2a08d",
+  "nodeVersion": "24.24.0",
+  "before": {
+    "initial": {
+      "id": "initial",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "depth": 3,
+      "samples": 5,
+      "leaves": 8902,
+      "result": {
+        "move": {
+          "from": "b1",
+          "to": "c3"
+        },
+        "scoreCp": 0,
+        "depthCompleted": 4,
+        "nodes": 3225,
+        "elapsedMs": 0,
+        "limited": false,
+        "diagnostics": {
+          "qNodes": 2623,
+          "qDepthLimitHits": 0,
+          "ttHits": 198,
+          "ttCutoffs": 86,
+          "ttSize": 404,
+          "fallback": null
+        }
+      },
+      "perftMs": [
+        462.03717499999993,
+        415.09948099999974,
+        512.3472200000006,
+        475.2134930000002,
+        461.8008040000004
+      ],
+      "searchMs": [
+        808.6841869999998,
+        805.5079969999997,
+        804.3387920000005,
+        870.7904779999999,
+        864.7948269999997
+      ]
+    },
+    "kiwipete": {
+      "id": "kiwipete",
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "depth": 2,
+      "samples": 5,
+      "leaves": 2039,
+      "result": {
+        "move": {
+          "from": "e2",
+          "to": "a6"
+        },
+        "scoreCp": null,
+        "depthCompleted": 0,
+        "nodes": 101,
+        "elapsedMs": 0,
+        "limited": true,
+        "diagnostics": {
+          "qNodes": 53,
+          "qDepthLimitHits": 6,
+          "ttHits": 0,
+          "ttCutoffs": 0,
+          "ttSize": 0,
+          "fallback": "static"
+        }
+      },
+      "perftMs": [
+        202.68305900000087,
+        202.06885500000135,
+        196.18147300000055,
+        204.05611500000123,
+        198.59096499999941
+      ],
+      "searchMs": [
+        29.19120599999951,
+        26.117480000000796,
+        28.367887000000337,
+        29.495334000001094,
+        27.49704600000041
+      ]
+    },
+    "rook-endgame": {
+      "id": "rook-endgame",
+      "fen": "8/5pk1/6p1/8/8/4P1P1/5PK1/3R3r w - - 0 1",
+      "depth": 3,
+      "samples": 5,
+      "leaves": 6785,
+      "result": {
+        "move": {
+          "from": "d1",
+          "to": "h1"
+        },
+        "scoreCp": 620,
+        "depthCompleted": 4,
+        "nodes": 1487,
+        "elapsedMs": 0,
+        "limited": false,
+        "diagnostics": {
+          "qNodes": 1125,
+          "qDepthLimitHits": 0,
+          "ttHits": 113,
+          "ttCutoffs": 5,
+          "ttSize": 249,
+          "fallback": null
+        }
+      },
+      "perftMs": [
+        434.061909,
+        390.7663940000002,
+        405.33533200000056,
+        466.8132710000009,
+        429.36840499999926
+      ],
+      "searchMs": [
+        170.99454499999956,
+        169.13836099999935,
+        233.51572299999862,
+        176.41340299999865,
+        165.65076399999998
+      ]
+    },
+    "open-midgame": {
+      "id": "open-midgame",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1",
+      "depth": 2,
+      "samples": 5,
+      "leaves": 1323,
+      "result": {
+        "move": {
+          "from": "c1",
+          "to": "e3"
+        },
+        "scoreCp": 31,
+        "depthCompleted": 1,
+        "nodes": 250,
+        "elapsedMs": 0,
+        "limited": true,
+        "diagnostics": {
+          "qNodes": 249,
+          "qDepthLimitHits": 8,
+          "ttHits": 0,
+          "ttCutoffs": 0,
+          "ttSize": 0,
+          "fallback": null
+        }
+      },
+      "perftMs": [
+        102.22556599999916,
+        110.60063099999934,
+        109.0290700000005,
+        116.16131899999891,
+        113.57441300000028
+      ],
+      "searchMs": [
+        107.39296300000024,
+        152.1431250000005,
+        116.8611179999989,
+        112.08280500000001,
+        110.16960800000015
+      ]
+    }
+  },
+  "after": {
+    "initial": {
+      "id": "initial",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "depth": 3,
+      "samples": 5,
+      "leaves": 8902,
+      "result": {
+        "move": {
+          "from": "b1",
+          "to": "c3"
+        },
+        "scoreCp": 0,
+        "depthCompleted": 4,
+        "nodes": 3225,
+        "elapsedMs": 0,
+        "limited": false,
+        "diagnostics": {
+          "qNodes": 2623,
+          "qDepthLimitHits": 0,
+          "ttHits": 198,
+          "ttCutoffs": 86,
+          "ttSize": 404,
+          "fallback": null
+        }
+      },
+      "perftMs": [
+        194.34013500000015,
+        171.27025200000026,
+        179.21962500000018,
+        185.61886800000002,
+        184.81243500000028
+      ],
+      "searchMs": [
+        396.1207729999999,
+        381.4316130000002,
+        471.9542809999998,
+        380.5199940000002,
+        410.2392069999996
+      ]
+    },
+    "kiwipete": {
+      "id": "kiwipete",
+      "fen": "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+      "depth": 2,
+      "samples": 5,
+      "leaves": 2039,
+      "result": {
+        "move": {
+          "from": "e2",
+          "to": "a6"
+        },
+        "scoreCp": null,
+        "depthCompleted": 0,
+        "nodes": 101,
+        "elapsedMs": 0,
+        "limited": true,
+        "diagnostics": {
+          "qNodes": 53,
+          "qDepthLimitHits": 6,
+          "ttHits": 0,
+          "ttCutoffs": 0,
+          "ttSize": 0,
+          "fallback": "static"
+        }
+      },
+      "perftMs": [
+        65.96513099999993,
+        57.51398100000006,
+        59.9841379999998,
+        55.73401199999989,
+        54.841723999999886
+      ],
+      "searchMs": [
+        16.37699799999973,
+        9.918198000000302,
+        12.201572999999371,
+        11.67680399999972,
+        11.833489999999983
+      ]
+    },
+    "rook-endgame": {
+      "id": "rook-endgame",
+      "fen": "8/5pk1/6p1/8/8/4P1P1/5PK1/3R3r w - - 0 1",
+      "depth": 3,
+      "samples": 5,
+      "leaves": 6785,
+      "result": {
+        "move": {
+          "from": "d1",
+          "to": "h1"
+        },
+        "scoreCp": 620,
+        "depthCompleted": 4,
+        "nodes": 1487,
+        "elapsedMs": 0,
+        "limited": false,
+        "diagnostics": {
+          "qNodes": 1125,
+          "qDepthLimitHits": 0,
+          "ttHits": 113,
+          "ttCutoffs": 5,
+          "ttSize": 249,
+          "fallback": null
+        }
+      },
+      "perftMs": [
+        115.06810299999961,
+        130.97081700000035,
+        87.45818800000052,
+        87.2731389999999,
+        84.17274399999951
+      ],
+      "searchMs": [
+        114.09859799999958,
+        99.52379699999983,
+        60.62201400000049,
+        96.88699900000029,
+        71.11929699999928
+      ]
+    },
+    "open-midgame": {
+      "id": "open-midgame",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1",
+      "depth": 2,
+      "samples": 5,
+      "leaves": 1323,
+      "result": {
+        "move": {
+          "from": "c1",
+          "to": "e3"
+        },
+        "scoreCp": 31,
+        "depthCompleted": 1,
+        "nodes": 250,
+        "elapsedMs": 0,
+        "limited": true,
+        "diagnostics": {
+          "qNodes": 249,
+          "qDepthLimitHits": 8,
+          "ttHits": 0,
+          "ttCutoffs": 0,
+          "ttSize": 0,
+          "fallback": null
+        }
+      },
+      "perftMs": [
+        32.913415999999415,
+        29.756494000000203,
+        21.145524999999907,
+        43.22927600000003,
+        28.141374000000724
+      ],
+      "searchMs": [
+        32.93328600000041,
+        39.446218000000044,
+        57.843377000000146,
+        49.574501999999484,
+        45.33427000000029
+      ]
+    }
+  },
+  "profiles": {
+    "before": {
+      "sampledMs": 5993.073,
+      "topSelfTime": [
+        {
+          "function": "getPiece",
+          "file": "Board.ts",
+          "sampledMs": 718.435
+        },
+        {
+          "function": "placePiece",
+          "file": "Board.ts",
+          "sampledMs": 626.657
+        },
+        {
+          "function": "isSquareAttacked",
+          "file": "Game.ts",
+          "sampledMs": 527.62
+        },
+        {
+          "function": "generateMovesFor",
+          "file": "Game.ts",
+          "sampledMs": 383.925
+        },
+        {
+          "function": "",
+          "file": "Board.ts",
+          "sampledMs": 286.703
+        },
+        {
+          "function": "(garbage collector)",
+          "file": "",
+          "sampledMs": 244.984
+        },
+        {
+          "function": "recordPosition",
+          "file": "Game.ts",
+          "sampledMs": 199.198
+        },
+        {
+          "function": "executeMove",
+          "file": "Game.ts",
+          "sampledMs": 192.518
+        },
+        {
+          "function": "getPiecesByTeam",
+          "file": "Board.ts",
+          "sampledMs": 183.759
+        },
+        {
+          "function": "",
+          "file": "Game.ts",
+          "sampledMs": 178.645
+        },
+        {
+          "function": "",
+          "file": "search.ts",
+          "sampledMs": 155.835
+        },
+        {
+          "function": "toFEN",
+          "file": "Game.ts",
+          "sampledMs": 149.21
+        },
+        {
+          "function": "isInCheck",
+          "file": "Game.ts",
+          "sampledMs": 144.674
+        },
+        {
+          "function": "clone",
+          "file": "Pawn.ts",
+          "sampledMs": 142.537
+        },
+        {
+          "function": "movePiece",
+          "file": "Board.ts",
+          "sampledMs": 133.992
+        },
+        {
+          "function": "generateMoves",
+          "file": "Rook.ts",
+          "sampledMs": 119.716
+        },
+        {
+          "function": "generateMoves",
+          "file": "Knight.ts",
+          "sampledMs": 112.993
+        },
+        {
+          "function": "generateMoves",
+          "file": "King.ts",
+          "sampledMs": 112.588
+        },
+        {
+          "function": "clone",
+          "file": "Board.ts",
+          "sampledMs": 91.678
+        },
+        {
+          "function": "generateLinearMoves",
+          "file": "SlidingPiece.ts",
+          "sampledMs": 82.076
+        }
+      ]
+    },
+    "after": {
+      "sampledMs": 2481.013,
+      "topSelfTime": [
+        {
+          "function": "placePiece",
+          "file": "Board.ts",
+          "sampledMs": 239.881
+        },
+        {
+          "function": "isSquareAttacked",
+          "file": "Game.ts",
+          "sampledMs": 206.669
+        },
+        {
+          "function": "(garbage collector)",
+          "file": "",
+          "sampledMs": 149.178
+        },
+        {
+          "function": "isLegalCandidate",
+          "file": "Game.ts",
+          "sampledMs": 122.167
+        },
+        {
+          "function": "movePiece",
+          "file": "Board.ts",
+          "sampledMs": 107.118
+        },
+        {
+          "function": "recordPosition",
+          "file": "Game.ts",
+          "sampledMs": 103.083
+        },
+        {
+          "function": "executeMove",
+          "file": "Game.ts",
+          "sampledMs": 102.763
+        },
+        {
+          "function": "placementFEN",
+          "file": "Game.ts",
+          "sampledMs": 97.751
+        },
+        {
+          "function": "",
+          "file": "Game.ts",
+          "sampledMs": 94.846
+        },
+        {
+          "function": "",
+          "file": "Board.ts",
+          "sampledMs": 83.519
+        },
+        {
+          "function": "clone",
+          "file": "Pawn.ts",
+          "sampledMs": 81.101
+        },
+        {
+          "function": "clone",
+          "file": "Board.ts",
+          "sampledMs": 79.316
+        },
+        {
+          "function": "pseudoMovesFor",
+          "file": "Game.ts",
+          "sampledMs": 76.61
+        },
+        {
+          "function": "get",
+          "file": "module-runner.js",
+          "sampledMs": 55.443
+        },
+        {
+          "function": "",
+          "file": "search.ts",
+          "sampledMs": 53.902
+        },
+        {
+          "function": "post",
+          "file": "node:inspector",
+          "sampledMs": 50.13
+        },
+        {
+          "function": "generateMovesFor",
+          "file": "Game.ts",
+          "sampledMs": 44.325
+        },
+        {
+          "function": "perft",
+          "file": "performance.test.ts",
+          "sampledMs": 44.211
+        },
+        {
+          "function": "evaluatePosition",
+          "file": "evaluation.ts",
+          "sampledMs": 37.7
+        },
+        {
+          "function": "",
+          "file": "Piece.ts",
+          "sampledMs": 32.301
+        }
+      ]
+    }
+  }
+}
