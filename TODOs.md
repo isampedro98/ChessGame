@@ -4,6 +4,18 @@ Single active backlog, consolidated on 2026-12-26. See [IMPROVEMENTS.md](IMPROVE
 
 Check items only after implementation and relevant verification. Priorities within each milestone may change based on measured results.
 
+## Next sprint — engine calibration and explainable training
+
+Current sprint closed after AI-03; the following tasks are deferred, not completed:
+
+| ID | Next-sprint objective |
+| --- | --- |
+| AI-04 (remaining AI-04b) | Recalibrate the optimized engine, expand independent holdout games, investigate tactical-cap fallbacks and physical-device latency. Retain the completed AI-04a baseline. |
+| AI-05 | Validate move quality against an independent engine/reference without replacing the lab's in-house engine. |
+| TRAIN-01 | Build the opt-in explainable pre-move coach using verified legal candidates, grounded reasoning and bounded search. |
+
+Other roadmap items retain their existing status; no release or version bump is implied.
+
 ## 0.9.1 — 2D interaction and personalisation (included in 0.9.2-alpha.1)
 
 - [x] UI-01: Original, scalable vector piece set covering all six types and both colours; replace platform-dependent Unicode glyphs. Check recognisability and contrast at phone sizes.
