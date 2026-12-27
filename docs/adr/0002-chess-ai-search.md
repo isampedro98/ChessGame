@@ -32,4 +32,4 @@ PowerShell: set `$env:CHESS_CALIBRATE="1"` before the same Vitest command.
 A local short smoke matrix (8 games, 12 plies, 400 nodes per move) completed legally: one engine draw, seven unfinished. This verifies integration, not comparative strength or Elo. A broader completed-game sample and confidence intervals are required before strength claims. Browser interaction/worker latency should be validated independently of CI build.
 
 ## Consequences
-No backend or external engine is needed. Search remains independent of React, browser APIs, and rendering. Quiescence search, transposition tables and move-generation optimization are future incremental work.
+No backend or external engine is needed. Search remains independent of React, browser APIs, and rendering. Quiescence search and a search-local, draw-context-safe transposition table are implemented; see [engine algorithms](../ENGINE-ALGORITHMS.md) for semantics, limitations and regression measurements. Move-generation optimization remains future incremental work.

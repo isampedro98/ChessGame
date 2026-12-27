@@ -1,9 +1,13 @@
 import { Team, type GameResult } from '@/domain/chess';
 import { createGameFromFEN } from '@/domain/chess/fromFEN';
-import { LEVELS, type BotLevel } from './levels';
+import { LEVELS, type BotLevel, type SearchOptions } from './levels';
 import { resolveIntent } from './moveIntent';
 import { searchBestMove } from './search';
 
+export type MoveMeasurement = {
+  level: BotLevel; nodes: number; depth: number; limited: boolean;
+  elapsedMs: number; fallback: boolean; qDepthLimitHits: number; fallbackKind?: 'ordered' | 'static' | null;
+};
 export type CalibrationGame = {
   white: BotLevel; black: BotLevel; result: GameResult;
   plies: number; nodes: number; depths: number[]; whiteDepths: number[]; blackDepths: number[];
@@ -20,7 +24,8 @@ export function seededRandom(seed: number): () => number {
 
 /** No clocks: node cap is deterministic. Null result is unfinished, not a draw. */
 export function playCalibrationGame(
-  fen: string, white: BotLevel, black: BotLevel, seed: number, maxPlies = 80, nodeCap = 3000,
+  fen: string, white: BotLevel, black: BotLevel, seed: number, maxPlies = 80, nodeCap = 3000, observe?: (measurement: MoveMeasurement) => void,
+  comparison?: Pick<SearchOptions, 'staticFallback'>,
 ): CalibrationGame {
   const game = createGameFromFEN(fen);
   const random = seededRandom(seed);
@@ -28,9 +33,16 @@ export function playCalibrationGame(
   const depths: number[] = [];
   const whiteDepths: number[] = [], blackDepths: number[] = [];
   while (game.getResult() === null && depths.length < maxPlies) {
-    const configuration = LEVELS[game.getTurn() === Team.White ? white : black];
-    const result = searchBestMove(game, { ...configuration, nodeBudget: Math.min(configuration.nodeBudget, nodeCap) },
+    const level = game.getTurn() === Team.White ? white : black;
+    const configuration = LEVELS[level];
+    const started = observe ? performance.now() : 0;
+    const result = searchBestMove(game, { ...configuration, ...comparison, nodeBudget: Math.min(configuration.nodeBudget, nodeCap) },
       { now: () => 0, random });
+    observe?.({
+      level, nodes: result.nodes, depth: result.depthCompleted, limited: result.limited,
+      fallback: result.depthCompleted === 0, fallbackKind: result.diagnostics.fallback, qDepthLimitHits: result.diagnostics.qDepthLimitHits,
+      elapsedMs: performance.now() - started,
+    });
     if (!result.move) throw new Error('Bot did not return a legal move in a non-terminal position');
     const move = resolveIntent(game, result.move);
     if (!move) throw new Error('Bot returned an illegal move');
@@ -78,4 +90,53 @@ export const CALIBRATION_POSITIONS = [
   { id: 'midgame', fen: 'r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1' },
   { id: 'rook-endgame', fen: '8/5pk1/6p1/8/8/4P1P1/5PK1/3R3r w - - 0 1' },
   { id: 'pawn-endgame', fen: '8/5pk1/6p1/8/4P3/6P1/5PK1/8 w - - 0 1' },
+] as const;
+
+/** Actual wall-clock telemetry is descriptive; it never controls the deterministic match. */
+export function summarizeMeasurements(measurements: MoveMeasurement[]) {
+  return Object.fromEntries([...new Set(measurements.map(move => move.level))].map(level => {
+    const moves = measurements.filter(move => move.level === level);
+    const times = moves.map(move => move.elapsedMs).sort((a, b) => a - b);
+    const percentile = (p: number) => times[Math.ceil(times.length * p) - 1];
+    return [level, {
+      moves: moves.length, meanDepth: moves.reduce((sum, m) => sum + m.depth, 0) / moves.length,
+      meanNodes: moves.reduce((sum, m) => sum + m.nodes, 0) / moves.length,
+      limited: moves.filter(m => m.limited).length, fallbacks: moves.filter(m => m.fallback).length,
+      staticFallbacks: moves.filter(m => m.fallbackKind === 'static').length,
+      orderedFallbacks: moves.filter(m => m.fallbackKind === 'ordered').length,
+      qDepthLimitHits: moves.reduce((sum, m) => sum + m.qDepthLimitHits, 0),
+      medianMs: percentile(0.5), p95Ms: percentile(0.95),
+      overTimeBudget: moves.filter(m => m.elapsedMs >= LEVELS[level].timeBudgetMs).length,
+    }];
+  }));
+}
+
+/**
+ * Resample distinct starting positions as whole clusters, retaining swapped colors
+ * and seeds together. Descriptive interval for this corpus, not a population Elo CI.
+ * Unfinished games are excluded from conditional score, with separate worst/best bounds.
+ */
+export function summarizeScoreUncertainty(stronger: BotLevel, weaker: BotLevel, clusters: CalibrationGame[][]) {
+  const summary = summarizeMatches(stronger, weaker, clusters.flat());
+  const total = summary.wins + summary.draws + summary.losses + summary.unfinished;
+  const points = summary.wins + summary.draws / 2;
+  const bounds = total ? [points / total, (points + summary.unfinished) / total] : null;
+  if (clusters.length < 2 || summary.score === null) return { bounds, conditional95: null, clusters: clusters.length };
+  const random = seededRandom(20261227);
+  const scores: number[] = [];
+  for (let i = 0; i < 2000; i++) {
+    const sample = clusters.flatMap(() => clusters[Math.floor(random() * clusters.length)]);
+    const score = summarizeMatches(stronger, weaker, sample).score;
+    if (score !== null) scores.push(score);
+  }
+  scores.sort((a, b) => a - b);
+  const quantile = (p: number) => scores[Math.floor((scores.length - 1) * p)];
+  return { bounds, conditional95: scores.length ? [quantile(0.025), quantile(0.975)] : null, clusters: clusters.length };
+}
+
+/** Diverse compact endgames and two deliberately short opening/middlegame probes. */
+export const EXPANDED_CALIBRATION_POSITIONS = [
+  ...CALIBRATION_POSITIONS.map(p => ({ ...p, maxPlies: p.id.endsWith('endgame') ? 100 : 12 })),
+  { id: 'minor-endgame', fen: '8/5pk1/6p1/8/2N1P3/6P1/5PK1/4b3 w - - 0 1', maxPlies: 100 },
+  { id: 'promotion-endgame', fen: '8/4k1P1/8/8/8/8/1p2K3/8 w - - 0 1', maxPlies: 100 },
 ] as const;

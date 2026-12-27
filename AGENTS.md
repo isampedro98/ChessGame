@@ -29,7 +29,7 @@
 - `src/domain/chess-ai/`: pure evaluation, move intents, bounded search and calibration. Do not bypass domain legality or leave simulated moves applied.
 - `src/infrastructure/chess-ai/`: worker protocol and worker entry point. Pass full initial position and history; cancel obsolete work and validate replies.
 - Difficulty labels are relative until sufficiently calibrated; never claim an official Elo. Record seed, positions, limits and unfinished results in calibration reports.
-- Zobrist position identity omits clocks and normalizes legal en passant. Repetition must retain exact equality checks. A future transposition table must account for halfmove clock, repetition context and mate-distance scoring; hash equality alone is insufficient.
+- Zobrist position identity omits clocks and normalizes legal en passant. Repetition must retain exact equality checks. The transposition table must preserve halfmove clock, repetition context and mate-distance scoring; hash equality alone is insufficient. Keep cached/uncached parity tests and bounded quiescence, including all legal check evasions, on changes to search.
 
 ## Dependency hygiene
 - Use Node 24 for CI parity. Check both `npm audit` and `npm audit --omit=dev`; never use a blind forced fix.

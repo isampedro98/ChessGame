@@ -2,7 +2,7 @@ import { test, expect } from 'vitest';
 import { createGameFromFEN } from '@/domain/chess/fromFEN';
 import { Team } from '@/domain/chess';
 import { LEVEL_IDS, LEVELS } from '@/domain/chess-ai/levels';
-import { CALIBRATION_POSITIONS, playCalibrationGame, seededRandom, summarizeMatches, type CalibrationGame } from '@/domain/chess-ai/calibration';
+import { CALIBRATION_POSITIONS, EXPANDED_CALIBRATION_POSITIONS, playCalibrationGame, seededRandom, summarizeMatches, summarizeMeasurements, summarizeScoreUncertainty, type CalibrationGame, type MoveMeasurement } from '@/domain/chess-ai/calibration';
 import { searchBestMove } from '@/domain/chess-ai/search';
 import { resolveIntent } from '@/domain/chess-ai/moveIntent';
 
@@ -65,4 +65,52 @@ test('paired adjacent-level calibration matrix (opt-in)', () => {
     expect(summary.wins + summary.losses + summary.draws + summary.unfinished).toBe(positions.length * seeds.length * 2);
   }
   console.log('CALIBRATION_SUMMARY', JSON.stringify(rows));
+}, 1_800_000);
+
+test('expanded calibration reports fallback, timing and unfinished score bounds separately', () => {
+  const telemetry: MoveMeasurement[] = [
+    { level: 'expert', nodes: 200, depth: 0, limited: true, fallback: true, qDepthLimitHits: 1, elapsedMs: 3 },
+    { level: 'expert', nodes: 100, depth: 2, limited: false, fallback: false, qDepthLimitHits: 0, elapsedMs: 6 },
+  ];
+  expect(summarizeMeasurements(telemetry).expert).toMatchObject({
+    moves: 2, meanNodes: 150, meanDepth: 1, limited: 1, fallbacks: 1, medianMs: 3, p95Ms: 6,
+  });
+  const match: CalibrationGame = { white: 'expert', black: 'advanced', result: Team.White, nodes: 3, plies: 1, depths: [1], whiteDepths: [1], blackDepths: [] };
+  const clusters = [[match], [{ ...match, result: null }]];
+  expect(summarizeScoreUncertainty('expert', 'advanced', clusters)).toMatchObject({ bounds: [0.5, 1], conditional95: [1, 1], clusters: 2 });
+  expect(summarizeScoreUncertainty('expert', 'advanced', [[{ ...match, result: null }]])).toMatchObject({ bounds: [0, 1], conditional95: null });
+  const observed: MoveMeasurement[] = [];
+  const a = playCalibrationGame(CALIBRATION_POSITIONS[0].fen, 'novice', 'beginner', 123, 4, 100, m => observed.push(m));
+  expect(a).toEqual(playCalibrationGame(CALIBRATION_POSITIONS[0].fen, 'novice', 'beginner', 123, 4, 100));
+  expect(observed).toHaveLength(a.plies);
+});
+
+test('expanded full-preset paired calibration (opt-in)', () => {
+  const profile = process.env.CHESS_CALIBRATE;
+  if (profile !== 'expanded' && profile !== 'expanded-baseline' && profile !== 'focused') return;
+  const positions = profile === 'focused' ? EXPANDED_CALIBRATION_POSITIONS.slice(0, 2) : EXPANDED_CALIBRATION_POSITIONS;
+  const staticFallback = profile !== 'expanded-baseline';
+  const measurements: MoveMeasurement[] = [];
+  const rows = [];
+  console.log('EXPANDED_CONFIG', JSON.stringify({ profile, positions, levels: LEVELS, staticFallback, nodeCap: 'preset only', seeds: [123, 456] }));
+  for (let i = 1; i < LEVEL_IDS.length; i++) {
+    const stronger = LEVEL_IDS[i], weaker = LEVEL_IDS[i - 1];
+    // Replicate noisy pairings; zero-noise replicates are identical under node budgets.
+    const seeds = LEVELS[stronger].noiseCp || LEVELS[weaker].noiseCp ? [123, 456] : [123];
+    const clusters = positions.map(({ id, fen, maxPlies }) => {
+      const matches = [];
+      for (const seed of seeds) for (const strongerWhite of [true, false]) {
+        const match = playCalibrationGame(fen, strongerWhite ? stronger : weaker, strongerWhite ? weaker : stronger, seed, maxPlies, Infinity, m => measurements.push(m), { staticFallback });
+        matches.push(match);
+        console.log('EXPANDED_MATCH', JSON.stringify({ position: id, seed, ...match }));
+      }
+      return matches;
+    });
+    const row = { ...summarizeMatches(stronger, weaker, clusters.flat()), ...summarizeScoreUncertainty(stronger, weaker, clusters) };
+    rows.push(row);
+    console.log('EXPANDED_PAIR', JSON.stringify(row));
+    expect(clusters.flat()).toHaveLength(positions.length * seeds.length * 2);
+  }
+  console.log('EXPANDED_SUMMARY', JSON.stringify(rows));
+  console.log('EXPANDED_TELEMETRY', JSON.stringify(summarizeMeasurements(measurements)));
 }, 1_800_000);

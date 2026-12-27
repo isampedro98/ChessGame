@@ -31,7 +31,7 @@ describe('chess AI search', () => {
   });
   test('two-ply search avoids the poisoned rook a greedy bot captures', () => {
     const game = createGameFromFEN('3q3k/3r4/8/8/3Q4/8/8/K7 w - - 0 1');
-    const greedy = searchBestMove(game, { ...testOptions, maxDepth: 1, evaluation: 'material' }, deterministic);
+    const greedy = searchBestMove(game, { ...testOptions, maxDepth: 1, evaluation: 'material', quiescence: false }, deterministic);
     const tactical = searchBestMove(game, { ...testOptions, evaluation: 'material' }, deterministic);
     expect(greedy.move).toEqual({ from: 'd4', to: 'd7' });
     expect(tactical.move).not.toEqual(greedy.move);

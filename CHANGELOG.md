@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — AI-04 calibration
+- Expand calibration to 72 paired, seeded full-preset games across six positions, seven tactical/move-preference fixtures and 20 timed probes; separate unfinished games, cluster intervals, score bounds, depth, nodes, timing and fallback telemetry. Retain presets without Elo claims.
+- On tactical-cap abort before completing any iteration, attempt a complete static one-ply fallback using remaining time/node budget. Report depth zero and no tactical score; distinguish static and ordered fallbacks. Add regression tests and focused replay.
+- No dependency or package version change. Larger independent and full post-fix calibration remain open.
+
+## [Unreleased] — AI-01 / AI-02
+- Add bounded Quiescence Search with captures, promotions, all legal check evasions and shared node/time limits. Keep Novice intentionally greedy.
+- Add a search-scoped, bounded Zobrist transposition table with exact-position verification, halfmove/reversible-history context, equal-depth bounds, mate-distance normalization and legal move ordering.
+- Add diagnostics and deterministic cached/uncached parity, special-move, tactical-horizon, repetition and abort/undo regressions. No dependencies or version bump.
+
 ## [Unreleased] — 0.9.2 milestone acceptance
 - Accept GFX-04 based on verified automated 3D regression and the owner's report of successful physical phone gameplay on 2026-12-27. Device specifications, FPS and comprehensive cross-device checks remain unmeasured.
 - Document the current engine algorithms, evaluation, verification and proposed Quiescence Search / Transposition Table with implementation safeguards. No search code or package version changes.
