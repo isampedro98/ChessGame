@@ -20,7 +20,11 @@ python scripts/result_smoke.py
 
 Set `CHESS_BROWSER_EXECUTABLE` if Chromium is installed separately. The software smoke uses SwiftShader explicitly. It is not a benchmark.
 
-## Physical-device acceptance (not yet verified)
+## Physical-device acceptance — owner-reported, 2026-12-27
+
+The project owner reported successful play in 3D on their physical mobile phone. Combined with the automated regression, this is accepted as sufficient to close GFX-04 at the milestone scope. Device model, browser, GPU, duration, FPS and the individual checklist results were not provided; no claim is made that every checklist item was independently performed or that hardware acceleration was independently confirmed.
+
+## Expanded physical-device checklist (PERF-01/PERF-04/PERF-05)
 
 Record date, commit/version, browser/version, operating system, GPU, screen resolution, device pixel ratio, and hardware acceleration status. Use local static export or the deployed version that includes this commit.
 
@@ -41,4 +45,4 @@ FEN fixtures:
 - Promotion: `7k/P7/8/8/8/8/8/7K w - - 0 1` → a7–a8, choose queen.
 - Mate: `7k/8/5KQ1/8/8/8/8/8 w - - 0 1` → g6–g7.
 
-For each failure, record steps, expected/actual, browser error and screenshot where relevant. Close GFX-04 only after the physical visual/interaction pass. Broader performance baselines, device/browser matrix, context-loss recovery and memory profiling remain PERF-01/PERF-04/PERF-05.
+For each failure, record steps, expected/actual, browser error and screenshot where relevant. GFX-04 is accepted based on the owner’s phone trial and automated regression. The detailed matrix, performance baselines, context-loss recovery and memory profiling remain PERF-01/PERF-04/PERF-05.

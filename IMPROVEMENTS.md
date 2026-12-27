@@ -5,7 +5,8 @@ Historical specifications and completed milestones. The active, prioritized back
 ## 0.9.2 3D interaction verification (development)
 - Canonical piece selection during tweens; decorative rings no longer steal board clicks; fixed camera presets drain residual orbit damping.
 - Snap replacement sessions, honor reduced motion and block picking during dialogs or inactive turns.
-- 105 Node tests plus actual software-WebGL browser interaction regression; the physical-device [checklist](docs/3D-VALIDATION.md) remains open.
+- 105 Node tests plus actual software-WebGL browser interaction regression; owner-reported successful 3D play on a physical phone accepted on 2026-12-27. Broader [device checklist](docs/3D-VALIDATION.md) and profiling remain open.
+- See [engine algorithm inventory](docs/ENGINE-ALGORITHMS.md) for implemented algorithms and the next two search improvements.
 
 ## 0.9.2 result overlay (development)
 - One shared localized result card, inline in 2D and over the 3D scene, with new game, rematch, keep viewing and reopen.

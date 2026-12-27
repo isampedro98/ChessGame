@@ -14,12 +14,12 @@ Check items only after implementation and relevant verification. Priorities with
 - [x] UI-06: Choose human side versus AI (white, black, random); retain rematch and safe worker cancellation (original improvement #16).
 - [x] UI-07: Automated browser regression tests for the above, including touch, keyboard, flip, import, undo and invalid moves. Reproducible optional Chromium desktop/emulated mobile suite in `chessgame/scripts/ui_smoke.py`; default CI integration and physical/cross-browser testing remain under ENG-01/PERF-04.
 
-## 0.9.2 — 3D visual redesign (alpha.1 + result overlay)
+## 0.9.2 — 3D visual redesign (complete at milestone scope)
 
 - [x] GFX-01: Rework original piece geometry, silhouettes, proportional scale and board/table assets; maintain correct square mapping. Six procedural models with dimension/buffer/triangle tests, exact 64-square mapping and board/table alignment; full scene/device validation remains GFX-04.
 - [x] GFX-02: Improve materials, textures, lighting, shadows and camera framing. Original deterministic procedural grain, tuned physical materials, one shadow pass, aspect-aware camera fitting and resource cleanup; real-device validation remains GFX-04.
 - [x] GFX-03: Shared 2D/3D result card with in-scene overlay, new game, rematch and keep viewing; reopen result without replay or duplicate statistics. Chromium software-rendered desktop/mobile-viewport result regression verified; real-device scene validation remains GFX-04.
-- [ ] GFX-04: Automated 3D regression verified (actual canvas picking, 64 squares across both fixed cameras, capture/castling/promotion, undo, free-to-fixed camera, view continuity and narrow viewport); fixed decorative hit interception and piece/camera state during transitions. Remaining: physical-device visual, animation and interaction checks using [3D validation checklist](docs/3D-VALIDATION.md). Software rendering is not a real GPU benchmark.
+- [x] GFX-04: Automated 3D regression and owner-reported successful 3D gameplay on a physical phone (2026-12-27); fixed decorative hit interception and piece/camera state during transitions. Accepted for this milestone, not a measured FPS or multi-device claim. Detailed device matrix and profiling remain PERF-01/PERF-04/PERF-05; see [validation](docs/3D-VALIDATION.md).
 
 ## 0.9.3 — Graphics performance, options and compatibility
 
@@ -54,7 +54,7 @@ Check items only after implementation and relevant verification. Priorities with
 - [ ] ENG-01: Extend application/worker/browser tests: stale replies, cancel, restart, persistence failures and archive compatibility; keep CI perft/lint/build gates. Integrate optional browser smoke into CI; add useful coverage thresholds and consider optional pre-commit formatting/lint (original #13).
 - [ ] ENG-02: Continue dependency audits (full and production), investigate any new advisories, remove scoped PostCSS override once upstream resolves it and tests are green; keep Node/lockfile compatible. Audit scope is npm advisories, not a full security assessment.
 
-See [engine calibration](docs/ENGINE-CALIBRATION.md), [AI ADR](docs/adr/0002-chess-ai-search.md), and [dependency audit](docs/DEPENDENCY-AUDIT.md) for evidence and current constraints.
+See [engine algorithm inventory](docs/ENGINE-ALGORITHMS.md), [engine calibration](docs/ENGINE-CALIBRATION.md), [AI ADR](docs/adr/0002-chess-ai-search.md), and [dependency audit](docs/DEPENDENCY-AUDIT.md) for evidence and current constraints.
 
 ## Multiplayer — separate architecture decision (original #21/#22)
 

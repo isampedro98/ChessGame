@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — 0.9.2 milestone acceptance
+- Accept GFX-04 based on verified automated 3D regression and the owner's report of successful physical phone gameplay on 2026-12-27. Device specifications, FPS and comprehensive cross-device checks remain unmeasured.
+- Document the current engine algorithms, evaluation, verification and proposed Quiescence Search / Transposition Table with implementation safeguards. No search code or package version changes.
+
 ## [Unreleased] — 3D interaction verification
 - Resolve piece raycasts to canonical square metadata even while they animate; keep decorative markers out of picking and reject out-of-board hits.
 - Reset free-camera damping before switching to a fixed preset, snap new/imported sessions to their position, honor system reduced-motion preferences and guard 3D picking during blocking dialogs/bot turns.
