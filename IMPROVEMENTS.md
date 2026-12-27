@@ -2,6 +2,11 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
+## 0.9.2 AI calibration (development)
+- Expanded full-preset baseline: 72 games, 37 completed; all higher adjacent presets score above 50% conditional on completed games. All unfinished score bounds span 50%; no Elo or reliable strength ordering claim.
+- Diagnose checked-leaf tactical-cap fallback and use a completed static root sweep where remaining budget permits; retain depth-zero/limited semantics and legal ordered fallback otherwise.
+- See [engine calibration](docs/ENGINE-CALIBRATION.md) for exact fixtures, raw records, telemetry and limitations; larger independent and post-fix calibration remain open.
+
 ## 0.9.2 search enhancements (development)
 - AI-01: bounded tactical extension prevents simple horizon errors while preserving legality, terminal checks and shared budgets. Novice remains intentionally greedy.
 - AI-02: bounded search-local Zobrist TT, verified exact identity and draw context, depth-qualified bounds and mate normalization. Other histories/depths provide ordering hints only.

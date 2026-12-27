@@ -5,6 +5,7 @@ import type { SearchOptions } from './levels';
 
 import { MATE, TranspositionTable } from './transpositionTable';
 const ABORT = Symbol('search budget');
+const Q_ABORT = Symbol('unresolved check at tactical cap');
 export type SearchResult = {
   move: MoveIntent | null;
   scoreCp: number | null;
@@ -18,6 +19,8 @@ export type SearchResult = {
     ttHits: number;
     ttCutoffs: number;
     ttSize: number;
+    /** Explicitly distinguish a static fallback from a completed tactical iteration. */
+    fallback: 'ordered' | 'static' | null;
   };
 };
 type Dependencies = { now?: () => number; random?: () => number };
@@ -56,7 +59,7 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
   const qDepthCap = Math.max(0, Math.min(12, Math.floor(options.maxQuiescenceDepth ?? 6)));
   const tt = options.transpositionTable === false ? null :
     new TranspositionTable(Math.max(0, Math.min(65536, Math.floor(options.ttMaxEntries ?? 8192))));
-  const diagnostics = { qNodes: 0, qDepthLimitHits: 0, ttHits: 0, ttCutoffs: 0, ttSize: 0 };
+  const diagnostics: SearchResult['diagnostics'] = { qNodes: 0, qDepthLimitHits: 0, ttHits: 0, ttCutoffs: 0, ttSize: 0, fallback: null };
   const terminal = game.getResult();
   if (terminal) return { move: null, scoreCp: terminal === 'DRAW' ? 0 : terminal === game.getTurn() ? MATE : -MATE, depthCompleted, nodes, elapsedMs: now() - start, limited, diagnostics };
   const root = orderedMoves(game);
@@ -90,7 +93,7 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
       diagnostics.qDepthLimitHits++;
       // Never pretend that a position in check is quiet. Discard this
       // iteration if a forced evasion cannot be searched within the cap.
-      if (inCheck) throw ABORT;
+      if (inCheck) throw Q_ABORT;
       return bestScore;
     }
     for (const move of orderedMoves(game, undefined, !inCheck)) {
@@ -106,8 +109,8 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
     return bestScore;
   }
 
-  function negamax(depth: number, alpha: number, beta: number, ply: number): number {
-    if (depth === 0 && qEnabled) return quiescence(alpha, beta, ply, 0);
+  function negamax(depth: number, alpha: number, beta: number, ply: number, extendTactics = qEnabled): number {
+    if (depth === 0 && extendTactics) return quiescence(alpha, beta, ply, 0);
     checkBudget();
     nodes++;
     const terminal = terminalScore(ply);
@@ -176,10 +179,38 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
       depthCompleted = depth;
       if (scoreCp >= MATE - depth) break;
     } catch (error) {
-      if (error !== ABORT) throw error;
+      if (error !== ABORT && error !== Q_ABORT) throw error;
       limited = true;
+      // A tactical cap can fail long before exhausting the budget. If no
+      // iteration finished, spend remaining budget on a complete static
+      // one-ply fallback, rather than returning the first ordered move.
+      // Never publish its score/depth as a completed quiescence iteration.
+      if (depthCompleted === 0 && error === Q_ABORT && options.staticFallback !== false) {
+        try {
+          let fallback: MoveIntent | null = null;
+          let fallbackScore = -Infinity;
+          for (const move of root) {
+            checkBudget();
+            game.executeMove(move);
+            let value: number;
+            try { value = -negamax(0, -Infinity, Infinity, 1, false); }
+            finally { game.undoLastMove(); }
+            if (value > fallbackScore) {
+              fallbackScore = value;
+              fallback = toIntent(move);
+            }
+          }
+          if (fallback) {
+            best = fallback;
+            diagnostics.fallback = 'static';
+          }
+        } catch (fallbackError) {
+          if (fallbackError !== ABORT) throw fallbackError;
+        }
+      }
       break;
     }
   }
+  if (best && depthCompleted === 0 && diagnostics.fallback === null) diagnostics.fallback = 'ordered';
   return { move: best, scoreCp, depthCompleted, nodes, elapsedMs: Math.round(now() - start), limited, diagnostics };
 }

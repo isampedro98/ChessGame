@@ -12,6 +12,8 @@ export type SearchOptions = {
   maxQuiescenceDepth?: number;
   transpositionTable?: boolean;
   ttMaxEntries?: number;
+  /** Disable only for comparison with the pre-calibration fallback. */
+  staticFallback?: boolean;
 };
 export const DEFAULT_LEVEL: BotLevel = 'intermediate';
 /** Relative difficulty presets, not measured Elo ratings. */

@@ -49,7 +49,8 @@ Check items only after implementation and relevant verification. Priorities with
 - [x] AI-01: Quiescence search with bounded, legal tactical expansion, check evasions, terminal handling and horizon-effect fixtures.
 - [x] AI-02: Repetition/halfmove-aware transposition table using existing deterministic Zobrist keys; include collision policy, mate-distance normalization, depth/bound metadata, memory bounds, and cached versus uncached search parity.
 - [ ] AI-03: Profile and optimize legal move generation and make/undo/search hot paths; keep domain as legality authority.
-- [ ] AI-04: Expand calibration to more openings, middlegames/endgames, seeds and full preset budgets. Run colour-swapped adjacent-level matchups with adequate completed samples and confidence intervals; report unfinished games separately, depth, nodes, response latency and legal fallback. Investigate Expert/Advanced tie; do not fit to the initial two endgame positions.
+- [x] AI-04a: Expanded 72-game full-preset baseline, color-swapped/seeded across six positions, scores with unfinished bounds, position-cluster bootstrap, depth/nodes/latency/fallback telemetry and tactical probes. Expert/Advanced finished-score 64.3%; targeted tactical-cap static fallback regression implemented. No unsupported Elo or preset adjustment.
+- [ ] AI-04b: Larger independent holdout and full post-fallback tournament with adequate completed samples; investigate tactical-cap depth-zero rates and actual mobile latency before modifying level budgets or claiming reliable strength ordering.
 - [ ] AI-05: Independent engine or human-rated reference for external calibration, if available. Existing five-level selector is implemented; actual relative strength is not established, and the old numerical rating bands are proposals, not current parameters (original #20).
 - [ ] ENG-01: Extend application/worker/browser tests: stale replies, cancel, restart, persistence failures and archive compatibility; keep CI perft/lint/build gates. Integrate optional browser smoke into CI; add useful coverage thresholds and consider optional pre-commit formatting/lint (original #13).
 - [ ] ENG-02: Continue dependency audits (full and production), investigate any new advisories, remove scoped PostCSS override once upstream resolves it and tests are green; keep Node/lockfile compatible. Audit scope is npm advisories, not a full security assessment.
@@ -74,7 +75,7 @@ See [engine algorithm inventory](docs/ENGINE-ALGORITHMS.md), [engine calibration
 - [x] Canonical legal moves, king-capture prevention, FEN/undo and common draw fixes, perft and special-move regression tests.
 - [x] SAN history/PGN export, versioned JSON game archives, session identity, idempotent statistics and abandoned-game distinction.
 - [x] In-house alpha-beta/iterative deepening, isolated cancelable worker, five relative levels and persisted preference, Zobrist position hashing and exact repetition collision checks.
-- [x] Initial tactical/paired calibration harness and extended endgame sample; strength ordering remains open (AI-04).
+- [x] Initial tactical/paired calibration harness and extended endgame sample; larger independent strength ordering remains open (AI-04b).
 - [x] Dependency remediation and CI audit gates; ongoing monitoring remains open (ENG-02).
 - [x] Responsive board-first UI, playable 2D, flip, keyboard controls, legal/capture/last-move/check highlights, bilingual controls, tabbed history/training/stats/guide, lazy 3D with lifecycle cleanup.
 - [x] 80 unit tests, lint and production static export; desktop/mobile Chromium smoke and mode continuity verified. Cross-browser and real-GPU validation remain open.

@@ -25,9 +25,16 @@ test('quiescence resolves a poisoned capture at the same nominal depth', () => {
 test('quiescence in check searches quiet evasions and aborts rather than stand pat at cap', () => {
   const game = createGameFromFEN('7k/8/8/8/8/8/R7/K7 w - - 0 1');
   const before = snapshotPosition(game);
-  const capped = searchBestMove(game, { ...options, maxQuiescenceDepth: 0 }, deterministic);
+  const fallbackConfig = { ...options, evaluation: 'positional' as const, maxQuiescenceDepth: 0 };
+  const capped = searchBestMove(game, fallbackConfig, deterministic);
   expect(capped.limited).toBe(true);
   expect(capped.depthCompleted).toBe(0);
+  expect(capped.scoreCp).toBeNull();
+  expect(capped.diagnostics.fallback).toBe('static');
+  expect(capped.move).toEqual(searchBestMove(game, { ...fallbackConfig, quiescence: false }, deterministic).move);
+  const legacy = searchBestMove(game, { ...fallbackConfig, staticFallback: false }, deterministic);
+  expect(legacy.diagnostics.fallback).toBe('ordered');
+  expect(capped.move).not.toEqual(legacy.move);
   expect(capped.diagnostics.qDepthLimitHits).toBeGreaterThan(0);
   const normal = searchBestMove(game, options, deterministic);
   expect(normal.depthCompleted).toBe(1);
@@ -150,3 +157,20 @@ test('TT parity with an actual repetition history near a third occurrence', () =
   game.executeMove(resolveIntent(game, { from: 'f6', to: 'g8' })!);
   expect(game.getResult()).toBe('DRAW');
 }, 20000);
+
+test('tactical-cap fallback scores every root move only within remaining budget', () => {
+  const game = createGameFromFEN('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1');
+  const before = snapshotPosition(game);
+  const config = { ...options, nodeBudget: 350, evaluation: 'positional' as const };
+  const baseline = searchBestMove(game, { ...config, quiescence: false }, deterministic);
+  const capped = searchBestMove(game, config, deterministic);
+  expect(capped.depthCompleted).toBe(0);
+  expect(capped.scoreCp).toBeNull();
+  expect(capped.diagnostics.fallback).toBe('static');
+  expect(capped.move).toEqual(baseline.move);
+  expect(capped.nodes).toBeLessThanOrEqual(config.nodeBudget);
+  const starved = searchBestMove(game, { ...config, nodeBudget: 54 }, deterministic);
+  expect(starved.diagnostics.fallback).toBe('ordered');
+  expect(starved.nodes).toBe(54);
+  expect(snapshotPosition(game)).toEqual(before);
+});
