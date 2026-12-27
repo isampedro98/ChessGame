@@ -2,6 +2,11 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
+## 0.9.2 search enhancements (development)
+- AI-01: bounded tactical extension prevents simple horizon errors while preserving legality, terminal checks and shared budgets. Novice remains intentionally greedy.
+- AI-02: bounded search-local Zobrist TT, verified exact identity and draw context, depth-qualified bounds and mate normalization. Other histories/depths provide ordering hints only.
+- Deterministic node-count comparisons and safety tests in [engine algorithms](docs/ENGINE-ALGORITHMS.md); broader difficulty calibration and real-device search timings remain pending.
+
 ## 0.9.2 3D interaction verification (development)
 - Canonical piece selection during tweens; decorative rings no longer steal board clicks; fixed camera presets drain residual orbit damping.
 - Snap replacement sessions, honor reduced motion and block picking during dialogs or inactive turns.

@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — AI-01 / AI-02
+- Add bounded Quiescence Search with captures, promotions, all legal check evasions and shared node/time limits. Keep Novice intentionally greedy.
+- Add a search-scoped, bounded Zobrist transposition table with exact-position verification, halfmove/reversible-history context, equal-depth bounds, mate-distance normalization and legal move ordering.
+- Add diagnostics and deterministic cached/uncached parity, special-move, tactical-horizon, repetition and abort/undo regressions. No dependencies or version bump.
+
 ## [Unreleased] — 0.9.2 milestone acceptance
 - Accept GFX-04 based on verified automated 3D regression and the owner's report of successful physical phone gameplay on 2026-12-27. Device specifications, FPS and comprehensive cross-device checks remain unmeasured.
 - Document the current engine algorithms, evaluation, verification and proposed Quiescence Search / Transposition Table with implementation safeguards. No search code or package version changes.

@@ -208,6 +208,22 @@ export class Game {
     return this.positions[this.positions.length - 1].hash;
   }
 
+  /** Exact canonical identity for collision-safe search hints. */
+  getSearchPositionIdentity(): string {
+    return this.positions[this.positions.length - 1].exact;
+  }
+
+  /**
+   * Draw-sensitive cache context. Positions before the last pawn move or
+   * capture cannot recur; retain the entire known reversible history as a
+   * multiset, not just the repetition count of the current position.
+   */
+  getSearchRepetitionContext(): string {
+    const start = Math.max(0, this.positions.length - 1 - this.halfMovesWithoutCaptureOrPawn);
+    return JSON.stringify([this.halfMovesWithoutCaptureOrPawn,
+      this.positions.slice(start).map(position => position.exact).sort()]);
+  }
+
   getRepetitionCount(): number {
     const { hash, exact } = this.positions[this.positions.length - 1];
     return this.repetitions.get(hash)?.get(exact) ?? 0;
