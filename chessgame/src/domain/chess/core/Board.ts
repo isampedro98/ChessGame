@@ -1,16 +1,35 @@
 ﻿import { Team } from './Team';
-import { Piece } from './Piece';
+import { Piece, PieceType } from './Piece';
 import { Position } from './Position';
 
 export class Board {
-  private readonly squares = new Map<string, Piece>();
+  // Numeric square keys avoid allocating coordinate strings on every lookup.
+  // Map preserves the existing insertion order through make/undo.
+  private readonly squares = new Map<number, Piece>();
+
+  private static key(position: Position): number {
+    return position.row * 8 + position.column;
+  }
 
   constructor(pieces: Piece[] = []) {
     pieces.forEach((piece) => this.placePiece(piece));
   }
 
   getPiece(position: Position): Piece | undefined {
-    return this.squares.get(position.toKey());
+    return this.squares.get(Board.key(position));
+  }
+
+  /** Fast coordinate lookup, with out-of-board squares treated as empty. */
+  getPieceAt(row: number, column: number): Piece | undefined {
+    if (!Number.isInteger(row) || !Number.isInteger(column) || row < 0 || row >= 8 || column < 0 || column >= 8) return undefined;
+    return this.squares.get(row * 8 + column);
+  }
+
+  findPiece(team: Team, type: PieceType): Piece | undefined {
+    for (const piece of this.squares.values()) {
+      if (piece.team === team && piece.type === type) return piece;
+    }
+    return undefined;
   }
 
   getPieceById(id: string): Piece | undefined {
@@ -23,16 +42,18 @@ export class Board {
   }
 
   getPiecesByTeam(team: Team): Piece[] {
-    return Array.from(this.squares.values()).filter((piece) => piece.belongsTo(team));
+    const pieces: Piece[] = [];
+    for (const piece of this.squares.values()) if (piece.belongsTo(team)) pieces.push(piece);
+    return pieces;
   }
 
   placePiece(piece: Piece): void {
     const position = piece.getPosition();
-    this.squares.set(position.toKey(), piece);
+    this.squares.set(Board.key(position), piece);
   }
 
   removePiece(position: Position): Piece | undefined {
-    const key = position.toKey();
+    const key = Board.key(position);
     const piece = this.squares.get(key);
     if (piece) {
       this.squares.delete(key);
@@ -47,9 +68,9 @@ export class Board {
     }
 
     const capturedPiece = this.removePiece(to);
-    this.squares.delete(from.toKey());
+    this.squares.delete(Board.key(from));
     piece.updatePosition(to);
-    this.squares.set(to.toKey(), piece);
+    this.squares.set(Board.key(to), piece);
     return capturedPiece;
   }
 
@@ -59,7 +80,7 @@ export class Board {
   }
 
   isEmpty(position: Position): boolean {
-    return !this.squares.has(position.toKey());
+    return !this.squares.has(Board.key(position));
   }
 
   allPieces(): Piece[] {

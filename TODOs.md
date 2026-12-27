@@ -4,6 +4,18 @@ Single active backlog, consolidated on 2026-12-26. See [IMPROVEMENTS.md](IMPROVE
 
 Check items only after implementation and relevant verification. Priorities within each milestone may change based on measured results.
 
+## Next sprint — engine calibration and explainable training
+
+Current sprint closed after AI-03; the following tasks are deferred, not completed:
+
+| ID | Next-sprint objective |
+| --- | --- |
+| AI-04 (remaining AI-04b) | Recalibrate the optimized engine, expand independent holdout games, investigate tactical-cap fallbacks and physical-device latency. Retain the completed AI-04a baseline. |
+| AI-05 | Validate move quality against an independent engine/reference without replacing the lab's in-house engine. |
+| TRAIN-01 | Build the opt-in explainable pre-move coach using verified legal candidates, grounded reasoning and bounded search. |
+
+Other roadmap items retain their existing status; no release or version bump is implied.
+
 ## 0.9.1 — 2D interaction and personalisation (included in 0.9.2-alpha.1)
 
 - [x] UI-01: Original, scalable vector piece set covering all six types and both colours; replace platform-dependent Unicode glyphs. Check recognisability and contrast at phone sizes.
@@ -48,14 +60,14 @@ Check items only after implementation and relevant verification. Priorities with
 - [ ] CORE-03: Broaden perft fixtures, randomized make/undo and FEN/Zobrist/repetition parity, differential legal-move checks against an independent reference; cover rare dead positions without false draws.
 - [x] AI-01: Quiescence search with bounded, legal tactical expansion, check evasions, terminal handling and horizon-effect fixtures.
 - [x] AI-02: Repetition/halfmove-aware transposition table using existing deterministic Zobrist keys; include collision policy, mate-distance normalization, depth/bound metadata, memory bounds, and cached versus uncached search parity.
-- [ ] AI-03: Profile and optimize legal move generation and make/undo/search hot paths; keep domain as legality authority.
+- [x] AI-03: Profile and optimize legal move generation and make/undo/search hot paths; numeric board keys, target-centric attacks, early terminal checks, matching-candidate validation and shared FEN placement. Fixed-work parity benchmark and deeper perft passed; see [performance report](docs/ENGINE-PERFORMANCE.md).
 - [x] AI-04a: Expanded 72-game full-preset baseline, color-swapped/seeded across six positions, scores with unfinished bounds, position-cluster bootstrap, depth/nodes/latency/fallback telemetry and tactical probes. Expert/Advanced finished-score 64.3%; targeted tactical-cap static fallback regression implemented. No unsupported Elo or preset adjustment.
 - [ ] AI-04b: Larger independent holdout and full post-fallback tournament with adequate completed samples; investigate tactical-cap depth-zero rates and actual mobile latency before modifying level budgets or claiming reliable strength ordering.
 - [ ] AI-05: Independent engine or human-rated reference for external calibration, if available. Existing five-level selector is implemented; actual relative strength is not established, and the old numerical rating bands are proposals, not current parameters (original #20).
 - [ ] ENG-01: Extend application/worker/browser tests: stale replies, cancel, restart, persistence failures and archive compatibility; keep CI perft/lint/build gates. Integrate optional browser smoke into CI; add useful coverage thresholds and consider optional pre-commit formatting/lint (original #13).
 - [ ] ENG-02: Continue dependency audits (full and production), investigate any new advisories, remove scoped PostCSS override once upstream resolves it and tests are green; keep Node/lockfile compatible. Audit scope is npm advisories, not a full security assessment.
 
-See [engine algorithm inventory](docs/ENGINE-ALGORITHMS.md), [engine calibration](docs/ENGINE-CALIBRATION.md), [AI ADR](docs/adr/0002-chess-ai-search.md), and [dependency audit](docs/DEPENDENCY-AUDIT.md) for evidence and current constraints.
+See [engine algorithm inventory](docs/ENGINE-ALGORITHMS.md), [engine calibration](docs/ENGINE-CALIBRATION.md), [engine performance](docs/ENGINE-PERFORMANCE.md), [AI ADR](docs/adr/0002-chess-ai-search.md), and [dependency audit](docs/DEPENDENCY-AUDIT.md) for evidence and current constraints.
 
 ## Multiplayer — separate architecture decision (original #21/#22)
 

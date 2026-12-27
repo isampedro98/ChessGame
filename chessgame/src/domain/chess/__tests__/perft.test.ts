@@ -37,6 +37,12 @@ describe('perft', () => {
     expect(perft(game, 2)).toBe(2039);
   });
 
+  test('deeper known perft counts after legality hot-path changes', () => {
+    expect(perft(createStandardGame(), 4)).toBe(197281);
+    expect(perft(createGameFromFEN('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1'), 3)).toBe(97862);
+    expect(perft(createGameFromFEN('8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1'), 3)).toBe(2812);
+  }, 30_000);
+
   test('castling availability', () => {
     const whiteKing = new King('white-king', Team.White, Position.fromAlgebraic('e1'));
     const whiteRookA = new Rook('white-rook-a', Team.White, Position.fromAlgebraic('a1'));

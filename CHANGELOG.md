@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — AI-03 performance
+- Profile the engine and replace string square keys with numeric keys, opponent pseudo-move generation with target-centric attacks, and full legal-set scans with first-legal/matching-candidate validation. Share FEN placement serialization with repetition identity.
+- Fixed-work four-position search/perft benchmark preserves exact results and reports local median speedups; add deeper perft and legacy attack/legality oracle parity. Preserve canonical make/undo, special moves and clone isolation.
+- No preset, dependency or version change. Kiwipete tactical-cap fallback remains a separate search-quality limitation.
+
 ## [Unreleased] — AI-04 calibration
 - Expand calibration to 72 paired, seeded full-preset games across six positions, seven tactical/move-preference fixtures and 20 timed probes; separate unfinished games, cluster intervals, score bounds, depth, nodes, timing and fallback telemetry. Retain presets without Elo claims.
 - On tactical-cap abort before completing any iteration, attempt a complete static one-ply fallback using remaining time/node budget. Report depth zero and no tactical score; distinguish static and ordered fallbacks. Add regression tests and focused replay.

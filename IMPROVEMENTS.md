@@ -2,6 +2,10 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
+## 0.9.2 AI performance (development)
+- Profile-guided numeric board indexing, geometric attacks, first-legal terminal detection and matching-candidate validation preserve cloned-board legality and exact state.
+- Four-position fixed-work search/perft parity, deeper perft and seeded legacy oracle checks; see [engine performance](docs/ENGINE-PERFORMANCE.md). Local performance gains are not Elo or mobile measurements.
+
 ## 0.9.2 AI calibration (development)
 - Expanded full-preset baseline: 72 games, 37 completed; all higher adjacent presets score above 50% conditional on completed games. All unfinished score bounds span 50%; no Elo or reliable strength ordering claim.
 - Diagnose checked-leaf tactical-cap fallback and use a completed static root sweep where remaining budget permits; retain depth-zero/limited semantics and legal ordered fallback otherwise.
