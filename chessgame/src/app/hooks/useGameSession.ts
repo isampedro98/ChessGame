@@ -153,6 +153,8 @@ export function useGameSession() {
     canUndo,
     handleNewGame, handleRematchSwapColors, handleToggleBot, handleUndoMove, handlePickSquare, handleDrop, clearSelection,
     replaceGame, promote, cancelPromotion: () => setPendingPromotion(null),
+    hasFinishedSummary: finishedSummary !== null,
+    reopenSummary: () => { if (finishedSummary) setShowSummary(true); },
     dismissSummary: () => setShowSummary(false),
   };
 }

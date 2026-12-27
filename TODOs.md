@@ -14,11 +14,11 @@ Check items only after implementation and relevant verification. Priorities with
 - [x] UI-06: Choose human side versus AI (white, black, random); retain rematch and safe worker cancellation (original improvement #16).
 - [x] UI-07: Automated browser regression tests for the above, including touch, keyboard, flip, import, undo and invalid moves. Reproducible optional Chromium desktop/emulated mobile suite in `chessgame/scripts/ui_smoke.py`; default CI integration and physical/cross-browser testing remain under ENG-01/PERF-04.
 
-## 0.9.2 — 3D visual redesign (alpha.1: GFX-01 and GFX-02)
+## 0.9.2 — 3D visual redesign (alpha.1 + result overlay)
 
 - [x] GFX-01: Rework original piece geometry, silhouettes, proportional scale and board/table assets; maintain correct square mapping. Six procedural models with dimension/buffer/triangle tests, exact 64-square mapping and board/table alignment; full scene/device validation remains GFX-04.
 - [x] GFX-02: Improve materials, textures, lighting, shadows and camera framing. Original deterministic procedural grain, tuned physical materials, one shadow pass, aspect-aware camera fitting and resource cleanup; real-device validation remains GFX-04.
-- [ ] GFX-03: In-scene result overlay and quick actions for new game, rematch and keep viewing (original #18); accessible and consistent with the shared session result.
+- [x] GFX-03: Shared 2D/3D result card with in-scene overlay, new game, rematch and keep viewing; reopen result without replay or duplicate statistics. Chromium software-rendered desktop/mobile-viewport result regression verified; real-device scene validation remains GFX-04.
 - [ ] GFX-04: Verify complete 3D appearance, selection, animations and camera modes on real hardware; isolated software previews do not replace real-device gameplay checks.
 
 ## 0.9.3 — Graphics performance, options and compatibility
@@ -31,7 +31,7 @@ Check items only after implementation and relevant verification. Priorities with
 
 ## 0.9.4 — Training, analytics and game data
 
-- [ ] TRAIN-01: Search-driven hints: 2–3 legal candidate moves, short grounded reasons, principal variations / a small decision tree; use bounded background search (original #17).
+- [ ] TRAIN-01: Explainable pre-move coach (capstone of the lab, original #17): preserve unassisted play and existing post-move feedback; offer opt-in progressive hints (tactical opportunity, piece, exact legal move, alternatives/PV), 2–3 search-ranked legal candidates with grounded reasons, possible replies and pedagogical objectives; use bounded cancelable background search and evaluated features, not invented explanations. Validate recommendation legality, score perspective, depth/budgets, reason fidelity and no stale hints. Build on AI-01/AI-02 and DATA-01; full coach is the culminating 1.0.0 objective.
 - [ ] TRAIN-02: Training presets (aggressive, solid, endgame), with explicit objectives and feedback; distinguish heuristics from verified search evaluation.
 - [ ] DATA-01: Versioned per-position evaluation history, advantage bar and evaluation-over-time chart; label score perspective, units, depth and mate scores; do not fabricate unavailable historical evaluations.
 - [ ] DATA-02: Move-quality/accuracy metrics with documented methodology, sample size and uncertainty; player progression, results and filtering. Do not conflate estimated accuracy with an official rating.
@@ -64,7 +64,7 @@ See [engine calibration](docs/ENGINE-CALIBRATION.md), [AI ADR](docs/adr/0002-che
 
 ## 1.0.0 — release readiness
 
-- [ ] RELEASE-01: Review backlog priorities and release scope; document explicitly deferred features (multiplayer is optional, not an implicit release blocker).
+- [ ] RELEASE-01: Review backlog priorities and release scope, including the explainable pre-move coach as the final lab objective (TRAIN-01); document explicitly deferred features (multiplayer is optional, not an implicit release blocker).
 - [ ] RELEASE-02: Integral audit of engine correctness, AI calibration, UI accessibility, browser/device compatibility, graphics performance, storage/recovery and dependency security.
 - [ ] RELEASE-03: Verify clean install, lint, tests, static export, deployment and production smoke test; archive reproducible validation results.
 - [ ] RELEASE-04: Cut a formal release only after approval/validation; align package.json, package-lock.json, changelogs, visible version and tag. Update documentation and release notes.

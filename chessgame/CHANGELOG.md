@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — shared result overlay
+- Add one bilingual result panel, inline in 2D and overlaid on the 3D canvas, showing the recorded winner/draw, known checkmate or move-limit reason, and played moves.
+- Provide new game, rematch (with color swap in training), and keep viewing; allow reopening the summary without changing the finished position or recording statistics again.
+- Preserve keyboard focus when the result actions disappear, free-scene viewing and the existing session/engine guards. Add a Chromium desktop/mobile-viewport result regression. No new dependencies or formal version bump.
+
 ## [0.9.2-alpha.1] — 2026-12-26
 ### 3D appearance
 - Add original deterministic tileable wood grain to squares, frame and table; tune satin boxwood and ebony physical materials without external textures or dependencies.

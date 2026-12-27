@@ -183,3 +183,34 @@ body {
 }
 @keyframes cg-capture-out { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(.65); } }
 @media (prefers-reduced-motion: reduce) { .cg-capture-ghost { animation: none; opacity: 0; } }
+
+/* One shared result card, inline in 2D and over the lower edge of the 3D scene. */
+.cg-result-panel {
+  padding: .9rem;
+  border: 1px solid var(--cg-accent);
+  border-radius: 14px;
+  background: var(--cg-surface);
+  color: var(--cg-text);
+  min-width: 0;
+}
+.cg-result-actions {
+  display: flex;
+  gap: .45rem;
+  flex-wrap: wrap;
+}
+.cg-result-actions > button { flex: 1 1 auto; }
+.cg-scene-result {
+  position: absolute;
+  z-index: 10;
+  inset-inline: .5rem;
+  bottom: .5rem;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.cg-scene-result .cg-result-panel {
+  pointer-events: auto;
+  width: min(100%, 420px);
+  box-shadow: 0 8px 28px #0009;
+}
+.cg-scene-result .cg-result-actions > button { padding-inline: .6rem; }
