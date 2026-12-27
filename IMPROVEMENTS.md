@@ -2,6 +2,17 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
+## 0.9.2 3D interaction verification (development)
+- Canonical piece selection during tweens; decorative rings no longer steal board clicks; fixed camera presets drain residual orbit damping.
+- Snap replacement sessions, honor reduced motion and block picking during dialogs or inactive turns.
+- 105 Node tests plus actual software-WebGL browser interaction regression; owner-reported successful 3D play on a physical phone accepted on 2026-12-27. Broader [device checklist](docs/3D-VALIDATION.md) and profiling remain open.
+- See [engine algorithm inventory](docs/ENGINE-ALGORITHMS.md) for implemented algorithms and the next two search improvements.
+
+## 0.9.2 result overlay (development)
+- One shared localized result card, inline in 2D and over the 3D scene, with new game, rematch, keep viewing and reopen.
+- Preserve finished-session locking and idempotent statistics; browser regression covers result actions, view continuity, responsive fit and locale. Real-device/cross-browser verification remains open.
+- The final lab goal is an explainable pre-move coach, building on bounded engine search, evaluated features and progressive hints; see TRAIN-01.
+
 ## 0.9.2-alpha.1 3D geometry and appearance
 - Six original procedural chess models with consistent proportions, sculpted silhouettes, and hollow/cut details instead of painted marks.
 - Beveled board and tabletop layers; preserved square dimensions, picking and scene placement.

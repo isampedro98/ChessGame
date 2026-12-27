@@ -27,7 +27,7 @@ import {
 } from '@/chess-scene';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { updateMarkers } from '@/chess-scene/markers';
-import { deriveBoardCoordsFromObject } from '@/chess-scene/picking';
+import { pickBoardSquare, setPieceBoardCoords } from '@/chess-scene/picking';
 
 interface ChessSceneProps {
 	initialPieces: Array<{
@@ -37,6 +37,7 @@ interface ChessSceneProps {
 		position: { row: number; column: number };
 	}>;
   currentTurn: Team;
+  sessionId: string;
   cameraMode: 'player' | 'studio' | 'free';
   onPickSquare?: (row: number, column: number, originKey?: string) => void;
   selectedSquareKey?: string | null;
@@ -59,6 +60,7 @@ const factoryByType: Record<PieceType, (m: THREE.Material) => THREE.Object3D> =
 export default function ChessScene({
   initialPieces,
   currentTurn,
+  sessionId,
   cameraMode,
   onPickSquare,
   selectedSquareKey = null,
@@ -86,11 +88,10 @@ export default function ChessScene({
       { from: THREE.Vector3; to: THREE.Vector3; startedAt: number; duration: number }
     >
   >(new Map());
-  const isOrbitingRef = useRef(false);
+  const previousSessionRef = useRef<string | null>(null);
   const lastPointerDownRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   // Keep latest props/state snapshots to avoid stale closures inside handlers
   const onPickSquareRef = useRef<((row: number, column: number, originKey?: string) => void) | null>(null);
-  const allowedKeysRef = useRef<Set<string>>(new Set());
   const selectedKeyRef = useRef<string | null>(null);
 
 	useEffect(() => {
@@ -119,8 +120,6 @@ export default function ChessScene({
     controls.enableDamping = true;
     controls.target.copy(boardCameraTarget());
     controls.update();
-    controls.addEventListener('start', () => (isOrbitingRef.current = true));
-    controls.addEventListener('end', () => (isOrbitingRef.current = false));
     controlsRef.current = controls;
 
 		rendererRef.current = renderer;
@@ -171,24 +170,10 @@ export default function ChessScene({
       const y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
       mouseRef.current!.set(x, y);
       raycaster.setFromCamera(mouseRef.current!, cameraRef.current);
-      const pieceObjects = Array.from(piecesRef.current.values());
-      const markerObjects = markersRootRef.current ? markersRootRef.current.children : [];
-      const targets = [
-        ...boardSquaresRef.current,
-        ...pieceObjects,
-        ...markerObjects,
-      ];
-      const hits = raycaster.intersectObjects(targets, true);
-      if (hits.length > 0) {
-        const firstHit = hits[0];
-        const hit = firstHit.object as THREE.Object3D;
-        const { row, col } = deriveBoardCoordsFromObject(hit, {
-          instanceId: firstHit.instanceId ?? undefined,
-          point: firstHit.point,
-        });
-        const fn = onPickSquareRef.current;
-        if (fn) fn(row, col, selectedKeyRef.current ?? undefined);
-      }
+      // Update matrices even if a click arrives before the next scheduled frame.
+      scene.updateMatrixWorld(true);
+      const cell = pickBoardSquare(raycaster, boardSquaresRef.current, Array.from(piecesRef.current.values()));
+      if (cell) onPickSquareRef.current?.(cell.row, cell.col, selectedKeyRef.current ?? undefined);
     };
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('click', onClick);
@@ -271,9 +256,13 @@ export default function ChessScene({
     controls.enableZoom = isFree;
     controls.enablePan = isFree;
     if (cameraMode === 'free') {
+      controls.enableDamping = true;
       fixedCameraRef.current = null;
       return;
     }
+    // Drain residual free-orbit damping before placing a fixed camera.
+    controls.enableDamping = false;
+    controls.update();
     fixedCameraRef.current = { mode: cameraMode, team: currentTurn };
     fitBoardCamera(camera, cameraMode, currentTurn);
     controls.target.copy(boardCameraTarget());
@@ -283,7 +272,6 @@ export default function ChessScene({
 
   // Sync changing props into refs for handlers
   useEffect(() => { onPickSquareRef.current = onPickSquare ?? null; }, [onPickSquare]);
-  useEffect(() => { allowedKeysRef.current = availableDestinations ?? new Set(); }, [availableDestinations]);
   useEffect(() => { selectedKeyRef.current = selectedSquareKey ?? null; }, [selectedSquareKey]);
 
 
@@ -326,7 +314,9 @@ export default function ChessScene({
 		const piecesMap = piecesRef.current;
 		const remaining = new Set(piecesMap.keys());
 		const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
-		const duration = 220;
+    const sameSession = previousSessionRef.current === sessionId;
+    previousSessionRef.current = sessionId;
+    const duration = sameSession && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 220 : 0;
   const disposePiece = (object: THREE.Object3D) => {
     const teamMaterials = new Set(materials.values());
     const geometry = new Set<THREE.BufferGeometry>();
@@ -368,8 +358,11 @@ export default function ChessScene({
 				piecesMap.set(p.id, obj);
 				positionPiece(obj, p.position.row, p.position.column);
 			}
-			const target = targetPosition(p.position.row, p.position.column);
-			if (obj.position.distanceTo(target) > 0.001) {
+      // A piece may still be visually moving, but selection always refers to
+      // its current canonical square instead of an interpolated hit point.
+      setPieceBoardCoords(obj, p.position.row, p.position.column);
+      const target = targetPosition(p.position.row, p.position.column);
+      if (duration > 0 && obj.position.distanceTo(target) > 0.001) {
 				animationsRef.current.set(p.id, {
 					from: obj.position.clone(),
 					to: target,
@@ -393,7 +386,7 @@ export default function ChessScene({
       animationsRef.current.delete(id);
 		});
     invalidateRef.current?.();
-	}, [initialPieces]);
+	}, [initialPieces, sessionId]);
 
 	return (
 		<canvas

@@ -7,6 +7,7 @@
 - `ChessScene`: lazily loaded existing Three.js model, camera and pointer interaction, render invalidation and lifecycle cleanup.
 - `SceneFallback`: recovery action when the WebGL view cannot initialize.
 - `GameStatusPanel`: game state and move-limit setting.
+- `GameResultPanel`: one localized presentation of the recorded result, inline in 2D and over the lower edge of the 3D canvas. Rematch, new game, keep viewing and reopening use the existing session actions.
 - `WorkspaceTabs`: accessible keyboard-operable Game, Moves, Stats and Guide navigation.
 - `InfoPanel`: human side selection (before enabling training), bot difficulty, training feedback, import/export.
 - `AppearanceSettings`: board/piece palette, animation and sound preferences. Sound is optional and defaults to off.
@@ -29,6 +30,12 @@ python -m venv /tmp/chessgame-browser-venv
 python -m pip install playwright==1.62.0
 python -m playwright install chromium
 python scripts/ui_smoke.py
+python scripts/result_smoke.py
+python scripts/scene_smoke.py
 ```
 
 Set `CHESS_BROWSER_EXECUTABLE` to an existing Chromium executable if necessary. The smoke script exercises real desktop pointer events, emulated mobile touch, legal/illegal/cancelled drops, settings and persistence, promotions, castling, en passant, undo, keyboard, bot sides and rematch. It is separate from the default Node CI; cross-browser/physical device coverage remains open.
+
+The result smoke additionally tests legal mate and imported stalemate, overlay layout at desktop and narrow viewports, view switching, dismissal/reopening, rematch, new game, localization, keyboard focus and one statistics entry per completed session. It uses software WebGL when necessary; GFX-04 still requires real hardware.
+
+The 3D smoke tests real projected canvas clicks, captures, undo, all camera modes, FEN replacement, castling, promotion at a narrow viewport and the same session in 2D. The pure raycast tests cover all 64 squares at two aspect ratios, both fixed cameras and both turns. See [physical-device checklist](../../../../docs/3D-VALIDATION.md).

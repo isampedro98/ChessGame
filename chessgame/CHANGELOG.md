@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — 0.9.2 milestone acceptance
+- Accept GFX-04 based on verified automated 3D regression and the owner's report of successful physical phone gameplay on 2026-12-27. Device specifications, FPS and comprehensive cross-device checks remain unmeasured.
+- Document the current engine algorithms, evaluation, verification and proposed Quiescence Search / Transposition Table with implementation safeguards. No search code or package version changes.
+
+## [Unreleased] — 3D interaction verification
+- Resolve piece raycasts to canonical square metadata even while they animate; keep decorative markers out of picking and reject out-of-board hits.
+- Reset free-camera damping before switching to a fixed preset, snap new/imported sessions to their position, honor system reduced-motion preferences and guard 3D picking during blocking dialogs/bot turns.
+- Add real raycast tests and a Chromium software-WebGL interaction smoke: capture, undo, both fixed cameras, free orbit, castling, promotion, resize and 2D continuity. Add a reproducible physical-device checklist; GFX-04 remains open until hardware verification.
+- No new dependencies, engine rule changes or version bump.
+
+## [Unreleased] — shared result overlay
+- Add one bilingual result panel, inline in 2D and overlaid on the 3D canvas, showing the recorded winner/draw, known checkmate or move-limit reason, and played moves.
+- Provide new game, rematch (with color swap in training), and keep viewing; allow reopening the summary without changing the finished position or recording statistics again.
+- Preserve keyboard focus when the result actions disappear, free-scene viewing and the existing session/engine guards. Add a Chromium desktop/mobile-viewport result regression. No new dependencies or formal version bump.
+
 ## [0.9.2-alpha.1] — 2026-12-26
 ### 3D appearance
 - Add original deterministic tileable wood grain to squares, frame and table; tune satin boxwood and ebony physical materials without external textures or dependencies.

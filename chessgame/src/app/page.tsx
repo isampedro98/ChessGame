@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type JSX } from 'react';
+import { useEffect, useRef, useState, type JSX } from 'react';
 import dynamic from 'next/dynamic';
 import { ChessPieceIcon } from '@/app/components/ChessPieceIcon';
 import { useUiPreferences } from '@/app/hooks/useUiPreferences';
@@ -16,6 +16,7 @@ import { LanguageSwitcher } from '@/app/components/LanguageSwitcher';
 import { RulesPanel } from '@/app/components/RulesPanel';
 import { StatsPanel } from '@/app/components/StatsPanel';
 import { WorkspaceTabs } from '@/app/components/WorkspaceTabs';
+import { GameResultPanel } from '@/app/components/GameResultPanel';
 import { GameDialog } from '@/app/components/GameDialog';
 import { SceneFallback } from '@/app/components/SceneFallback';
 import { useTranslation } from '@/app/i18n/TranslationProvider';
@@ -30,6 +31,7 @@ const promotionTypes = [PieceType.Queen, PieceType.Rook, PieceType.Bishop, Piece
 export default function Home(): JSX.Element {
   const appVersion = process.env.NEXT_PUBLIC_APP_VERSION ?? '0.0.0';
   const { t } = useTranslation();
+  const boardHeadingRef = useRef<HTMLHeadingElement>(null);
   const [view, setView] = useState<'2d' | '3d'>('2d');
   const { theme, changeTheme, themeWarning } = useBoardTheme();
   const { preferences, updatePreferences, preferencesWarning } = useUiPreferences();
@@ -42,7 +44,7 @@ export default function Home(): JSX.Element {
     result, stats, replaceStats, storageWarning, maxMoves, setMaxMoves, trainingFeedback,
     botEnabled, botSide, humanSideChoice, changeHumanSide, botLevel, setBotLevel, botThinking, botFallback, botSearch, pendingSummary, pendingPromotion, canUndo,
     handleNewGame, handleRematchSwapColors, handleToggleBot, handleUndoMove, handlePickSquare, handleDrop, clearSelection,
-    replaceGame, promote, cancelPromotion, dismissSummary,
+    replaceGame, promote, cancelPromotion, dismissSummary, reopenSummary, hasFinishedSummary,
   } = useGameSession();
   const {
     fileInputRef, showImportModal, importError, fenInput, setFenInput, closeImport, handleImportClick,
@@ -56,6 +58,19 @@ export default function Home(): JSX.Element {
   const lastMoveKeys = last ? [last.from.toKey(), last.to.toKey()] : [];
   const resultText = result === Team.White ? t('info.winner.whites')
     : result === Team.Black ? t('info.winner.blacks') : t('info.winner.draw');
+
+  // Buttons in the result panel may disappear after an action. Restore keyboard
+  // focus to a persistent heading instead of leaving it on the document body.
+  const afterResultAction = (action: () => void) => {
+    action();
+    boardHeadingRef.current?.focus({ preventScroll: true });
+  };
+  const resultPanel = pendingSummary ? (
+    <GameResultPanel summary={pendingSummary} botEnabled={botEnabled}
+      onRematch={() => afterResultAction(handleRematchSwapColors)}
+      onNewGame={() => afterResultAction(handleNewGame)}
+      onKeepViewing={() => afterResultAction(dismissSummary)} />
+  ) : null;
 
   return (
     <div className="min-h-dvh bg-background text-foreground" onPointerDownCapture={() => unlockSound()} onKeyDownCapture={() => unlockSound()}>
@@ -83,7 +98,7 @@ export default function Home(): JSX.Element {
         <section aria-labelledby="board-heading" className="cg-panel min-w-0 p-3 sm:p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 id="board-heading" className="text-lg font-semibold">{t('board.title')}</h2>
+              <h2 id="board-heading" ref={boardHeadingRef} tabIndex={-1} className="text-lg font-semibold">{t('board.title')}</h2>
               <p className="mt-0.5 text-xs text-muted">{botEnabled ? t('workspace.vsBot') : t('workspace.localGame')}</p>
             </div>
             <div role="group" aria-label={t('workspace.view')} className="flex gap-1 rounded-xl bg-background p-1">
@@ -129,28 +144,24 @@ export default function Home(): JSX.Element {
                 sessionId={sessionId} revision={revision} currentTurn={currentTurn} ply={history.length}
                 pieceStyle={preferences.pieceStyle} animationSpeed={preferences.animationSpeed} />
             ) : (
-              <div className="aspect-[1/1] overflow-hidden rounded-xl border border-line bg-background sm:aspect-[5/4]">
+              <div className="cg-scene-stage relative aspect-[1/1] overflow-hidden rounded-xl border border-line bg-background sm:aspect-[5/4]">
                 <SceneFallback message={t('workspace.sceneUnavailable')} action={t('workspace.return2d')} onFallback={() => setView('2d')}>
-                  <ChessScene initialPieces={scenePieces} currentTurn={currentTurn} cameraMode={cameraMode}
-                    onPickSquare={handlePickSquare} selectedSquareKey={selectedSquareKey} availableDestinations={availableDestinations}
+                  <ChessScene initialPieces={scenePieces} currentTurn={currentTurn} sessionId={sessionId} cameraMode={cameraMode}
+                    onPickSquare={canInteract && !settingsOpen && !showImportModal ? handlePickSquare : undefined} selectedSquareKey={selectedSquareKey} availableDestinations={availableDestinations}
                     captureDestinations={captureDestinations} inCheckSquareKey={inCheckSquareKey} checkmateSquareKey={checkmateSquareKey} />
                 </SceneFallback>
+                {resultPanel && <div className="cg-scene-result">{resultPanel}</div>}
               </div>
             )}
 
             <p className="mt-3 min-h-5 text-sm text-muted" role="status">{instruction}</p>
             {message && <p role="status" className="mt-2 rounded-lg border border-amber-400/30 bg-amber-400/10 p-2 text-sm text-amber-200">{message}</p>}
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
-              <button type="button" className="cg-button cg-button--primary flex-1" onClick={handleNewGame}>{t('menu.newGame')}</button>
-              <button type="button" className="cg-button flex-1" disabled={!canUndo} onClick={handleUndoMove}><span aria-hidden="true">↶</span>{t('menu.undo')}</button>
-            </div>
-            {pendingSummary && (
-              <div className="mt-4 rounded-xl border border-accent/50 bg-accent/10 p-4">
-                <h3 className="font-semibold">{t('workspace.finished')}: {resultText}</h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" className="cg-button cg-button--primary" onClick={handleRematchSwapColors}>{t('workspace.rematch')}</button>
-                  <button type="button" className="cg-button" onClick={dismissSummary}>{t('workspace.keepViewing')}</button>
-                </div>
+            {view === '2d' && resultPanel && <div className="mt-4">{resultPanel}</div>}
+            {!pendingSummary && (
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
+                <button type="button" className="cg-button cg-button--primary flex-1" onClick={handleNewGame}>{t('menu.newGame')}</button>
+                <button type="button" className="cg-button flex-1" disabled={!canUndo} onClick={handleUndoMove}><span aria-hidden="true">↶</span>{t('menu.undo')}</button>
+                {hasFinishedSummary && <button type="button" className="cg-button flex-1" onClick={() => afterResultAction(reopenSummary)}>{t('workspace.result.show')}</button>}
               </div>
             )}
           </div>
