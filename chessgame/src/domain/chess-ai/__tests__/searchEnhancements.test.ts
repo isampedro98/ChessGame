@@ -8,7 +8,7 @@ import { LEVELS } from '../levels';
 
 const deterministic = { now: () => 0, random: () => 0.5 };
 const options = { ...LEVELS.expert, evaluation: 'material' as const, maxDepth: 1, nodeBudget: 20000 };
-const trap = '3q3k/3r4/8/8/3Q4/8/8/K7 w - - 0 1';
+const trap = '3q4/3r3k/8/8/3Q4/8/8/K7 w - - 0 1';
 
 test('quiescence resolves a poisoned capture at the same nominal depth', () => {
   const game = createGameFromFEN(trap);

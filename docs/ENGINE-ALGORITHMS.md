@@ -58,13 +58,13 @@ Material-only evaluation, no root noise, fixed clock, 20,000-node cap; quiescenc
 |---|---:|---:|---:|---:|
 | `4k3/pp6/8/8/8/8/PP6/4K3 w - - 0 1` | 4 | 560 | 486 | 71 / 2 |
 | `4k3/8/8/8/8/8/4P3/4K3 w - - 97 1` | 4 | 231 | 215 | 30 / 0 |
-| `3q3k/3r4/8/8/3Q4/8/8/K7 w - - 0 1` | 2 | 193 | 193 | 0 / 0 |
+| `3q4/3r3k/8/8/3Q4/8/8/K7 w - - 0 1` | 2 | 298 | 298 | 0 / 0 |
 
-The third fixture also verifies that depth-one quiescence avoids the poisoned rook that static depth-one search captures. Coverage includes legal check evasions, promotion and en passant, cap/budget abort and exact undo, forced hash collision, mate normalization, bounds, bounded memory and actual repetition history. These are small deterministic fixtures, not wall-time or Elo evidence; an expanded baseline and a targeted fallback regression are documented in [engine calibration](ENGINE-CALIBRATION.md); larger independent and post-fix samples remain pending. Novice retains the previous baseline; other difficulty budgets are unchanged.
+The third row was recalculated on 2026-12-28 after correcting the historical illegal FEN (nonmoving king already in check); the other two results reproduced exactly. The corrected fixture also verifies that depth-one quiescence avoids the poisoned rook that static depth-one search captures. Coverage includes legal check evasions, promotion and en passant, cap/budget abort and exact undo, forced hash collision, mate normalization, bounds, bounded memory and actual repetition history. These are small deterministic fixtures, not wall-time or Elo evidence; an expanded baseline and a targeted fallback regression are documented in [engine calibration](ENGINE-CALIBRATION.md); post-optimization replay/holdout and [Stockfish reference](ENGINE-REFERENCE.md) are now documented; formal strength and device timing remain unproven. Novice retains the previous baseline; other difficulty budgets are unchanged.
 
 ### Subsequent work
 - AI-03: profiled and optimized numeric square access, attacks and canonical legality checks; measured fixed-work speedups with exact parity in [engine performance](ENGINE-PERFORMANCE.md). Further clone/board-model changes deferred.
-- AI-04/05: expanded baseline and fallback fix delivered; broaden post-fix seeded calibration and independent reference before rating or preset changes.
+- AI-04/05: optimized-engine replay/holdout and independent Stockfish 19 validation delivered. Keep existing presets; no formal Elo claim. Tactical-cap limits are still relevant for TRAIN-01.
 - TRAIN-01: implement ranked legal candidates and principal variations (not yet returned by searchBestMove), then derive faithful reasons from actual evaluated features and tactical lines, with progressive hints. Keep evaluation depth/budget/uncertainty visible; do not claim the current heuristic feedback is the search's rationale.
 
 The purpose is not to maximize Elo at any cost: the lab's final goal is a reproducible, explainable coach that supports the player's learning.

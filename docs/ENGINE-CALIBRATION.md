@@ -93,3 +93,49 @@ The high depth-zero rate on these deliberately difficult positions is a negative
 ### Conclusion
 
 Expert no longer tied Advanced in the completed subset when the common 1200-node ceiling was removed (64.3% vs 50% previously), but the positions, seeds and search algorithms also changed, so the comparison is not causal. Keep existing relative presets; no numerical Elo or calibrated player rating. Run a larger, independent holdout of full games and an external engine benchmark (AI-05), and measure actual mobile latency before formal difficulty claims. AI-04's expanded baseline is delivered; adequate independent samples and full post-fallback calibration remain open.
+
+## Optimized-engine recalibration (AI-04b) — 2026-12-28
+
+Engine code: [73da367](https://github.com/isampedro98/ChessGame/commit/73da367c55c07e3ce0c4f9e12476b8260caf327c), with the AI-03 hot-path changes and static fallback enabled. Node 24.24.0; existing presets unchanged. Repeated the 72-game expanded profile and predeclared another 72-game holdout (six new FENs, four endgames and two short opening/middlegame probes, new noisy seeds 789 and 20261228). Each pair swaps colors and uses full per-preset node/depth limits. The clocks are disabled for deterministic tournaments. All 144 games and individual measurements are recorded in [recalibration data](calibration/2026-12-28-recalibration.json).
+
+| Higher / lower | Replay W/D/L (unfinished) | Replay score | Holdout W/D/L (unfinished) | Holdout score | Combined finished score |
+|---|---:|---:|---:|---:|---:|
+| Beginner / Novice | 8/4/0 (12) | 83.3% | 5/7/1 (11) | 65.4% | 74.0% |
+| Intermediate / Beginner | 5/3/2 (14) | 65.0% | 3/5/0 (16) | 68.8% | 66.7% |
+| Advanced / Intermediate | 4/2/2 (4) | 62.5% | 4/2/2 (4) | 62.5% | 62.5% |
+| Expert / Advanced | 2/5/0 (5) | 64.3% | 2/3/0 (7) | 70.0% | 66.7% |
+
+71 games completed; 73 unfinished. All adjacent higher presets scored above 50% on the completed subset of each profile, but every holdout all-game worst/best interval spans 50%. Holdout position-cluster conditional bootstrap intervals are 42.9–83.3%, 50–81.3%, 50–75%, and 50–100%, respectively. Twelve curated starting positions and censored games are not enough to establish a reliable Elo or population strength ranking. No preset tuning was performed.
+
+### Depth, fallbacks and latency
+
+| Preset | Replay move count | Replay p95 ms | Holdout move count | Holdout p95 ms | Combined depth-zero fallbacks |
+|---|---:|---:|---:|---:|---:|
+| Novice | 506 | 1.1 | 554 | 1.0 | 0 |
+| Beginner | 1130 | 9.9 | 1200 | 17.9 | 111 |
+| Intermediate | 800 | 17.6 | 853 | 34.0 | 39 |
+| Advanced | 373 | 150.4 | 519 | 47.5 | 30 |
+| Expert | 197 | 810.7 | 315 | 148.4 | 15 |
+
+Compared with the historical expanded baseline, replay p95 is substantially lower, but hosts/runs may differ; the fixed-work AI-03 benchmark is the stronger causal evidence. These timings include some concurrent test work, and the tournament clocks were disabled. Twenty separate actual-clock probes completed within the presets' limits on this host; the Kiwipete fixture still produces a static fallback at depth zero in every quiescence-enabled preset. Physical mobile latency remains unmeasured (PERF-05).
+
+### Tactical cap sensitivity
+
+On the 12 predeclared tournament starts, compare caps 6, 8, 10 and 12 with seed 123 and each preset's full fixed node budget. Total nodes are summed across the 12 searches per level; the raw results include depth, limits, chosen move and timings.
+
+| Preset | Cap 6 fallbacks / mean depth / nodes | Cap 12 fallbacks / mean depth / nodes |
+|---|---:|---:|
+| Beginner | 2 / 0.83 / 809 | 2 / 0.83 / 1067 |
+| Intermediate | 1 / 1.67 / 1344 | 0 / 1.92 / 4418 |
+| Advanced | 1 / 2.42 / 4559 | 0 / 2.83 / 12555 |
+| Expert | 1 / 3.17 / 13505 | 0 / 3.58 / 33437 |
+
+Cap 12 removed one depth-zero fallback per higher level in this small suite, at roughly 2.5–3.3 times the node cost. No evidence yet that a blanket increase improves move quality under real clocks, so retain cap 6. The trainer must not interpret a static fallback as a completed tactical search.
+
+### Fixture correction
+
+Independent Stockfish validation revealed that the historical white/black poisoned-rook fixtures had the nonmoving king already in check (unreachable in a legal game). Corrected the king squares from h8/h1 to h7/h2 in active tests; the capture remains poisoned and the previous tactical target counts reproduce (15/21, 21/21, 6/7, 6/7, 6/7). The historical raw reports remain unmodified and should not be used as independent legality evidence for those two fixtures. The full tournament FENs were unaffected. Strict reachability validation for imported FEN remains separate CORE-03 work.
+
+## Independent engine reference (AI-05)
+
+See [Stockfish reference report](ENGINE-REFERENCE.md). The in-house engine remains the sole game and training engine. AI-04b experimental recalibration and AI-05 reference validation are complete at this lab scope. Broad rating validation, physical-device timings and strict FEN import audit remain open; do not infer formal Elo.

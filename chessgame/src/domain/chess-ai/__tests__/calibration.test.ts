@@ -2,7 +2,7 @@ import { test, expect } from 'vitest';
 import { createGameFromFEN } from '@/domain/chess/fromFEN';
 import { Team } from '@/domain/chess';
 import { LEVEL_IDS, LEVELS } from '@/domain/chess-ai/levels';
-import { CALIBRATION_POSITIONS, EXPANDED_CALIBRATION_POSITIONS, playCalibrationGame, seededRandom, summarizeMatches, summarizeMeasurements, summarizeScoreUncertainty, type CalibrationGame, type MoveMeasurement } from '@/domain/chess-ai/calibration';
+import { CALIBRATION_POSITIONS, EXPANDED_CALIBRATION_POSITIONS, HOLDOUT_CALIBRATION_POSITIONS, playCalibrationGame, seededRandom, summarizeMatches, summarizeMeasurements, summarizeScoreUncertainty, type CalibrationGame, type MoveMeasurement } from '@/domain/chess-ai/calibration';
 import { searchBestMove } from '@/domain/chess-ai/search';
 import { resolveIntent } from '@/domain/chess-ai/moveIntent';
 
@@ -31,7 +31,7 @@ test('tactical calibration smoke: mate and poisoned rook by level', () => {
       return { game, result };
     };
     const mate = run('7k/8/5KQ1/8/8/8/8/8 w - - 0 1');
-    const trap = run('3q3k/3r4/8/8/3Q4/8/8/K7 w - - 0 1');
+    const trap = run('3q4/3r3k/8/8/3Q4/8/8/K7 w - - 0 1');
     expect(mate.game.getResult()).toBe(Team.White);
     return { level, mateInOne: true, avoidsPoisonedRook: trap.result.move?.to !== 'd7', trapDepth: trap.result.depthCompleted };
   });
@@ -87,16 +87,17 @@ test('expanded calibration reports fallback, timing and unfinished score bounds 
 
 test('expanded full-preset paired calibration (opt-in)', () => {
   const profile = process.env.CHESS_CALIBRATE;
-  if (profile !== 'expanded' && profile !== 'expanded-baseline' && profile !== 'focused') return;
-  const positions = profile === 'focused' ? EXPANDED_CALIBRATION_POSITIONS.slice(0, 2) : EXPANDED_CALIBRATION_POSITIONS;
+  if (profile !== 'expanded' && profile !== 'expanded-baseline' && profile !== 'focused' && profile !== 'holdout') return;
+  const positions = profile === 'holdout' ? HOLDOUT_CALIBRATION_POSITIONS : profile === 'focused' ? EXPANDED_CALIBRATION_POSITIONS.slice(0, 2) : EXPANDED_CALIBRATION_POSITIONS;
+  const noisySeeds = profile === 'holdout' ? [789, 20261228] : [123, 456];
   const staticFallback = profile !== 'expanded-baseline';
   const measurements: MoveMeasurement[] = [];
   const rows = [];
-  console.log('EXPANDED_CONFIG', JSON.stringify({ profile, positions, levels: LEVELS, staticFallback, nodeCap: 'preset only', seeds: [123, 456] }));
+  console.log('EXPANDED_CONFIG', JSON.stringify({ profile, positions, levels: LEVELS, staticFallback, nodeCap: 'preset only', seeds: noisySeeds }));
   for (let i = 1; i < LEVEL_IDS.length; i++) {
     const stronger = LEVEL_IDS[i], weaker = LEVEL_IDS[i - 1];
     // Replicate noisy pairings; zero-noise replicates are identical under node budgets.
-    const seeds = LEVELS[stronger].noiseCp || LEVELS[weaker].noiseCp ? [123, 456] : [123];
+    const seeds = LEVELS[stronger].noiseCp || LEVELS[weaker].noiseCp ? noisySeeds : [noisySeeds[0]];
     const clusters = positions.map(({ id, fen, maxPlies }) => {
       const matches = [];
       for (const seed of seeds) for (const strongerWhite of [true, false]) {

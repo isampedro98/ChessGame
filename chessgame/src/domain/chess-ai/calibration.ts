@@ -140,3 +140,13 @@ export const EXPANDED_CALIBRATION_POSITIONS = [
   { id: 'minor-endgame', fen: '8/5pk1/6p1/8/2N1P3/6P1/5PK1/4b3 w - - 0 1', maxPlies: 100 },
   { id: 'promotion-endgame', fen: '8/4k1P1/8/8/8/8/1p2K3/8 w - - 0 1', maxPlies: 100 },
 ] as const;
+
+/** Predeclared holdout: none of these starting positions were in the 72-game baseline. */
+export const HOLDOUT_CALIBRATION_POSITIONS = [
+  { id: 'open-knights', fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', maxPlies: 12 },
+  { id: 'castled-midgame', fen: 'r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1', maxPlies: 12 },
+  { id: 'locked-pawns', fen: '8/8/5k2/4p3/3pP3/3P4/5K2/8 w - - 0 1', maxPlies: 100 },
+  { id: 'opposite-rooks', fen: '8/6k1/6p1/3r4/4P3/5K2/5P2/3R4 b - - 0 1', maxPlies: 100 },
+  { id: 'extra-pawn', fen: '8/8/3k4/1p3p2/1P3P2/3K4/6P1/8 w - - 0 1', maxPlies: 100 },
+  { id: 'bishop-knight', fen: '8/2k5/2p5/8/3P4/3K4/2B5/6n1 b - - 0 1', maxPlies: 100 },
+] as const;

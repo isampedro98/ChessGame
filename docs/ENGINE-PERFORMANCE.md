@@ -43,4 +43,4 @@ All four positions have **exactly the same perft count and deterministic search 
 - Retain allocation-heavy cloning for legality rather than introduce mutable simulation or a parallel board model. Revisit only with a differential reference and further profiling.
 
 ## Next
-Whole-engine performance is not equivalent to move quality. Profile qsearch cap behavior (AI-04b), real time-bounded search and mobile responsiveness, then evaluate independent engine reference (AI-05) before the explainable trainer. Further optimizations (virtual occupancy or bitboards, piece indexing) should be evidence-driven.
+Whole-engine performance is not equivalent to move quality. AI-04b and AI-05 measured cap behavior, host time-bounded search and an independent Stockfish reference; see [calibration](ENGINE-CALIBRATION.md) and [reference](ENGINE-REFERENCE.md). Real mobile responsiveness and formal rating evidence remain open. Further optimizations (virtual occupancy or bitboards, piece indexing) should be evidence-driven.
