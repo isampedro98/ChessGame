@@ -6,6 +6,7 @@ Next.js application that pairs a TypeScript chess engine with a fully rendered T
 
 ## What Is This Project?
 - A pure TypeScript chess engine with clean layering.
+- On-demand game analysis for both colors: evaluation history, move quality, estimated accuracy and average centipawn loss. See [analysis methodology](docs/GAME-ANALYSIS.md).
 - A deterministic rules core projected into both UI and 3D.
 - A didactic codebase where game correctness is visible and testable.
 - A reproducible playground using structured export/import (FEN/PGN-aware flow).

@@ -21,6 +21,8 @@ import { GameDialog } from '@/app/components/GameDialog';
 import { SceneFallback } from '@/app/components/SceneFallback';
 import { useTranslation } from '@/app/i18n/TranslationProvider';
 import { useGameSession } from '@/app/hooks/useGameSession';
+import { AnalysisPanel } from '@/app/components/AnalysisPanel';
+import { useGameAnalysis } from '@/app/hooks/useGameAnalysis';
 import { useGameArchive } from '@/app/hooks/useGameArchive';
 import { PieceType, Team } from '@/domain/chess';
 
@@ -50,6 +52,8 @@ export default function Home(): JSX.Element {
     fileInputRef, showImportModal, importError, fenInput, setFenInput, closeImport, handleImportClick,
     handleImportFile, handleImportFEN, handleExportGame, handleExportStats,
   } = useGameArchive(game, stats, replaceGame, replaceStats);
+  const analysisBlocked = botThinking || Boolean(pendingPromotion);
+  const analysis = useGameAnalysis(game, sessionId, revision, result, analysisBlocked);
   const lastRecord = game.moveHistory().at(-1);
   const last = lastRecord?.move;
   const unlockSound = useGameSound({ enabled: preferences.sound, volume: preferences.volume, sessionId, revision, ply: history.length,
@@ -178,6 +182,7 @@ export default function Home(): JSX.Element {
               humanSideChoice={humanSideChoice} botSide={botSide} onHumanSideChange={changeHumanSide} /> },
             { id: 'history', label: t('workspace.history'), content: <HistoryPanel history={history} title={t('history.title')} emptyState={t('history.empty')} /> },
             { id: 'stats', label: t('workspace.stats'), content: <StatsPanel stats={stats} onExport={handleExportStats} /> },
+            { id: 'analysis', label: t('analysis.tab'), content: <AnalysisPanel analysis={analysis} blocked={analysisBlocked} plies={history.length} /> },
             { id: 'guide', label: t('workspace.guide'), content: <RulesPanel /> },
           ]} />
           {storageWarning && <p role="status" className="text-sm text-amber-300">{t('stats.storageWarning')}</p>}

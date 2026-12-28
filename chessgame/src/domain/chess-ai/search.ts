@@ -9,6 +9,7 @@ const Q_ABORT = Symbol('unresolved check at tactical cap');
 export type SearchResult = {
   move: MoveIntent | null;
   scoreCp: number | null;
+  playedScoreCp?: number | null;
   depthCompleted: number;
   nodes: number;
   elapsedMs: number;
@@ -23,7 +24,7 @@ export type SearchResult = {
     fallback: 'ordered' | 'static' | null;
   };
 };
-type Dependencies = { now?: () => number; random?: () => number };
+type Dependencies = { now?: () => number; random?: () => number; compareMove?: MoveIntent };
 function allMoves(game: Game): Move[] {
   return game.getBoard().getPiecesByTeam(game.getTurn()).flatMap(piece => game.generateMovesFor(piece.id));
 }
@@ -63,6 +64,10 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
   const terminal = game.getResult();
   if (terminal) return { move: null, scoreCp: terminal === 'DRAW' ? 0 : terminal === game.getTurn() ? MATE : -MATE, depthCompleted, nodes, elapsedMs: now() - start, limited, diagnostics };
   const root = orderedMoves(game);
+  const compareKey = dependencies.compareMove && intentKey(dependencies.compareMove);
+  if (compareKey && (options.noiseCp !== 0 || !root.some(move => intentKey(toIntent(move)) === compareKey)))
+    throw new Error('Comparison requires a legal move and noise-free search');
+  let playedScoreCp: number | null = null;
   let best = root[0] ? toIntent(root[0]) : null;
   let scoreCp: number | null = null;
 
@@ -159,6 +164,7 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
       let iterationBest: MoveIntent = best;
       let iterationScore = -Infinity;
       let bestRank = -Infinity;
+      let iterationPlayed: number | null = null;
       const prior = intentKey(best);
       const iterationMoves = [...root].sort((a, b) => Number(intentKey(toIntent(b)) === prior) - Number(intentKey(toIntent(a)) === prior));
       for (const move of iterationMoves) {
@@ -167,8 +173,9 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
         let score: number;
         try {
           // Weak levels use exact depth-1 scores plus bounded noise, not unreliable cutoff bounds.
-          score = -negamax(depth - 1, -Infinity, depth === 1 && options.noiseCp > 0 ? Infinity : -alpha, 1);
+          score = -negamax(depth - 1, -Infinity, intentKey(toIntent(move)) === compareKey || (depth === 1 && options.noiseCp > 0) ? Infinity : -alpha, 1);
         } finally { game.undoLastMove(); }
+        if (intentKey(toIntent(move)) === compareKey) iterationPlayed = score;
         const noise = depth === 1 && Math.abs(score) < MATE / 2 ? (random() * 2 - 1) * options.noiseCp : 0;
         const rank = score + noise;
         if (rank > bestRank) { iterationBest = toIntent(move); iterationScore = score; bestRank = rank; }
@@ -176,6 +183,7 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
       }
       best = iterationBest;
       scoreCp = iterationScore;
+      playedScoreCp = iterationPlayed;
       depthCompleted = depth;
       if (scoreCp >= MATE - depth) break;
     } catch (error) {
@@ -212,5 +220,5 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
     }
   }
   if (best && depthCompleted === 0 && diagnostics.fallback === null) diagnostics.fallback = 'ordered';
-  return { move: best, scoreCp, depthCompleted, nodes, elapsedMs: Math.round(now() - start), limited, diagnostics };
+  return { move: best, scoreCp, ...(compareKey ? { playedScoreCp } : {}), depthCompleted, nodes, elapsedMs: Math.round(now() - start), limited, diagnostics };
 }

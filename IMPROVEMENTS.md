@@ -2,6 +2,15 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
+## 0.9.2 game analysis (development)
+- Both-color move quality, estimated accuracy and ACPL; same-depth root comparison and missing/mate exclusions.
+- Position history, advantage chart, review worker, versioned JSON export and filterable local summary archive. See [methodology](docs/GAME-ANALYSIS.md).
+
+## 0.9.2 AI recalibration and independent reference (development)
+- 144 paired optimized-engine games, 71 completed; higher adjacent presets score above 50% conditional on completion, but uncertainty and unfinished games preclude a reliable Elo.
+- Stockfish 19 offline: 58 complete legal-move sets agree, 216 decisions compared; finite-node mean estimated loss decreases from 100.4 to 6.2 CP. Corrected two invalid historical tactical FENs.
+- Keep preset budgets/cap and in-house engine; see [calibration](docs/ENGINE-CALIBRATION.md) and [reference](docs/ENGINE-REFERENCE.md). Physical mobile latency and formal rating remain open.
+
 ## 0.9.2 AI performance (development)
 - Profile-guided numeric board indexing, geometric attacks, first-legal terminal detection and matching-candidate validation preserve cloned-board legality and exact state.
 - Four-position fixed-work search/perft parity, deeper perft and seeded legacy oracle checks; see [engine performance](docs/ENGINE-PERFORMANCE.md). Local performance gains are not Elo or mobile measurements.

@@ -4,14 +4,14 @@ Single active backlog, consolidated on 2026-12-26. See [IMPROVEMENTS.md](IMPROVE
 
 Check items only after implementation and relevant verification. Priorities within each milestone may change based on measured results.
 
-## Next sprint — engine calibration and explainable training
+## Current sprint — engine calibration and explainable training
 
-Current sprint closed after AI-03; the following tasks are deferred, not completed:
+AI-04b and AI-05 are complete at the experimental lab scope; TRAIN-01 remains pending:
 
 | ID | Next-sprint objective |
 | --- | --- |
-| AI-04 (remaining AI-04b) | Recalibrate the optimized engine, expand independent holdout games, investigate tactical-cap fallbacks and physical-device latency. Retain the completed AI-04a baseline. |
-| AI-05 | Validate move quality against an independent engine/reference without replacing the lab's in-house engine. |
+| AI-04b | Completed: 144-game post-optimization replay/holdout, cap sensitivity and timed host probes. Physical-device latency remains under PERF-05; no formal rating. |
+| AI-05 | Completed: Stockfish 19 independent offline comparison, 58 legal-move sets and 216 decisions. |
 | TRAIN-01 | Build the opt-in explainable pre-move coach using verified legal candidates, grounded reasoning and bounded search. |
 
 Other roadmap items retain their existing status; no release or version bump is implied.
@@ -39,14 +39,15 @@ Other roadmap items retain their existing status; no release or version bump is 
 - [ ] PERF-02: Evaluate piece instancing/geometry merging and raycast throttling (original #11); implement only where measurements justify them, preserving correct picking.
 - [ ] PERF-03: Low/medium/high (or auto) quality settings for shadows, lighting, resolution and effects; safe defaults and persisted preferences.
 - [ ] PERF-04: Test resize/orientation, context loss/recovery, repeated 2D/3D switches, resource disposal and WebGL fallback; validate Chromium, Firefox, Safari and mobile devices.
-- [ ] PERF-05: Preserve static export, lazy loading and idle render invalidation; measure initial load and AI responsiveness.
+- [ ] PERF-05: Preserve static export, lazy loading and idle render invalidation; measure initial load and AI responsiveness, including real mobile latency and tactical-cap fallback behavior.
 
 ## 0.9.4 — Training, analytics and game data
 
 - [ ] TRAIN-01: Explainable pre-move coach (capstone of the lab, original #17): preserve unassisted play and existing post-move feedback; offer opt-in progressive hints (tactical opportunity, piece, exact legal move, alternatives/PV), 2–3 search-ranked legal candidates with grounded reasons, possible replies and pedagogical objectives; use bounded cancelable background search and evaluated features, not invented explanations. Validate recommendation legality, score perspective, depth/budgets, reason fidelity and no stale hints. Build on AI-01/AI-02 and DATA-01; full coach is the culminating 1.0.0 objective.
 - [ ] TRAIN-02: Training presets (aggressive, solid, endgame), with explicit objectives and feedback; distinguish heuristics from verified search evaluation.
-- [ ] DATA-01: Versioned per-position evaluation history, advantage bar and evaluation-over-time chart; label score perspective, units, depth and mate scores; do not fabricate unavailable historical evaluations.
-- [ ] DATA-02: Move-quality/accuracy metrics with documented methodology, sample size and uncertainty; player progression, results and filtering. Do not conflate estimated accuracy with an official rating.
+- [x] DATA-01: Versioned per-position evaluation history, advantage bar and evaluation-over-time chart; label score perspective, units, depth and mate scores; do not fabricate unavailable historical evaluations.
+- [x] DATA-02: Move-quality/accuracy metrics with documented methodology, sample size and uncertainty; player progression, results and filtering. Do not conflate estimated accuracy with an official rating. Implemented color-based progression in a capped local archive; full reports are exportable (see docs/GAME-ANALYSIS.md).
+- [ ] DATA-02b: Player-identity-aware longitudinal progression, comparable-depth aggregation and optional local retention/reopening of full analysis reports.
 - [ ] DATA-03: Implement local skill rating (original #19) only after calibration; define provisional rating, scoring of completed games, K factor and idempotent persistence. Imported/abandoned/invalid games are unrated by default. Never claim FIDE/online Elo equivalence. Revisit old target-rating table and ambiguous move-count adjustment before implementation.
 - [ ] DATA-04: History deletion with confirmation, export/backup option and safe storage updates (original #14).
 - [ ] DATA-05: User-accessible, collapsible changelog (original #15).
@@ -57,17 +58,17 @@ Other roadmap items retain their existing status; no release or version bump is 
 
 - [ ] CORE-01: Separate claimable threefold/50-move draws from automatic fivefold/75-move draws; preserve checkmate precedence and explicitly distinguish casual and tournament modes. Add claim UI and rule-specific tests.
 - [ ] CORE-02: Chess clocks/time controls, timeout adjudication and relevant insufficient-mating-material cases; test pause/resume and mode transitions.
-- [ ] CORE-03: Broaden perft fixtures, randomized make/undo and FEN/Zobrist/repetition parity, differential legal-move checks against an independent reference; cover rare dead positions without false draws.
+- [ ] CORE-03: Broaden perft fixtures, randomized make/undo and FEN/Zobrist/repetition parity, differential legal-move checks against an independent reference; cover rare dead positions without false draws. Audit strict imported-FEN legality (including nonmoving king already in check); two historical calibration fixtures were corrected during AI-05.
 - [x] AI-01: Quiescence search with bounded, legal tactical expansion, check evasions, terminal handling and horizon-effect fixtures.
 - [x] AI-02: Repetition/halfmove-aware transposition table using existing deterministic Zobrist keys; include collision policy, mate-distance normalization, depth/bound metadata, memory bounds, and cached versus uncached search parity.
 - [x] AI-03: Profile and optimize legal move generation and make/undo/search hot paths; numeric board keys, target-centric attacks, early terminal checks, matching-candidate validation and shared FEN placement. Fixed-work parity benchmark and deeper perft passed; see [performance report](docs/ENGINE-PERFORMANCE.md).
 - [x] AI-04a: Expanded 72-game full-preset baseline, color-swapped/seeded across six positions, scores with unfinished bounds, position-cluster bootstrap, depth/nodes/latency/fallback telemetry and tactical probes. Expert/Advanced finished-score 64.3%; targeted tactical-cap static fallback regression implemented. No unsupported Elo or preset adjustment.
-- [ ] AI-04b: Larger independent holdout and full post-fallback tournament with adequate completed samples; investigate tactical-cap depth-zero rates and actual mobile latency before modifying level budgets or claiming reliable strength ordering.
-- [ ] AI-05: Independent engine or human-rated reference for external calibration, if available. Existing five-level selector is implemented; actual relative strength is not established, and the old numerical rating bands are proposals, not current parameters (original #20).
+- [x] AI-04b: Full post-fallback optimized-engine replay plus independent holdout (144 games, 71 completed), cap sensitivity and 20 timed host probes. Experimental scope complete; insufficient for formal Elo. Physical-device latency remains PERF-05; do not tune presets or implement rated training without stronger evidence (DATA-03).
+- [x] AI-05: Stockfish 19 offline reference; 58 complete legal-move sets matched, 216 decisions compared with equal forced-root node budgets and mate/CP distinction. See [reference report](docs/ENGINE-REFERENCE.md). No dependency or rating change.
 - [ ] ENG-01: Extend application/worker/browser tests: stale replies, cancel, restart, persistence failures and archive compatibility; keep CI perft/lint/build gates. Integrate optional browser smoke into CI; add useful coverage thresholds and consider optional pre-commit formatting/lint (original #13).
 - [ ] ENG-02: Continue dependency audits (full and production), investigate any new advisories, remove scoped PostCSS override once upstream resolves it and tests are green; keep Node/lockfile compatible. Audit scope is npm advisories, not a full security assessment.
 
-See [engine algorithm inventory](docs/ENGINE-ALGORITHMS.md), [engine calibration](docs/ENGINE-CALIBRATION.md), [engine performance](docs/ENGINE-PERFORMANCE.md), [AI ADR](docs/adr/0002-chess-ai-search.md), and [dependency audit](docs/DEPENDENCY-AUDIT.md) for evidence and current constraints.
+See [engine algorithm inventory](docs/ENGINE-ALGORITHMS.md), [engine calibration](docs/ENGINE-CALIBRATION.md), [engine performance](docs/ENGINE-PERFORMANCE.md), [Stockfish reference](docs/ENGINE-REFERENCE.md), [AI ADR](docs/adr/0002-chess-ai-search.md), and [dependency audit](docs/DEPENDENCY-AUDIT.md) for evidence and current constraints.
 
 ## Multiplayer — separate architecture decision (original #21/#22)
 
@@ -87,7 +88,7 @@ See [engine algorithm inventory](docs/ENGINE-ALGORITHMS.md), [engine calibration
 - [x] Canonical legal moves, king-capture prevention, FEN/undo and common draw fixes, perft and special-move regression tests.
 - [x] SAN history/PGN export, versioned JSON game archives, session identity, idempotent statistics and abandoned-game distinction.
 - [x] In-house alpha-beta/iterative deepening, isolated cancelable worker, five relative levels and persisted preference, Zobrist position hashing and exact repetition collision checks.
-- [x] Initial tactical/paired calibration harness and extended endgame sample; larger independent strength ordering remains open (AI-04b).
+- [x] Initial tactical/paired calibration harness and extended endgame sample; expanded optimized-engine and independent reference studies complete; formal rating validation remains open (DATA-03).
 - [x] Dependency remediation and CI audit gates; ongoing monitoring remains open (ENG-02).
 - [x] Responsive board-first UI, playable 2D, flip, keyboard controls, legal/capture/last-move/check highlights, bilingual controls, tabbed history/training/stats/guide, lazy 3D with lifecycle cleanup.
 - [x] 80 unit tests, lint and production static export; desktop/mobile Chromium smoke and mode continuity verified. Cross-browser and real-GPU validation remain open.
