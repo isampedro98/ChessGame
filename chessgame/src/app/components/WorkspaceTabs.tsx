@@ -18,7 +18,7 @@ export function WorkspaceTabs({ tabs, label }: { tabs: WorkspaceTab[]; label: st
   }
   return (
     <section className="cg-panel min-w-0 overflow-hidden">
-      <div role="tablist" aria-label={label} className="grid grid-cols-4 border-b border-line px-2">
+      <div role="tablist" aria-label={label} className="grid border-b border-line px-1" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map(({ id, label }, index) => (
           <button key={id} ref={el => { if (el) refs.current.set(id, el); else refs.current.delete(id); }}
             type="button" role="tab" id={`cg-tab-${id}`} aria-selected={active === id}

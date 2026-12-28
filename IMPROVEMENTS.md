@@ -2,6 +2,10 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
+## 0.9.2 game analysis (development)
+- Both-color move quality, estimated accuracy and ACPL; same-depth root comparison and missing/mate exclusions.
+- Position history, advantage chart, review worker, versioned JSON export and filterable local summary archive. See [methodology](docs/GAME-ANALYSIS.md).
+
 ## 0.9.2 AI recalibration and independent reference (development)
 - 144 paired optimized-engine games, 71 completed; higher adjacent presets score above 50% conditional on completion, but uncertainty and unfinished games preclude a reliable Elo.
 - Stockfish 19 offline: 58 complete legal-move sets agree, 216 decisions compared; finite-node mean estimated loss decreases from 100.4 to 6.2 CP. Corrected two invalid historical tactical FENs.

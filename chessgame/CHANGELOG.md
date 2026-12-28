@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — DATA-01 / DATA-02
+- Add on-demand White-relative position history, advantage visualization, mate-aware chart, and exportable versioned analysis reports.
+- Compare played and best moves at the same completed search depth; classify moves and calculate estimated accuracy / ACPL for both colors with explicit coverage and exclusions.
+- Add cancelable analysis worker, filters and versioned local summary archive for up to 100 completed reviewed sessions. Accuracy is not Elo. Full reports are exported on demand; no dependency or version bump.
+
 ## [Unreleased] — AI-04b / AI-05
 - Recalibrate the optimized engine with 144 paired games (72 replay, 72 new holdout), 20 timed host probes and tactical-cap sensitivity. Preserve existing presets and report unfinished games separately.
 - Add opt-in Stockfish 19 offline reference: exact legal-move parity on 58 positions and 216 root decisions with forced-root estimates, separately reporting mate and centipawn scores. Correct two historical illegal poisoned-rook FENs in active tests; preserve raw historical records with qualification.
