@@ -1,0 +1,1056 @@
+{
+  "3": {
+    "positions": 44,
+    "original": {
+      "nodes": 73142,
+      "ms": 4783.78,
+      "depth": 2.614,
+      "stats": null
+    },
+    "rebuild": {
+      "nodes": 73142,
+      "ms": 4992.41,
+      "depth": 2.614,
+      "stats": {
+        "builds": 4251,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 96423,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    "incremental": {
+      "nodes": 73142,
+      "ms": 4739.32,
+      "depth": 2.614,
+      "stats": {
+        "builds": 44,
+        "updates": 4164,
+        "undos": 4164,
+        "piecesRecomputed": 9284,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    "cached": {
+      "nodes": 73142,
+      "ms": 4822.18,
+      "depth": 2.614,
+      "stats": {
+        "builds": 44,
+        "updates": 4164,
+        "undos": 4164,
+        "piecesRecomputed": 9284,
+        "cacheHits": 5051,
+        "cacheMisses": 4233,
+        "cacheEvictions": 0
+      }
+    },
+    "rebuild_vs_original": {
+      "timeDeltaPct": 4.36,
+      "medianDeltaPct": 1.68,
+      "faster": 13,
+      "bootstrap95Pct": [
+        1.2,
+        8.25
+      ]
+    },
+    "incremental_vs_rebuild": {
+      "timeDeltaPct": -5.07,
+      "medianDeltaPct": -2.35,
+      "faster": 32,
+      "bootstrap95Pct": [
+        -8.76,
+        -1.84
+      ]
+    },
+    "cached_vs_rebuild": {
+      "timeDeltaPct": -3.41,
+      "medianDeltaPct": -1.27,
+      "faster": 31,
+      "bootstrap95Pct": [
+        -6.1,
+        -0.46
+      ]
+    },
+    "cached_vs_incremental": {
+      "timeDeltaPct": 1.75,
+      "medianDeltaPct": 0.54,
+      "faster": 20,
+      "bootstrap95Pct": [
+        -0.21,
+        3.94
+      ]
+    },
+    "incremental_vs_original": {
+      "timeDeltaPct": -0.93,
+      "medianDeltaPct": -1.17,
+      "faster": 28,
+      "bootstrap95Pct": [
+        -2.1,
+        0.35
+      ]
+    },
+    "cached_vs_original": {
+      "timeDeltaPct": 0.8,
+      "medianDeltaPct": 0.88,
+      "faster": 19,
+      "bootstrap95Pct": [
+        -1.24,
+        2.8
+      ]
+    },
+    "complete": {
+      "positions": 35,
+      "original": {
+        "nodes": 68523,
+        "ms": 4413.08,
+        "depth": 3,
+        "stats": null
+      },
+      "rebuild": {
+        "nodes": 68523,
+        "ms": 4615.32,
+        "depth": 3,
+        "stats": {
+          "builds": 4067,
+          "updates": 0,
+          "undos": 0,
+          "piecesRecomputed": 92139,
+          "cacheHits": 0,
+          "cacheMisses": 0,
+          "cacheEvictions": 0
+        }
+      },
+      "incremental": {
+        "nodes": 68523,
+        "ms": 4360.74,
+        "depth": 3,
+        "stats": {
+          "builds": 35,
+          "updates": 3998,
+          "undos": 3998,
+          "piecesRecomputed": 8712,
+          "cacheHits": 0,
+          "cacheMisses": 0,
+          "cacheEvictions": 0
+        }
+      },
+      "cached": {
+        "nodes": 68523,
+        "ms": 4439.07,
+        "depth": 3,
+        "stats": {
+          "builds": 35,
+          "updates": 3998,
+          "undos": 3998,
+          "piecesRecomputed": 8712,
+          "cacheHits": 4920,
+          "cacheMisses": 3792,
+          "cacheEvictions": 0
+        }
+      },
+      "rebuild_vs_original": {
+        "timeDeltaPct": 4.58,
+        "medianDeltaPct": 1.66,
+        "faster": 10,
+        "bootstrap95Pct": [
+          0.98,
+          8.89
+        ]
+      },
+      "incremental_vs_rebuild": {
+        "timeDeltaPct": -5.52,
+        "medianDeltaPct": -2.92,
+        "faster": 27,
+        "bootstrap95Pct": [
+          -9.42,
+          -2.15
+        ]
+      },
+      "cached_vs_rebuild": {
+        "timeDeltaPct": -3.82,
+        "medianDeltaPct": -1.72,
+        "faster": 27,
+        "bootstrap95Pct": [
+          -6.5,
+          -0.59
+        ]
+      },
+      "cached_vs_incremental": {
+        "timeDeltaPct": 1.8,
+        "medianDeltaPct": 0.64,
+        "faster": 15,
+        "bootstrap95Pct": [
+          -0.3,
+          4.18
+        ]
+      },
+      "incremental_vs_original": {
+        "timeDeltaPct": -1.19,
+        "medianDeltaPct": -1.83,
+        "faster": 24,
+        "bootstrap95Pct": [
+          -2.51,
+          0.19
+        ]
+      },
+      "cached_vs_original": {
+        "timeDeltaPct": 0.59,
+        "medianDeltaPct": 0.88,
+        "faster": 16,
+        "bootstrap95Pct": [
+          -1.49,
+          2.75
+        ]
+      }
+    },
+    "byCategory": {
+      "holdout-control": {
+        "positions": 12,
+        "original": {
+          "nodes": 17035,
+          "ms": 1062.57,
+          "depth": 2.917,
+          "stats": null
+        },
+        "rebuild": {
+          "nodes": 17035,
+          "ms": 1093.46,
+          "depth": 2.917,
+          "stats": {
+            "builds": 1186,
+            "updates": 0,
+            "undos": 0,
+            "piecesRecomputed": 29228,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "incremental": {
+          "nodes": 17035,
+          "ms": 1064.17,
+          "depth": 2.917,
+          "stats": {
+            "builds": 12,
+            "updates": 1162,
+            "undos": 1162,
+            "piecesRecomputed": 2419,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "cached": {
+          "nodes": 17035,
+          "ms": 1055.48,
+          "depth": 2.917,
+          "stats": {
+            "builds": 12,
+            "updates": 1162,
+            "undos": 1162,
+            "piecesRecomputed": 2419,
+            "cacheHits": 1275,
+            "cacheMisses": 1144,
+            "cacheEvictions": 0
+          }
+        },
+        "rebuild_vs_original": {
+          "timeDeltaPct": 2.91,
+          "medianDeltaPct": 0.2,
+          "faster": 6,
+          "bootstrap95Pct": [
+            -1.58,
+            8.34
+          ]
+        },
+        "incremental_vs_rebuild": {
+          "timeDeltaPct": -2.68,
+          "medianDeltaPct": -1.78,
+          "faster": 7,
+          "bootstrap95Pct": [
+            -6.91,
+            2.22
+          ]
+        },
+        "cached_vs_rebuild": {
+          "timeDeltaPct": -3.47,
+          "medianDeltaPct": -2.74,
+          "faster": 9,
+          "bootstrap95Pct": [
+            -8.43,
+            1.41
+          ]
+        },
+        "cached_vs_incremental": {
+          "timeDeltaPct": -0.82,
+          "medianDeltaPct": -0.98,
+          "faster": 7,
+          "bootstrap95Pct": [
+            -3.56,
+            2.37
+          ]
+        },
+        "incremental_vs_original": {
+          "timeDeltaPct": 0.15,
+          "medianDeltaPct": -1.25,
+          "faster": 8,
+          "bootstrap95Pct": [
+            -2.45,
+            2.88
+          ]
+        },
+        "cached_vs_original": {
+          "timeDeltaPct": -0.67,
+          "medianDeltaPct": -1.52,
+          "faster": 8,
+          "bootstrap95Pct": [
+            -3.42,
+            1.51
+          ]
+        }
+      },
+      "synthetic-tactical": {
+        "positions": 24,
+        "original": {
+          "nodes": 39188,
+          "ms": 2312.39,
+          "depth": 2.708,
+          "stats": null
+        },
+        "rebuild": {
+          "nodes": 39188,
+          "ms": 2372.89,
+          "depth": 2.708,
+          "stats": {
+            "builds": 2527,
+            "updates": 0,
+            "undos": 0,
+            "piecesRecomputed": 54294,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "incremental": {
+          "nodes": 39188,
+          "ms": 2289.01,
+          "depth": 2.708,
+          "stats": {
+            "builds": 24,
+            "updates": 2479,
+            "undos": 2479,
+            "piecesRecomputed": 5499,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "cached": {
+          "nodes": 39188,
+          "ms": 2354.2,
+          "depth": 2.708,
+          "stats": {
+            "builds": 24,
+            "updates": 2479,
+            "undos": 2479,
+            "piecesRecomputed": 5499,
+            "cacheHits": 3057,
+            "cacheMisses": 2442,
+            "cacheEvictions": 0
+          }
+        },
+        "rebuild_vs_original": {
+          "timeDeltaPct": 2.62,
+          "medianDeltaPct": 1.93,
+          "faster": 4,
+          "bootstrap95Pct": [
+            0.04,
+            5.34
+          ]
+        },
+        "incremental_vs_rebuild": {
+          "timeDeltaPct": -3.53,
+          "medianDeltaPct": -2.48,
+          "faster": 18,
+          "bootstrap95Pct": [
+            -5.8,
+            -1.51
+          ]
+        },
+        "cached_vs_rebuild": {
+          "timeDeltaPct": -0.79,
+          "medianDeltaPct": -0.64,
+          "faster": 16,
+          "bootstrap95Pct": [
+            -3.6,
+            2.08
+          ]
+        },
+        "cached_vs_incremental": {
+          "timeDeltaPct": 2.85,
+          "medianDeltaPct": 1.66,
+          "faster": 8,
+          "bootstrap95Pct": [
+            0.99,
+            4.79
+          ]
+        },
+        "incremental_vs_original": {
+          "timeDeltaPct": -1.01,
+          "medianDeltaPct": -0.48,
+          "faster": 13,
+          "bootstrap95Pct": [
+            -2.99,
+            0.81
+          ]
+        },
+        "cached_vs_original": {
+          "timeDeltaPct": 1.81,
+          "medianDeltaPct": 1.43,
+          "faster": 6,
+          "bootstrap95Pct": [
+            -0.41,
+            3.91
+          ]
+        }
+      },
+      "user-tactical": {
+        "positions": 8,
+        "original": {
+          "nodes": 16919,
+          "ms": 1408.82,
+          "depth": 1.875,
+          "stats": null
+        },
+        "rebuild": {
+          "nodes": 16919,
+          "ms": 1526.06,
+          "depth": 1.875,
+          "stats": {
+            "builds": 538,
+            "updates": 0,
+            "undos": 0,
+            "piecesRecomputed": 12901,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "incremental": {
+          "nodes": 16919,
+          "ms": 1386.13,
+          "depth": 1.875,
+          "stats": {
+            "builds": 8,
+            "updates": 523,
+            "undos": 523,
+            "piecesRecomputed": 1366,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "cached": {
+          "nodes": 16919,
+          "ms": 1412.5,
+          "depth": 1.875,
+          "stats": {
+            "builds": 8,
+            "updates": 523,
+            "undos": 523,
+            "piecesRecomputed": 1366,
+            "cacheHits": 719,
+            "cacheMisses": 647,
+            "cacheEvictions": 0
+          }
+        },
+        "rebuild_vs_original": {
+          "timeDeltaPct": 8.32,
+          "medianDeltaPct": 2.36,
+          "faster": 3,
+          "bootstrap95Pct": [
+            0.11,
+            18.08
+          ]
+        },
+        "incremental_vs_rebuild": {
+          "timeDeltaPct": -9.17,
+          "medianDeltaPct": -2.24,
+          "faster": 7,
+          "bootstrap95Pct": [
+            -17.34,
+            -1.18
+          ]
+        },
+        "cached_vs_rebuild": {
+          "timeDeltaPct": -7.44,
+          "medianDeltaPct": -1.38,
+          "faster": 6,
+          "bootstrap95Pct": [
+            -11.0,
+            -1.0
+          ]
+        },
+        "cached_vs_incremental": {
+          "timeDeltaPct": 1.9,
+          "medianDeltaPct": -0.08,
+          "faster": 5,
+          "bootstrap95Pct": [
+            -2.65,
+            7.95
+          ]
+        },
+        "incremental_vs_original": {
+          "timeDeltaPct": -1.61,
+          "medianDeltaPct": -2.23,
+          "faster": 7,
+          "bootstrap95Pct": [
+            -2.5,
+            0.3
+          ]
+        },
+        "cached_vs_original": {
+          "timeDeltaPct": 0.26,
+          "medianDeltaPct": -1.6,
+          "faster": 5,
+          "bootstrap95Pct": [
+            -4.74,
+            5.35
+          ]
+        }
+      }
+    }
+  },
+  "4": {
+    "positions": 11,
+    "original": {
+      "nodes": 62099,
+      "ms": 4953.56,
+      "depth": 2.909,
+      "stats": null
+    },
+    "rebuild": {
+      "nodes": 62099,
+      "ms": 5141.7,
+      "depth": 2.909,
+      "stats": {
+        "builds": 8615,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 204985,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    "incremental": {
+      "nodes": 62099,
+      "ms": 4954.31,
+      "depth": 2.909,
+      "stats": {
+        "builds": 11,
+        "updates": 8779,
+        "undos": 8779,
+        "piecesRecomputed": 17908,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    "cached": {
+      "nodes": 62099,
+      "ms": 4926.86,
+      "depth": 2.909,
+      "stats": {
+        "builds": 11,
+        "updates": 8779,
+        "undos": 8779,
+        "piecesRecomputed": 17908,
+        "cacheHits": 15590,
+        "cacheMisses": 2318,
+        "cacheEvictions": 0
+      }
+    },
+    "rebuild_vs_original": {
+      "timeDeltaPct": 3.8,
+      "medianDeltaPct": 3.14,
+      "faster": 2,
+      "bootstrap95Pct": [
+        2.24,
+        5.08
+      ]
+    },
+    "incremental_vs_rebuild": {
+      "timeDeltaPct": -3.64,
+      "medianDeltaPct": -6.07,
+      "faster": 9,
+      "bootstrap95Pct": [
+        -6.62,
+        -0.18
+      ]
+    },
+    "cached_vs_rebuild": {
+      "timeDeltaPct": -4.18,
+      "medianDeltaPct": -5.67,
+      "faster": 9,
+      "bootstrap95Pct": [
+        -6.85,
+        -0.86
+      ]
+    },
+    "cached_vs_incremental": {
+      "timeDeltaPct": -0.55,
+      "medianDeltaPct": 0.35,
+      "faster": 5,
+      "bootstrap95Pct": [
+        -1.5,
+        0.98
+      ]
+    },
+    "incremental_vs_original": {
+      "timeDeltaPct": 0.02,
+      "medianDeltaPct": -3.05,
+      "faster": 8,
+      "bootstrap95Pct": [
+        -3.16,
+        3.23
+      ]
+    },
+    "cached_vs_original": {
+      "timeDeltaPct": -0.54,
+      "medianDeltaPct": -1.87,
+      "faster": 8,
+      "bootstrap95Pct": [
+        -3.58,
+        2.57
+      ]
+    },
+    "complete": {
+      "positions": 6,
+      "original": {
+        "nodes": 45756,
+        "ms": 3916.33,
+        "depth": 4,
+        "stats": null
+      },
+      "rebuild": {
+        "nodes": 45756,
+        "ms": 4085.85,
+        "depth": 4,
+        "stats": {
+          "builds": 7161,
+          "updates": 0,
+          "undos": 0,
+          "piecesRecomputed": 181317,
+          "cacheHits": 0,
+          "cacheMisses": 0,
+          "cacheEvictions": 0
+        }
+      },
+      "incremental": {
+        "nodes": 45756,
+        "ms": 3873.21,
+        "depth": 4,
+        "stats": {
+          "builds": 6,
+          "updates": 7330,
+          "undos": 7330,
+          "piecesRecomputed": 14805,
+          "cacheHits": 0,
+          "cacheMisses": 0,
+          "cacheEvictions": 0
+        }
+      },
+      "cached": {
+        "nodes": 45756,
+        "ms": 3851.99,
+        "depth": 4,
+        "stats": {
+          "builds": 6,
+          "updates": 7330,
+          "undos": 7330,
+          "piecesRecomputed": 14805,
+          "cacheHits": 13218,
+          "cacheMisses": 1587,
+          "cacheEvictions": 0
+        }
+      },
+      "rebuild_vs_original": {
+        "timeDeltaPct": 4.33,
+        "medianDeltaPct": 5.38,
+        "faster": 0,
+        "bootstrap95Pct": [
+          2.91,
+          5.75
+        ]
+      },
+      "incremental_vs_rebuild": {
+        "timeDeltaPct": -5.2,
+        "medianDeltaPct": -5.93,
+        "faster": 6,
+        "bootstrap95Pct": [
+          -7.1,
+          -3.31
+        ]
+      },
+      "cached_vs_rebuild": {
+        "timeDeltaPct": -5.72,
+        "medianDeltaPct": -6.97,
+        "faster": 6,
+        "bootstrap95Pct": [
+          -7.62,
+          -3.21
+        ]
+      },
+      "cached_vs_incremental": {
+        "timeDeltaPct": -0.55,
+        "medianDeltaPct": -0.34,
+        "faster": 3,
+        "bootstrap95Pct": [
+          -1.63,
+          0.82
+        ]
+      },
+      "incremental_vs_original": {
+        "timeDeltaPct": -1.1,
+        "medianDeltaPct": -1.11,
+        "faster": 4,
+        "bootstrap95Pct": [
+          -2.92,
+          0.32
+        ]
+      },
+      "cached_vs_original": {
+        "timeDeltaPct": -1.64,
+        "medianDeltaPct": -1.62,
+        "faster": 5,
+        "bootstrap95Pct": [
+          -4.0,
+          0.53
+        ]
+      }
+    },
+    "byCategory": {
+      "holdout-control": {
+        "positions": 3,
+        "original": {
+          "nodes": 25658,
+          "ms": 2184.41,
+          "depth": 4,
+          "stats": null
+        },
+        "rebuild": {
+          "nodes": 25658,
+          "ms": 2287.56,
+          "depth": 4,
+          "stats": {
+            "builds": 3719,
+            "updates": 0,
+            "undos": 0,
+            "piecesRecomputed": 98308,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "incremental": {
+          "nodes": 25658,
+          "ms": 2182.35,
+          "depth": 4,
+          "stats": {
+            "builds": 3,
+            "updates": 3791,
+            "undos": 3791,
+            "piecesRecomputed": 7275,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "cached": {
+          "nodes": 25658,
+          "ms": 2175.41,
+          "depth": 4,
+          "stats": {
+            "builds": 3,
+            "updates": 3791,
+            "undos": 3791,
+            "piecesRecomputed": 7275,
+            "cacheHits": 6510,
+            "cacheMisses": 765,
+            "cacheEvictions": 0
+          }
+        },
+        "rebuild_vs_original": {
+          "timeDeltaPct": 4.72,
+          "medianDeltaPct": 5.59,
+          "faster": 0,
+          "bootstrap95Pct": [
+            2.56,
+            6.13
+          ]
+        },
+        "incremental_vs_rebuild": {
+          "timeDeltaPct": -4.6,
+          "medianDeltaPct": -5.15,
+          "faster": 3,
+          "bootstrap95Pct": [
+            -9.3,
+            -0.99
+          ]
+        },
+        "cached_vs_rebuild": {
+          "timeDeltaPct": -4.9,
+          "medianDeltaPct": -6.58,
+          "faster": 3,
+          "bootstrap95Pct": [
+            -8.61,
+            -0.01
+          ]
+        },
+        "cached_vs_incremental": {
+          "timeDeltaPct": -0.32,
+          "medianDeltaPct": 0.76,
+          "faster": 1,
+          "bootstrap95Pct": [
+            -1.51,
+            0.99
+          ]
+        },
+        "incremental_vs_original": {
+          "timeDeltaPct": -0.09,
+          "medianDeltaPct": 0.15,
+          "faster": 1,
+          "bootstrap95Pct": [
+            -3.74,
+            1.54
+          ]
+        },
+        "cached_vs_original": {
+          "timeDeltaPct": -0.41,
+          "medianDeltaPct": -1.36,
+          "faster": 2,
+          "bootstrap95Pct": [
+            -3.01,
+            2.54
+          ]
+        }
+      },
+      "synthetic-tactical": {
+        "positions": 6,
+        "original": {
+          "nodes": 25974,
+          "ms": 1861.48,
+          "depth": 2.5,
+          "stats": null
+        },
+        "rebuild": {
+          "nodes": 25974,
+          "ms": 1941.83,
+          "depth": 2.5,
+          "stats": {
+            "builds": 3686,
+            "updates": 0,
+            "undos": 0,
+            "piecesRecomputed": 71412,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "incremental": {
+          "nodes": 25974,
+          "ms": 1908.16,
+          "depth": 2.5,
+          "stats": {
+            "builds": 6,
+            "updates": 3740,
+            "undos": 3740,
+            "piecesRecomputed": 7798,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "cached": {
+          "nodes": 25974,
+          "ms": 1904.8,
+          "depth": 2.5,
+          "stats": {
+            "builds": 6,
+            "updates": 3740,
+            "undos": 3740,
+            "piecesRecomputed": 7798,
+            "cacheHits": 6574,
+            "cacheMisses": 1224,
+            "cacheEvictions": 0
+          }
+        },
+        "rebuild_vs_original": {
+          "timeDeltaPct": 4.32,
+          "medianDeltaPct": 3.42,
+          "faster": 1,
+          "bootstrap95Pct": [
+            2.83,
+            5.54
+          ]
+        },
+        "incremental_vs_rebuild": {
+          "timeDeltaPct": -1.73,
+          "medianDeltaPct": -6.34,
+          "faster": 4,
+          "bootstrap95Pct": [
+            -7.25,
+            3.53
+          ]
+        },
+        "cached_vs_rebuild": {
+          "timeDeltaPct": -1.91,
+          "medianDeltaPct": -3.18,
+          "faster": 4,
+          "bootstrap95Pct": [
+            -6.48,
+            2.24
+          ]
+        },
+        "cached_vs_incremental": {
+          "timeDeltaPct": -0.18,
+          "medianDeltaPct": -0.45,
+          "faster": 3,
+          "bootstrap95Pct": [
+            -1.82,
+            4.06
+          ]
+        },
+        "incremental_vs_original": {
+          "timeDeltaPct": 2.51,
+          "medianDeltaPct": -2.42,
+          "faster": 5,
+          "bootstrap95Pct": [
+            -3.53,
+            7.26
+          ]
+        },
+        "cached_vs_original": {
+          "timeDeltaPct": 2.33,
+          "medianDeltaPct": -1.33,
+          "faster": 4,
+          "bootstrap95Pct": [
+            -1.51,
+            5.72
+          ]
+        }
+      },
+      "user-tactical": {
+        "positions": 2,
+        "original": {
+          "nodes": 10467,
+          "ms": 907.68,
+          "depth": 2.5,
+          "stats": null
+        },
+        "rebuild": {
+          "nodes": 10467,
+          "ms": 912.3,
+          "depth": 2.5,
+          "stats": {
+            "builds": 1210,
+            "updates": 0,
+            "undos": 0,
+            "piecesRecomputed": 35265,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "incremental": {
+          "nodes": 10467,
+          "ms": 863.8,
+          "depth": 2.5,
+          "stats": {
+            "builds": 2,
+            "updates": 1248,
+            "undos": 1248,
+            "piecesRecomputed": 2835,
+            "cacheHits": 0,
+            "cacheMisses": 0,
+            "cacheEvictions": 0
+          }
+        },
+        "cached": {
+          "nodes": 10467,
+          "ms": 846.65,
+          "depth": 2.5,
+          "stats": {
+            "builds": 2,
+            "updates": 1248,
+            "undos": 1248,
+            "piecesRecomputed": 2835,
+            "cacheHits": 2506,
+            "cacheMisses": 329,
+            "cacheEvictions": 0
+          }
+        },
+        "rebuild_vs_original": {
+          "timeDeltaPct": 0.51,
+          "medianDeltaPct": -7.94,
+          "faster": 1,
+          "bootstrap95Pct": [
+            -17.91,
+            2.02
+          ]
+        },
+        "incremental_vs_rebuild": {
+          "timeDeltaPct": -5.32,
+          "medianDeltaPct": -5.87,
+          "faster": 2,
+          "bootstrap95Pct": [
+            -6.5,
+            -5.24
+          ]
+        },
+        "cached_vs_rebuild": {
+          "timeDeltaPct": -7.2,
+          "medianDeltaPct": -5.99,
+          "faster": 2,
+          "bootstrap95Pct": [
+            -7.37,
+            -4.62
+          ]
+        },
+        "cached_vs_incremental": {
+          "timeDeltaPct": -1.98,
+          "medianDeltaPct": -0.11,
+          "faster": 1,
+          "bootstrap95Pct": [
+            -2.25,
+            2.02
+          ]
+        },
+        "incremental_vs_original": {
+          "timeDeltaPct": -4.83,
+          "medianDeltaPct": -13.28,
+          "faster": 2,
+          "bootstrap95Pct": [
+            -23.24,
+            -3.32
+          ]
+        },
+        "cached_vs_original": {
+          "timeDeltaPct": -6.72,
+          "medianDeltaPct": -13.59,
+          "faster": 2,
+          "bootstrap95Pct": [
+            -21.69,
+            -5.49
+          ]
+        }
+      }
+    }
+  }
+}

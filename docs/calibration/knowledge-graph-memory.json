@@ -1,0 +1,275 @@
+{
+  "method": "heapUsed+arrayBuffers sampled each 16 ordering calls and at search end, explicit GC before each variant; not peak RSS",
+  "rows": [
+    {
+      "id": "opening-01",
+      "variant": "baseline",
+      "depth": 3,
+      "nodes": 1275,
+      "samples": 8,
+      "orderingCalls": 108,
+      "peakAdditionalBytes": 9160648
+    },
+    {
+      "id": "opening-01",
+      "variant": "direct",
+      "depth": 3,
+      "nodes": 1201,
+      "samples": 8,
+      "orderingCalls": 108,
+      "peakAdditionalBytes": 8656760
+    },
+    {
+      "id": "opening-01",
+      "variant": "graph",
+      "depth": 3,
+      "nodes": 1201,
+      "samples": 8,
+      "orderingCalls": 108,
+      "peakAdditionalBytes": 6553968
+    },
+    {
+      "id": "opening-11",
+      "variant": "direct",
+      "depth": 3,
+      "nodes": 1268,
+      "samples": 7,
+      "orderingCalls": 94,
+      "peakAdditionalBytes": 7735552
+    },
+    {
+      "id": "opening-11",
+      "variant": "graph",
+      "depth": 3,
+      "nodes": 1268,
+      "samples": 7,
+      "orderingCalls": 94,
+      "peakAdditionalBytes": 8190360
+    },
+    {
+      "id": "opening-11",
+      "variant": "baseline",
+      "depth": 3,
+      "nodes": 1283,
+      "samples": 7,
+      "orderingCalls": 94,
+      "peakAdditionalBytes": 8083784
+    },
+    {
+      "id": "opening-21",
+      "variant": "graph",
+      "depth": 3,
+      "nodes": 2048,
+      "samples": 10,
+      "orderingCalls": 141,
+      "peakAdditionalBytes": 7471080
+    },
+    {
+      "id": "opening-21",
+      "variant": "baseline",
+      "depth": 3,
+      "nodes": 2239,
+      "samples": 10,
+      "orderingCalls": 131,
+      "peakAdditionalBytes": 8265152
+    },
+    {
+      "id": "opening-21",
+      "variant": "direct",
+      "depth": 3,
+      "nodes": 2048,
+      "samples": 10,
+      "orderingCalls": 141,
+      "peakAdditionalBytes": 8321048
+    },
+    {
+      "id": "midgame-06",
+      "variant": "baseline",
+      "depth": 3,
+      "nodes": 1234,
+      "samples": 9,
+      "orderingCalls": 112,
+      "peakAdditionalBytes": 8164072
+    },
+    {
+      "id": "midgame-06",
+      "variant": "direct",
+      "depth": 3,
+      "nodes": 1212,
+      "samples": 9,
+      "orderingCalls": 112,
+      "peakAdditionalBytes": 8304696
+    },
+    {
+      "id": "midgame-06",
+      "variant": "graph",
+      "depth": 3,
+      "nodes": 1212,
+      "samples": 9,
+      "orderingCalls": 112,
+      "peakAdditionalBytes": 8637304
+    },
+    {
+      "id": "midgame-16",
+      "variant": "direct",
+      "depth": 3,
+      "nodes": 1594,
+      "samples": 9,
+      "orderingCalls": 115,
+      "peakAdditionalBytes": 8110480
+    },
+    {
+      "id": "midgame-16",
+      "variant": "graph",
+      "depth": 3,
+      "nodes": 1594,
+      "samples": 9,
+      "orderingCalls": 115,
+      "peakAdditionalBytes": 6875064
+    },
+    {
+      "id": "midgame-16",
+      "variant": "baseline",
+      "depth": 3,
+      "nodes": 1883,
+      "samples": 9,
+      "orderingCalls": 115,
+      "peakAdditionalBytes": 6840904
+    },
+    {
+      "id": "late-playout-01",
+      "variant": "graph",
+      "depth": 3,
+      "nodes": 432,
+      "samples": 4,
+      "orderingCalls": 45,
+      "peakAdditionalBytes": 6902976
+    },
+    {
+      "id": "late-playout-01",
+      "variant": "baseline",
+      "depth": 3,
+      "nodes": 714,
+      "samples": 4,
+      "orderingCalls": 45,
+      "peakAdditionalBytes": 4576336
+    },
+    {
+      "id": "late-playout-01",
+      "variant": "direct",
+      "depth": 3,
+      "nodes": 432,
+      "samples": 4,
+      "orderingCalls": 45,
+      "peakAdditionalBytes": 7803832
+    },
+    {
+      "id": "late-playout-11",
+      "variant": "baseline",
+      "depth": 3,
+      "nodes": 2087,
+      "samples": 9,
+      "orderingCalls": 115,
+      "peakAdditionalBytes": 6682760
+    },
+    {
+      "id": "late-playout-11",
+      "variant": "direct",
+      "depth": 3,
+      "nodes": 1798,
+      "samples": 9,
+      "orderingCalls": 115,
+      "peakAdditionalBytes": 8062296
+    },
+    {
+      "id": "late-playout-11",
+      "variant": "graph",
+      "depth": 3,
+      "nodes": 1798,
+      "samples": 9,
+      "orderingCalls": 115,
+      "peakAdditionalBytes": 10765584
+    },
+    {
+      "id": "late-playout-21",
+      "variant": "direct",
+      "depth": 3,
+      "nodes": 2944,
+      "samples": 10,
+      "orderingCalls": 138,
+      "peakAdditionalBytes": 16685112
+    },
+    {
+      "id": "late-playout-21",
+      "variant": "graph",
+      "depth": 3,
+      "nodes": 2944,
+      "samples": 10,
+      "orderingCalls": 138,
+      "peakAdditionalBytes": 14197600
+    },
+    {
+      "id": "late-playout-21",
+      "variant": "baseline",
+      "depth": 3,
+      "nodes": 3107,
+      "samples": 10,
+      "orderingCalls": 138,
+      "peakAdditionalBytes": 12181424
+    },
+    {
+      "id": "endgame-06",
+      "variant": "graph",
+      "depth": 3,
+      "nodes": 207,
+      "samples": 4,
+      "orderingCalls": 43,
+      "peakAdditionalBytes": 8046656
+    },
+    {
+      "id": "endgame-06",
+      "variant": "baseline",
+      "depth": 3,
+      "nodes": 257,
+      "samples": 4,
+      "orderingCalls": 43,
+      "peakAdditionalBytes": 9861336
+    },
+    {
+      "id": "endgame-06",
+      "variant": "direct",
+      "depth": 3,
+      "nodes": 207,
+      "samples": 4,
+      "orderingCalls": 43,
+      "peakAdditionalBytes": 9801280
+    },
+    {
+      "id": "endgame-16",
+      "variant": "baseline",
+      "depth": 3,
+      "nodes": 629,
+      "samples": 6,
+      "orderingCalls": 66,
+      "peakAdditionalBytes": 12317648
+    },
+    {
+      "id": "endgame-16",
+      "variant": "direct",
+      "depth": 3,
+      "nodes": 789,
+      "samples": 6,
+      "orderingCalls": 74,
+      "peakAdditionalBytes": 14905096
+    },
+    {
+      "id": "endgame-16",
+      "variant": "graph",
+      "depth": 3,
+      "nodes": 789,
+      "samples": 6,
+      "orderingCalls": 74,
+      "peakAdditionalBytes": 13376600
+    }
+  ]
+}

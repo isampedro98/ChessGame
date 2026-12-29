@@ -1,0 +1,924 @@
+{
+  "experiment": "KG ordering pilot",
+  "nodeVersion": "24.24.0",
+  "maxDepth": 3,
+  "quiescenceDepthCap": 12,
+  "nodeBudget": 100000,
+  "wallClockBudgetDisabled": true,
+  "samples": 3,
+  "results": [
+    {
+      "id": "initial",
+      "quiescence": false,
+      "a": {
+        "nodes": 708,
+        "score": 36,
+        "depth": 3,
+        "move": {
+          "from": "b1",
+          "to": "c3"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 29.984107999999992,
+        "times": [
+          36.75109199999997,
+          29.39810900000009,
+          29.984107999999992
+        ]
+      },
+      "b": {
+        "nodes": 692,
+        "score": 36,
+        "depth": 3,
+        "move": {
+          "from": "b1",
+          "to": "c3"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 39.77788900000007,
+        "times": [
+          39.77788900000007,
+          40.628034999999954,
+          34.15777600000001
+        ]
+      }
+    },
+    {
+      "id": "kiwipete",
+      "quiescence": false,
+      "a": {
+        "nodes": 2741,
+        "score": 438,
+        "depth": 3,
+        "move": {
+          "from": "e2",
+          "to": "a6"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 140.79828300000008,
+        "times": [
+          122.93574399999989,
+          140.79828300000008,
+          143.08274600000004
+        ]
+      },
+      "b": {
+        "nodes": 2641,
+        "score": 438,
+        "depth": 3,
+        "move": {
+          "from": "e2",
+          "to": "a6"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 129.99931300000003,
+        "times": [
+          145.84404500000005,
+          116.23310100000003,
+          129.99931300000003
+        ]
+      }
+    },
+    {
+      "id": "open-knights",
+      "quiescence": false,
+      "a": {
+        "nodes": 1369,
+        "score": 190,
+        "depth": 3,
+        "move": {
+          "from": "f1",
+          "to": "b5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 62.10470299999997,
+        "times": [
+          62.10470299999997,
+          62.60961300000008,
+          60.15438099999983
+        ]
+      },
+      "b": {
+        "nodes": 1286,
+        "score": 190,
+        "depth": 3,
+        "move": {
+          "from": "f1",
+          "to": "b5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 65.67268400000012,
+        "times": [
+          62.155779000000166,
+          85.77904500000022,
+          65.67268400000012
+        ]
+      }
+    },
+    {
+      "id": "castled-midgame",
+      "quiescence": false,
+      "a": {
+        "nodes": 2179,
+        "score": 320,
+        "depth": 3,
+        "move": {
+          "from": "c1",
+          "to": "g5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 92.84818799999994,
+        "times": [
+          92.84818799999994,
+          92.2712620000002,
+          93.09879000000001
+        ]
+      },
+      "b": {
+        "nodes": 2338,
+        "score": 320,
+        "depth": 3,
+        "move": {
+          "from": "c1",
+          "to": "g5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 103.35916199999974,
+        "times": [
+          104.55453399999988,
+          102.13168199999973,
+          103.35916199999974
+        ]
+      }
+    },
+    {
+      "id": "rook-endgame",
+      "quiescence": false,
+      "a": {
+        "nodes": 382,
+        "score": 645,
+        "depth": 3,
+        "move": {
+          "from": "d1",
+          "to": "h1"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 8.01188000000002,
+        "times": [
+          9.703437000000122,
+          8.01188000000002,
+          7.971058999999968
+        ]
+      },
+      "b": {
+        "nodes": 399,
+        "score": 645,
+        "depth": 3,
+        "move": {
+          "from": "d1",
+          "to": "h1"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 9.925596000000041,
+        "times": [
+          10.019755999999688,
+          9.925596000000041,
+          9.57867299999998
+        ]
+      }
+    },
+    {
+      "id": "minor-endgame",
+      "quiescence": false,
+      "a": {
+        "nodes": 784,
+        "score": 232,
+        "depth": 3,
+        "move": {
+          "from": "c4",
+          "to": "e5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 13.846479999999701,
+        "times": [
+          13.633154000000104,
+          14.668318999999883,
+          13.846479999999701
+        ]
+      },
+      "b": {
+        "nodes": 706,
+        "score": 232,
+        "depth": 3,
+        "move": {
+          "from": "c4",
+          "to": "e5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 14.535212000000229,
+        "times": [
+          15.100239000000329,
+          14.535212000000229,
+          13.878167999999732
+        ]
+      }
+    },
+    {
+      "id": "locked-pawns",
+      "quiescence": false,
+      "a": {
+        "nodes": 91,
+        "score": -40,
+        "depth": 3,
+        "move": {
+          "from": "f2",
+          "to": "e2"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 1.565450999999939,
+        "times": [
+          1.565450999999939,
+          1.579052000000047,
+          1.4323939999999311
+        ]
+      },
+      "b": {
+        "nodes": 91,
+        "score": -40,
+        "depth": 3,
+        "move": {
+          "from": "f2",
+          "to": "e2"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 1.839857999999822,
+        "times": [
+          1.7723879999998644,
+          2.0142070000001695,
+          1.839857999999822
+        ]
+      }
+    },
+    {
+      "id": "opposite-rooks",
+      "quiescence": false,
+      "a": {
+        "nodes": 386,
+        "score": 329,
+        "depth": 3,
+        "move": {
+          "from": "d5",
+          "to": "d1"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 7.06395399999974,
+        "times": [
+          6.95069599999988,
+          7.321745999999621,
+          7.06395399999974
+        ]
+      },
+      "b": {
+        "nodes": 412,
+        "score": 329,
+        "depth": 3,
+        "move": {
+          "from": "d5",
+          "to": "d1"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 8.238906000000043,
+        "times": [
+          8.164855999999872,
+          8.238906000000043,
+          13.492975999999999
+        ]
+      }
+    },
+    {
+      "id": "user-game-ply-10",
+      "quiescence": false,
+      "a": {
+        "nodes": 1191,
+        "score": 315,
+        "depth": 3,
+        "move": {
+          "from": "f1",
+          "to": "b5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 44.62636799999973,
+        "times": [
+          44.62636799999973,
+          43.259622000000036,
+          47.741575999999895
+        ]
+      },
+      "b": {
+        "nodes": 1079,
+        "score": 315,
+        "depth": 3,
+        "move": {
+          "from": "f1",
+          "to": "b5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 45.28879999999981,
+        "times": [
+          43.62837900000022,
+          45.28879999999981,
+          56.49404000000004
+        ]
+      }
+    },
+    {
+      "id": "user-game-ply-20",
+      "quiescence": false,
+      "a": {
+        "nodes": 2138,
+        "score": 636,
+        "depth": 3,
+        "move": {
+          "from": "d1",
+          "to": "h5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 79.4354199999998,
+        "times": [
+          79.4354199999998,
+          84.41322000000036,
+          76.19440500000019
+        ]
+      },
+      "b": {
+        "nodes": 2014,
+        "score": 636,
+        "depth": 3,
+        "move": {
+          "from": "d1",
+          "to": "h5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 82.15231800000038,
+        "times": [
+          82.15231800000038,
+          83.1950650000008,
+          81.83309499999996
+        ]
+      }
+    },
+    {
+      "id": "user-game-ply-30",
+      "quiescence": false,
+      "a": {
+        "nodes": 2869,
+        "score": 509,
+        "depth": 3,
+        "move": {
+          "from": "c4",
+          "to": "d5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 101.51564899999994,
+        "times": [
+          95.64836000000014,
+          101.51564899999994,
+          108.5737339999996
+        ]
+      },
+      "b": {
+        "nodes": 3287,
+        "score": 509,
+        "depth": 3,
+        "move": {
+          "from": "c4",
+          "to": "d5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 139.113335,
+        "times": [
+          139.113335,
+          138.49693099999968,
+          141.5482060000004
+        ]
+      }
+    },
+    {
+      "id": "user-game-ply-40",
+      "quiescence": false,
+      "a": {
+        "nodes": 1853,
+        "score": 1623,
+        "depth": 3,
+        "move": {
+          "from": "d4",
+          "to": "c6"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 53.1449590000002,
+        "times": [
+          52.59411199999977,
+          53.1449590000002,
+          54.2470229999999
+        ]
+      },
+      "b": {
+        "nodes": 1853,
+        "score": 1623,
+        "depth": 3,
+        "move": {
+          "from": "d4",
+          "to": "c6"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 55.312213000000156,
+        "times": [
+          55.312213000000156,
+          54.562480000000505,
+          57.91242700000021
+        ]
+      }
+    },
+    {
+      "id": "initial",
+      "quiescence": true,
+      "a": {
+        "nodes": 687,
+        "score": 36,
+        "depth": 3,
+        "move": {
+          "from": "b1",
+          "to": "c3"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 37.898371999999654,
+        "times": [
+          37.46787400000085,
+          37.898371999999654,
+          38.0190819999998
+        ]
+      },
+      "b": {
+        "nodes": 698,
+        "score": 36,
+        "depth": 3,
+        "move": {
+          "from": "b1",
+          "to": "c3"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 37.39506600000004,
+        "times": [
+          37.32479299999977,
+          37.39506600000004,
+          37.65140599999995
+        ]
+      }
+    },
+    {
+      "id": "kiwipete",
+      "quiescence": true,
+      "a": {
+        "nodes": 1281,
+        "score": 105,
+        "depth": 1,
+        "move": {
+          "from": "e2",
+          "to": "a6"
+        },
+        "limited": true,
+        "fallback": null,
+        "ms": 145.66661099999965,
+        "times": [
+          125.15096500000072,
+          145.66661099999965,
+          153.03345499999978
+        ]
+      },
+      "b": {
+        "nodes": 1305,
+        "score": 105,
+        "depth": 1,
+        "move": {
+          "from": "e2",
+          "to": "a6"
+        },
+        "limited": true,
+        "fallback": null,
+        "ms": 121.85658199999943,
+        "times": [
+          117.99828699999944,
+          121.85658199999943,
+          165.2846209999998
+        ]
+      }
+    },
+    {
+      "id": "open-knights",
+      "quiescence": true,
+      "a": {
+        "nodes": 3306,
+        "score": 37,
+        "depth": 3,
+        "move": {
+          "from": "f1",
+          "to": "d3"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 372.7593059999999,
+        "times": [
+          372.7593059999999,
+          359.9351860000006,
+          393.5333810000011
+        ]
+      },
+      "b": {
+        "nodes": 1777,
+        "score": 37,
+        "depth": 3,
+        "move": {
+          "from": "f1",
+          "to": "d3"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 247.09800899999937,
+        "times": [
+          247.09800899999937,
+          256.02454300000136,
+          182.14908699999978
+        ]
+      }
+    },
+    {
+      "id": "castled-midgame",
+      "quiescence": true,
+      "a": {
+        "nodes": 4041,
+        "score": 36,
+        "depth": 3,
+        "move": {
+          "from": "c1",
+          "to": "e3"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 411.75246400000105,
+        "times": [
+          451.04817399999956,
+          397.72475900000063,
+          411.75246400000105
+        ]
+      },
+      "b": {
+        "nodes": 3875,
+        "score": 36,
+        "depth": 3,
+        "move": {
+          "from": "c1",
+          "to": "e3"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 403.839175000001,
+        "times": [
+          386.10593100000006,
+          404.37417800000003,
+          403.839175000001
+        ]
+      }
+    },
+    {
+      "id": "rook-endgame",
+      "quiescence": true,
+      "a": {
+        "nodes": 421,
+        "score": 644,
+        "depth": 3,
+        "move": {
+          "from": "d1",
+          "to": "h1"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 10.56756900000073,
+        "times": [
+          11.52758300000096,
+          9.950002999999924,
+          10.56756900000073
+        ]
+      },
+      "b": {
+        "nodes": 384,
+        "score": 644,
+        "depth": 3,
+        "move": {
+          "from": "d1",
+          "to": "h1"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 9.834741999999096,
+        "times": [
+          10.090310999999929,
+          9.834741999999096,
+          9.338206000000355
+        ]
+      }
+    },
+    {
+      "id": "minor-endgame",
+      "quiescence": true,
+      "a": {
+        "nodes": 865,
+        "score": 161,
+        "depth": 3,
+        "move": {
+          "from": "g2",
+          "to": "f1"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 23.06612099999984,
+        "times": [
+          23.477490999999645,
+          23.005950999999186,
+          23.06612099999984
+        ]
+      },
+      "b": {
+        "nodes": 617,
+        "score": 161,
+        "depth": 3,
+        "move": {
+          "from": "g2",
+          "to": "f1"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 17.491845999998986,
+        "times": [
+          17.491845999998986,
+          17.59945499999958,
+          16.63547600000129
+        ]
+      }
+    },
+    {
+      "id": "locked-pawns",
+      "quiescence": true,
+      "a": {
+        "nodes": 91,
+        "score": -40,
+        "depth": 3,
+        "move": {
+          "from": "f2",
+          "to": "e2"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 1.7344720000000962,
+        "times": [
+          1.7344720000000962,
+          1.7555929999998625,
+          1.6395119999997405
+        ]
+      },
+      "b": {
+        "nodes": 91,
+        "score": -40,
+        "depth": 3,
+        "move": {
+          "from": "f2",
+          "to": "e2"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 1.8960110000007262,
+        "times": [
+          1.8960110000007262,
+          2.121635999999853,
+          1.8639540000003763
+        ]
+      }
+    },
+    {
+      "id": "opposite-rooks",
+      "quiescence": true,
+      "a": {
+        "nodes": 463,
+        "score": 328,
+        "depth": 3,
+        "move": {
+          "from": "d5",
+          "to": "d1"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 10.686213999999381,
+        "times": [
+          11.072578000001158,
+          10.686213999999381,
+          10.034709999999905
+        ]
+      },
+      "b": {
+        "nodes": 460,
+        "score": 328,
+        "depth": 3,
+        "move": {
+          "from": "d5",
+          "to": "d1"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 11.39947100000063,
+        "times": [
+          11.39947100000063,
+          10.882536999999502,
+          11.444117999999435
+        ]
+      }
+    },
+    {
+      "id": "user-game-ply-10",
+      "quiescence": true,
+      "a": {
+        "nodes": 3173,
+        "score": 31,
+        "depth": 3,
+        "move": {
+          "from": "f1",
+          "to": "d3"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 234.01824399999896,
+        "times": [
+          239.49562700000024,
+          232.88924000000043,
+          234.01824399999896
+        ]
+      },
+      "b": {
+        "nodes": 1949,
+        "score": 31,
+        "depth": 3,
+        "move": {
+          "from": "f1",
+          "to": "d3"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 138.8225569999995,
+        "times": [
+          143.83014099999855,
+          138.8225569999995,
+          136.92055000000073
+        ]
+      }
+    },
+    {
+      "id": "user-game-ply-20",
+      "quiescence": true,
+      "a": {
+        "nodes": 2898,
+        "score": 310,
+        "depth": 3,
+        "move": {
+          "from": "d1",
+          "to": "h5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 168.78078199999982,
+        "times": [
+          191.35573600000134,
+          168.78078199999982,
+          156.76549599999998
+        ]
+      },
+      "b": {
+        "nodes": 2873,
+        "score": 310,
+        "depth": 3,
+        "move": {
+          "from": "d1",
+          "to": "h5"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 164.66633000000002,
+        "times": [
+          167.31161299999985,
+          164.66633000000002,
+          162.3054400000001
+        ]
+      }
+    },
+    {
+      "id": "user-game-ply-30",
+      "quiescence": true,
+      "a": {
+        "nodes": 2854,
+        "score": 375,
+        "depth": 2,
+        "move": {
+          "from": "c4",
+          "to": "d5"
+        },
+        "limited": true,
+        "fallback": null,
+        "ms": 204.16199400000187,
+        "times": [
+          211.10089199999857,
+          204.16199400000187,
+          197.32025900000008
+        ]
+      },
+      "b": {
+        "nodes": 3516,
+        "score": 375,
+        "depth": 2,
+        "move": {
+          "from": "c4",
+          "to": "d5"
+        },
+        "limited": true,
+        "fallback": null,
+        "ms": 215.76421699999992,
+        "times": [
+          235.93038800000068,
+          215.76421699999992,
+          209.3108579999971
+        ]
+      }
+    },
+    {
+      "id": "user-game-ply-40",
+      "quiescence": true,
+      "a": {
+        "nodes": 2768,
+        "score": 1741,
+        "depth": 3,
+        "move": {
+          "from": "d4",
+          "to": "c6"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 114.4712240000008,
+        "times": [
+          121.21237899999687,
+          114.4712240000008,
+          111.76873600000181
+        ]
+      },
+      "b": {
+        "nodes": 2768,
+        "score": 1741,
+        "depth": 3,
+        "move": {
+          "from": "d4",
+          "to": "c6"
+        },
+        "limited": false,
+        "fallback": null,
+        "ms": 116.34873700000026,
+        "times": [
+          139.62066400000185,
+          116.34873700000026,
+          114.79213900000104
+        ]
+      }
+    }
+  ],
+  "architecture": "x86_64"
+}

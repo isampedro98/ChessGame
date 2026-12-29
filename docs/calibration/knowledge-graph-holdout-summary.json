@@ -1,0 +1,1092 @@
+{
+  "depth3": {
+    "positions": 100,
+    "baseline": {
+      "nodes": 144223,
+      "ms": 9494.72,
+      "depthMean": 2.87,
+      "depthCounts": {
+        "3": 89,
+        "1": 2,
+        "2": 9
+      },
+      "fallbacks": 0,
+      "limited": 10
+    },
+    "direct": {
+      "nodes": 126928,
+      "ms": 8746.72,
+      "depthMean": 2.9,
+      "depthCounts": {
+        "3": 91,
+        "2": 8,
+        "1": 1
+      },
+      "fallbacks": 0,
+      "limited": 8
+    },
+    "graph": {
+      "nodes": 126928,
+      "ms": 8448.49,
+      "depthMean": 2.9,
+      "depthCounts": {
+        "3": 91,
+        "2": 8,
+        "1": 1
+      },
+      "fallbacks": 0,
+      "limited": 8
+    },
+    "direct_vs_baseline": {
+      "nodes": {
+        "deltaPct": -11.99,
+        "medianPct": -4.98,
+        "better": 72,
+        "bootstrap95Pct": [
+          -18.92,
+          -3.68
+        ]
+      },
+      "ms": {
+        "deltaPct": -7.88,
+        "medianPct": 3.63,
+        "better": 46,
+        "bootstrap95Pct": [
+          -16.68,
+          2.04
+        ]
+      }
+    },
+    "graph_vs_baseline": {
+      "nodes": {
+        "deltaPct": -11.99,
+        "medianPct": -4.98,
+        "better": 72,
+        "bootstrap95Pct": [
+          -18.92,
+          -3.68
+        ]
+      },
+      "ms": {
+        "deltaPct": -11.02,
+        "medianPct": -3.07,
+        "better": 56,
+        "bootstrap95Pct": [
+          -20.33,
+          -0.75
+        ]
+      }
+    },
+    "graph_vs_direct": {
+      "nodes": {
+        "deltaPct": 0.0,
+        "medianPct": 0.0,
+        "better": 0,
+        "bootstrap95Pct": [
+          0.0,
+          0.0
+        ]
+      },
+      "ms": {
+        "deltaPct": -3.41,
+        "medianPct": -5.53,
+        "better": 87,
+        "bootstrap95Pct": [
+          -6.36,
+          -0.54
+        ]
+      }
+    },
+    "allComplete": {
+      "positions": 88,
+      "baseline": {
+        "nodes": 113516,
+        "ms": 7058.39,
+        "depthMean": 3,
+        "depthCounts": {
+          "3": 88
+        },
+        "fallbacks": 0,
+        "limited": 0
+      },
+      "direct": {
+        "nodes": 100967,
+        "ms": 6530.79,
+        "depthMean": 3,
+        "depthCounts": {
+          "3": 88
+        },
+        "fallbacks": 0,
+        "limited": 0
+      },
+      "graph": {
+        "nodes": 100967,
+        "ms": 6254.17,
+        "depthMean": 3,
+        "depthCounts": {
+          "3": 88
+        },
+        "fallbacks": 0,
+        "limited": 0
+      },
+      "direct_vs_baseline": {
+        "nodes": {
+          "deltaPct": -11.05,
+          "medianPct": -3.04,
+          "better": 64,
+          "bootstrap95Pct": [
+            -15.97,
+            -6.02
+          ]
+        },
+        "ms": {
+          "deltaPct": -7.47,
+          "medianPct": 6.23,
+          "better": 38,
+          "bootstrap95Pct": [
+            -15.28,
+            0.72
+          ]
+        }
+      },
+      "graph_vs_baseline": {
+        "nodes": {
+          "deltaPct": -11.05,
+          "medianPct": -3.04,
+          "better": 64,
+          "bootstrap95Pct": [
+            -15.97,
+            -6.02
+          ]
+        },
+        "ms": {
+          "deltaPct": -11.39,
+          "medianPct": -2.27,
+          "better": 48,
+          "bootstrap95Pct": [
+            -19.21,
+            -3.15
+          ]
+        }
+      },
+      "graph_vs_direct": {
+        "nodes": {
+          "deltaPct": 0.0,
+          "medianPct": 0.0,
+          "better": 0,
+          "bootstrap95Pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "ms": {
+          "deltaPct": -4.24,
+          "medianPct": -5.63,
+          "better": 78,
+          "bootstrap95Pct": [
+            -6.9,
+            -1.45
+          ]
+        }
+      }
+    },
+    "scoreParityComplete": 88,
+    "sameMoveAll": 95,
+    "categories": {
+      "endgame": {
+        "positions": 25,
+        "baseline": {
+          "nodes": 8553,
+          "ms": 183.94,
+          "depthMean": 3,
+          "depthCounts": {
+            "3": 25
+          },
+          "fallbacks": 0,
+          "limited": 0
+        },
+        "direct": {
+          "nodes": 7871,
+          "ms": 199.56,
+          "depthMean": 3,
+          "depthCounts": {
+            "3": 25
+          },
+          "fallbacks": 0,
+          "limited": 0
+        },
+        "graph": {
+          "nodes": 7871,
+          "ms": 182.74,
+          "depthMean": 3,
+          "depthCounts": {
+            "3": 25
+          },
+          "fallbacks": 0,
+          "limited": 0
+        },
+        "direct_vs_baseline": {
+          "nodes": {
+            "deltaPct": -7.97,
+            "medianPct": -1.84,
+            "better": 17,
+            "bootstrap95Pct": [
+              -15.94,
+              -0.7
+            ]
+          },
+          "ms": {
+            "deltaPct": 8.49,
+            "medianPct": 19.55,
+            "better": 6,
+            "bootstrap95Pct": [
+              0.5,
+              16.0
+            ]
+          }
+        },
+        "graph_vs_baseline": {
+          "nodes": {
+            "deltaPct": -7.97,
+            "medianPct": -1.84,
+            "better": 17,
+            "bootstrap95Pct": [
+              -15.94,
+              -0.7
+            ]
+          },
+          "ms": {
+            "deltaPct": -0.66,
+            "medianPct": 6.2,
+            "better": 7,
+            "bootstrap95Pct": [
+              -7.69,
+              5.86
+            ]
+          }
+        },
+        "graph_vs_direct": {
+          "nodes": {
+            "deltaPct": 0.0,
+            "medianPct": 0.0,
+            "better": 0,
+            "bootstrap95Pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "ms": {
+            "deltaPct": -8.43,
+            "medianPct": -5.54,
+            "better": 22,
+            "bootstrap95Pct": [
+              -11.47,
+              -5.73
+            ]
+          }
+        }
+      },
+      "late-playout": {
+        "positions": 25,
+        "baseline": {
+          "nodes": 36878,
+          "ms": 1896.09,
+          "depthMean": 2.92,
+          "depthCounts": {
+            "3": 23,
+            "2": 2
+          },
+          "fallbacks": 0,
+          "limited": 2
+        },
+        "direct": {
+          "nodes": 32819,
+          "ms": 1685.16,
+          "depthMean": 2.92,
+          "depthCounts": {
+            "3": 23,
+            "2": 2
+          },
+          "fallbacks": 0,
+          "limited": 2
+        },
+        "graph": {
+          "nodes": 32819,
+          "ms": 1580.57,
+          "depthMean": 2.92,
+          "depthCounts": {
+            "3": 23,
+            "2": 2
+          },
+          "fallbacks": 0,
+          "limited": 2
+        },
+        "direct_vs_baseline": {
+          "nodes": {
+            "deltaPct": -11.01,
+            "medianPct": -8.87,
+            "better": 20,
+            "bootstrap95Pct": [
+              -20.91,
+              -1.71
+            ]
+          },
+          "ms": {
+            "deltaPct": -11.12,
+            "medianPct": -4.0,
+            "better": 16,
+            "bootstrap95Pct": [
+              -22.65,
+              0.07
+            ]
+          }
+        },
+        "graph_vs_baseline": {
+          "nodes": {
+            "deltaPct": -11.01,
+            "medianPct": -8.87,
+            "better": 20,
+            "bootstrap95Pct": [
+              -20.91,
+              -1.71
+            ]
+          },
+          "ms": {
+            "deltaPct": -16.64,
+            "medianPct": -7.11,
+            "better": 18,
+            "bootstrap95Pct": [
+              -27.46,
+              -5.93
+            ]
+          }
+        },
+        "graph_vs_direct": {
+          "nodes": {
+            "deltaPct": 0.0,
+            "medianPct": 0.0,
+            "better": 0,
+            "bootstrap95Pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "ms": {
+            "deltaPct": -6.21,
+            "medianPct": -5.47,
+            "better": 24,
+            "bootstrap95Pct": [
+              -8.94,
+              -4.22
+            ]
+          }
+        }
+      },
+      "midgame": {
+        "positions": 25,
+        "baseline": {
+          "nodes": 40550,
+          "ms": 2685.17,
+          "depthMean": 2.88,
+          "depthCounts": {
+            "3": 22,
+            "2": 3
+          },
+          "fallbacks": 0,
+          "limited": 3
+        },
+        "direct": {
+          "nodes": 32197,
+          "ms": 2212.05,
+          "depthMean": 2.84,
+          "depthCounts": {
+            "3": 21,
+            "2": 4
+          },
+          "fallbacks": 0,
+          "limited": 4
+        },
+        "graph": {
+          "nodes": 32197,
+          "ms": 2135.16,
+          "depthMean": 2.84,
+          "depthCounts": {
+            "3": 21,
+            "2": 4
+          },
+          "fallbacks": 0,
+          "limited": 4
+        },
+        "direct_vs_baseline": {
+          "nodes": {
+            "deltaPct": -20.6,
+            "medianPct": -2.9,
+            "better": 20,
+            "bootstrap95Pct": [
+              -31.96,
+              -8.78
+            ]
+          },
+          "ms": {
+            "deltaPct": -17.62,
+            "medianPct": -0.3,
+            "better": 13,
+            "bootstrap95Pct": [
+              -27.74,
+              -4.89
+            ]
+          }
+        },
+        "graph_vs_baseline": {
+          "nodes": {
+            "deltaPct": -20.6,
+            "medianPct": -2.9,
+            "better": 20,
+            "bootstrap95Pct": [
+              -31.96,
+              -8.78
+            ]
+          },
+          "ms": {
+            "deltaPct": -20.48,
+            "medianPct": -7.04,
+            "better": 16,
+            "bootstrap95Pct": [
+              -30.94,
+              -8.15
+            ]
+          }
+        },
+        "graph_vs_direct": {
+          "nodes": {
+            "deltaPct": 0.0,
+            "medianPct": 0.0,
+            "better": 0,
+            "bootstrap95Pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "ms": {
+            "deltaPct": -3.48,
+            "medianPct": -5.7,
+            "better": 21,
+            "bootstrap95Pct": [
+              -8.15,
+              2.39
+            ]
+          }
+        }
+      },
+      "opening": {
+        "positions": 25,
+        "baseline": {
+          "nodes": 58242,
+          "ms": 4729.52,
+          "depthMean": 2.68,
+          "depthCounts": {
+            "3": 19,
+            "1": 2,
+            "2": 4
+          },
+          "fallbacks": 0,
+          "limited": 5
+        },
+        "direct": {
+          "nodes": 54041,
+          "ms": 4649.95,
+          "depthMean": 2.84,
+          "depthCounts": {
+            "3": 22,
+            "2": 2,
+            "1": 1
+          },
+          "fallbacks": 0,
+          "limited": 2
+        },
+        "graph": {
+          "nodes": 54041,
+          "ms": 4550.02,
+          "depthMean": 2.84,
+          "depthCounts": {
+            "3": 22,
+            "2": 2,
+            "1": 1
+          },
+          "fallbacks": 0,
+          "limited": 2
+        },
+        "direct_vs_baseline": {
+          "nodes": {
+            "deltaPct": -7.21,
+            "medianPct": -5.8,
+            "better": 15,
+            "bootstrap95Pct": [
+              -20.5,
+              11.08
+            ]
+          },
+          "ms": {
+            "deltaPct": -1.68,
+            "medianPct": 3.67,
+            "better": 11,
+            "bootstrap95Pct": [
+              -16.51,
+              17.69
+            ]
+          }
+        },
+        "graph_vs_baseline": {
+          "nodes": {
+            "deltaPct": -7.21,
+            "medianPct": -5.8,
+            "better": 15,
+            "bootstrap95Pct": [
+              -20.5,
+              11.08
+            ]
+          },
+          "ms": {
+            "deltaPct": -3.8,
+            "medianPct": -1.98,
+            "better": 15,
+            "bootstrap95Pct": [
+              -19.95,
+              15.77
+            ]
+          }
+        },
+        "graph_vs_direct": {
+          "nodes": {
+            "deltaPct": 0.0,
+            "medianPct": 0.0,
+            "better": 0,
+            "bootstrap95Pct": [
+              0.0,
+              0.0
+            ]
+          },
+          "ms": {
+            "deltaPct": -2.15,
+            "medianPct": -4.86,
+            "better": 20,
+            "bootstrap95Pct": [
+              -7.02,
+              2.16
+            ]
+          }
+        }
+      }
+    }
+  },
+  "depth4": {
+    "positions": 20,
+    "baseline": {
+      "nodes": 113663,
+      "ms": 8087.55,
+      "depthMean": 3.55,
+      "depthCounts": {
+        "3": 9,
+        "4": 11
+      },
+      "fallbacks": 0,
+      "limited": 8
+    },
+    "direct": {
+      "nodes": 102311,
+      "ms": 8054.23,
+      "depthMean": 3.75,
+      "depthCounts": {
+        "4": 15,
+        "3": 5
+      },
+      "fallbacks": 0,
+      "limited": 4
+    },
+    "graph": {
+      "nodes": 102311,
+      "ms": 7610.54,
+      "depthMean": 3.75,
+      "depthCounts": {
+        "4": 15,
+        "3": 5
+      },
+      "fallbacks": 0,
+      "limited": 4
+    },
+    "direct_vs_baseline": {
+      "nodes": {
+        "deltaPct": -9.99,
+        "medianPct": -9.06,
+        "better": 16,
+        "bootstrap95Pct": [
+          -14.91,
+          -5.5
+        ]
+      },
+      "ms": {
+        "deltaPct": -0.41,
+        "medianPct": 3.78,
+        "better": 9,
+        "bootstrap95Pct": [
+          -6.38,
+          6.06
+        ]
+      }
+    },
+    "graph_vs_baseline": {
+      "nodes": {
+        "deltaPct": -9.99,
+        "medianPct": -9.06,
+        "better": 16,
+        "bootstrap95Pct": [
+          -14.91,
+          -5.5
+        ]
+      },
+      "ms": {
+        "deltaPct": -5.9,
+        "medianPct": -4.23,
+        "better": 13,
+        "bootstrap95Pct": [
+          -11.25,
+          -0.79
+        ]
+      }
+    },
+    "graph_vs_direct": {
+      "nodes": {
+        "deltaPct": 0.0,
+        "medianPct": 0.0,
+        "better": 0,
+        "bootstrap95Pct": [
+          0.0,
+          0.0
+        ]
+      },
+      "ms": {
+        "deltaPct": -5.51,
+        "medianPct": -9.41,
+        "better": 18,
+        "bootstrap95Pct": [
+          -9.26,
+          -1.04
+        ]
+      }
+    },
+    "allComplete": {
+      "positions": 11,
+      "baseline": {
+        "nodes": 39392,
+        "ms": 2267.6,
+        "depthMean": 4,
+        "depthCounts": {
+          "4": 11
+        },
+        "fallbacks": 0,
+        "limited": 0
+      },
+      "direct": {
+        "nodes": 33102,
+        "ms": 2313.5,
+        "depthMean": 4,
+        "depthCounts": {
+          "4": 11
+        },
+        "fallbacks": 0,
+        "limited": 0
+      },
+      "graph": {
+        "nodes": 33102,
+        "ms": 2062.12,
+        "depthMean": 4,
+        "depthCounts": {
+          "4": 11
+        },
+        "fallbacks": 0,
+        "limited": 0
+      },
+      "direct_vs_baseline": {
+        "nodes": {
+          "deltaPct": -15.97,
+          "medianPct": -13.75,
+          "better": 11,
+          "bootstrap95Pct": [
+            -25.98,
+            -7.59
+          ]
+        },
+        "ms": {
+          "deltaPct": 2.02,
+          "medianPct": 4.73,
+          "better": 4,
+          "bootstrap95Pct": [
+            -11.21,
+            13.9
+          ]
+        }
+      },
+      "graph_vs_baseline": {
+        "nodes": {
+          "deltaPct": -15.97,
+          "medianPct": -13.75,
+          "better": 11,
+          "bootstrap95Pct": [
+            -25.98,
+            -7.59
+          ]
+        },
+        "ms": {
+          "deltaPct": -9.06,
+          "medianPct": -6.71,
+          "better": 8,
+          "bootstrap95Pct": [
+            -20.31,
+            0.84
+          ]
+        }
+      },
+      "graph_vs_direct": {
+        "nodes": {
+          "deltaPct": 0.0,
+          "medianPct": 0.0,
+          "better": 0,
+          "bootstrap95Pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "ms": {
+          "deltaPct": -10.87,
+          "medianPct": -10.69,
+          "better": 11,
+          "bootstrap95Pct": [
+            -11.93,
+            -9.63
+          ]
+        }
+      }
+    },
+    "scoreParityComplete": 11,
+    "sameMoveAll": 19
+  },
+  "depth5": {
+    "positions": 20,
+    "baseline": {
+      "nodes": 234393,
+      "ms": 15015.37,
+      "depthMean": 4.05,
+      "depthCounts": {
+        "3": 5,
+        "4": 9,
+        "5": 6
+      },
+      "fallbacks": 0,
+      "limited": 13
+    },
+    "direct": {
+      "nodes": 225130,
+      "ms": 16010.55,
+      "depthMean": 4.15,
+      "depthCounts": {
+        "4": 9,
+        "3": 4,
+        "5": 7
+      },
+      "fallbacks": 0,
+      "limited": 12
+    },
+    "graph": {
+      "nodes": 225130,
+      "ms": 14792.76,
+      "depthMean": 4.15,
+      "depthCounts": {
+        "4": 9,
+        "3": 4,
+        "5": 7
+      },
+      "fallbacks": 0,
+      "limited": 12
+    },
+    "direct_vs_baseline": {
+      "nodes": {
+        "deltaPct": -3.95,
+        "medianPct": 0.0,
+        "better": 6,
+        "bootstrap95Pct": [
+          -9.85,
+          0.65
+        ]
+      },
+      "ms": {
+        "deltaPct": 6.63,
+        "medianPct": 10.28,
+        "better": 5,
+        "bootstrap95Pct": [
+          0.29,
+          13.05
+        ]
+      }
+    },
+    "graph_vs_baseline": {
+      "nodes": {
+        "deltaPct": -3.95,
+        "medianPct": 0.0,
+        "better": 6,
+        "bootstrap95Pct": [
+          -9.85,
+          0.65
+        ]
+      },
+      "ms": {
+        "deltaPct": -1.48,
+        "medianPct": 2.82,
+        "better": 9,
+        "bootstrap95Pct": [
+          -8.87,
+          4.77
+        ]
+      }
+    },
+    "graph_vs_direct": {
+      "nodes": {
+        "deltaPct": 0.0,
+        "medianPct": 0.0,
+        "better": 0,
+        "bootstrap95Pct": [
+          0.0,
+          0.0
+        ]
+      },
+      "ms": {
+        "deltaPct": -7.61,
+        "medianPct": -8.58,
+        "better": 18,
+        "bootstrap95Pct": [
+          -10.93,
+          -4.17
+        ]
+      }
+    },
+    "allComplete": {
+      "positions": 6,
+      "baseline": {
+        "nodes": 38720,
+        "ms": 1598.63,
+        "depthMean": 5,
+        "depthCounts": {
+          "5": 6
+        },
+        "fallbacks": 0,
+        "limited": 0
+      },
+      "direct": {
+        "nodes": 32219,
+        "ms": 1415.23,
+        "depthMean": 5,
+        "depthCounts": {
+          "5": 6
+        },
+        "fallbacks": 0,
+        "limited": 0
+      },
+      "graph": {
+        "nodes": 32219,
+        "ms": 1273.02,
+        "depthMean": 5,
+        "depthCounts": {
+          "5": 6
+        },
+        "fallbacks": 0,
+        "limited": 0
+      },
+      "direct_vs_baseline": {
+        "nodes": {
+          "deltaPct": -16.79,
+          "medianPct": -9.56,
+          "better": 4,
+          "bootstrap95Pct": [
+            -34.76,
+            7.83
+          ]
+        },
+        "ms": {
+          "deltaPct": -11.47,
+          "medianPct": 4.16,
+          "better": 2,
+          "bootstrap95Pct": [
+            -31.02,
+            7.06
+          ]
+        }
+      },
+      "graph_vs_baseline": {
+        "nodes": {
+          "deltaPct": -16.79,
+          "medianPct": -9.56,
+          "better": 4,
+          "bootstrap95Pct": [
+            -34.76,
+            7.83
+          ]
+        },
+        "ms": {
+          "deltaPct": -20.37,
+          "medianPct": -5.22,
+          "better": 4,
+          "bootstrap95Pct": [
+            -37.16,
+            -2.11
+          ]
+        }
+      },
+      "graph_vs_direct": {
+        "nodes": {
+          "deltaPct": 0.0,
+          "medianPct": 0.0,
+          "better": 0,
+          "bootstrap95Pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "ms": {
+          "deltaPct": -10.05,
+          "medianPct": -9.78,
+          "better": 6,
+          "bootstrap95Pct": [
+            -12.32,
+            -7.3
+          ]
+        }
+      }
+    },
+    "scoreParityComplete": 6,
+    "sameMoveAll": 19
+  },
+  "timed": {
+    "positions": 20,
+    "baseline": {
+      "nodes": 53085,
+      "ms": 2612.04,
+      "depthMean": 3.15,
+      "depthCounts": {
+        "3": 9,
+        "1": 1,
+        "2": 4,
+        "4": 3,
+        "5": 3
+      },
+      "fallbacks": 0,
+      "limited": 16
+    },
+    "direct": {
+      "nodes": 46917,
+      "ms": 2612.34,
+      "depthMean": 3.25,
+      "depthCounts": {
+        "3": 11,
+        "1": 1,
+        "2": 2,
+        "4": 3,
+        "5": 3
+      },
+      "fallbacks": 0,
+      "limited": 16
+    },
+    "graph": {
+      "nodes": 50541,
+      "ms": 2584.71,
+      "depthMean": 3.25,
+      "depthCounts": {
+        "3": 11,
+        "1": 1,
+        "2": 2,
+        "4": 3,
+        "5": 3
+      },
+      "fallbacks": 0,
+      "limited": 16
+    },
+    "direct_vs_baseline": {
+      "nodes": {
+        "deltaPct": -11.62,
+        "medianPct": -9.0,
+        "better": 17,
+        "bootstrap95Pct": [
+          -14.79,
+          -7.92
+        ]
+      },
+      "ms": {
+        "deltaPct": 0.01,
+        "medianPct": -0.0,
+        "better": 12,
+        "bootstrap95Pct": [
+          -1.97,
+          2.28
+        ]
+      }
+    },
+    "graph_vs_baseline": {
+      "nodes": {
+        "deltaPct": -4.79,
+        "medianPct": -3.37,
+        "better": 16,
+        "bootstrap95Pct": [
+          -8.33,
+          -1.61
+        ]
+      },
+      "ms": {
+        "deltaPct": -1.05,
+        "medianPct": 0.0,
+        "better": 9,
+        "bootstrap95Pct": [
+          -2.95,
+          0.42
+        ]
+      }
+    },
+    "graph_vs_direct": {
+      "nodes": {
+        "deltaPct": 7.72,
+        "medianPct": 6.43,
+        "better": 0,
+        "bootstrap95Pct": [
+          5.13,
+          10.32
+        ]
+      },
+      "ms": {
+        "deltaPct": -1.06,
+        "medianPct": -0.0,
+        "better": 12,
+        "bootstrap95Pct": [
+          -2.59,
+          -0.06
+        ]
+      }
+    }
+  },
+  "quality": {
+    "positions": 20,
+    "pairedComparableCp": 17,
+    "meanLossCp": {
+      "baseline": 9.35,
+      "direct": 9.35,
+      "graph": 9.35
+    },
+    "differentMoves": 0,
+    "missedMate": {
+      "baseline": 1,
+      "direct": 1,
+      "graph": 1
+    },
+    "newLosingMate": {
+      "baseline": 0,
+      "direct": 0,
+      "graph": 0
+    }
+  }
+}

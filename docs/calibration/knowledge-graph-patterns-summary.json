@@ -1,0 +1,132 @@
+{
+  "totals": {
+    "positions": 44,
+    "legalMoves": 1388,
+    "patternMoves": 262,
+    "motifs": {
+      "relative-pin": 141,
+      "skewer": 49,
+      "fork": 95,
+      "absolute-pin": 34,
+      "discovered-attack": 12
+    },
+    "captureOrCheck": 187,
+    "union": 358,
+    "mates": 5
+  },
+  "positionsWithPatterns": 39,
+  "allBestMoveCoverage": {
+    "positions": 43,
+    "patterns": 15,
+    "captureOrCheck": 30,
+    "union": 34
+  },
+  "completedDepth3Coverage": {
+    "positions": 35,
+    "patterns": 13,
+    "captureOrCheck": 23,
+    "union": 26
+  },
+  "byCategory": {
+    "holdout-control": {
+      "positions": 12,
+      "legalMoves": 297,
+      "patternMoves": 47,
+      "motifs": {
+        "relative-pin": 31,
+        "absolute-pin": 10,
+        "discovered-attack": 5,
+        "skewer": 4,
+        "fork": 10
+      },
+      "captureOrCheck": 25,
+      "union": 66,
+      "mates": 0
+    },
+    "synthetic-tactical": {
+      "positions": 24,
+      "legalMoves": 853,
+      "patternMoves": 170,
+      "motifs": {
+        "relative-pin": 74,
+        "absolute-pin": 24,
+        "fork": 72,
+        "skewer": 38,
+        "discovered-attack": 7
+      },
+      "captureOrCheck": 142,
+      "union": 239,
+      "mates": 3
+    },
+    "user-tactical": {
+      "positions": 8,
+      "legalMoves": 238,
+      "patternMoves": 45,
+      "motifs": {
+        "relative-pin": 36,
+        "skewer": 7,
+        "fork": 13
+      },
+      "captureOrCheck": 20,
+      "union": 53,
+      "mates": 2
+    }
+  },
+  "forkWitnesses": {
+    "total": 95,
+    "confirmed": 6,
+    "confirmedMate": 1,
+    "confirmedMaterial": 5,
+    "notConfirmed": 89
+  },
+  "example": {
+    "fen": "1k1r1b1r/2p1p1pp/4B3/pp3p2/3N4/5P2/P6P/R1BQK1R1 w Q - 3 21",
+    "move": {
+      "from": "d4",
+      "to": "c6"
+    },
+    "patterns": [
+      {
+        "kind": "fork",
+        "actor": "c6",
+        "targets": [
+          "d8",
+          "b8"
+        ]
+      },
+      {
+        "kind": "discovered-attack",
+        "actor": "d1",
+        "targets": [
+          "d8"
+        ]
+      }
+    ],
+    "witness": {
+      "guaranteed": true,
+      "worstGainCp": 500,
+      "replies": 2,
+      "refutation": null
+    }
+  },
+  "mateExamples": [
+    {
+      "id": "user-ply-22",
+      "fen": "r2qkb1r/1pp1p1pp/8/p3Np2/3P4/1B6/P1P2PbP/R1BQK2R w KQkq - 0 12",
+      "move": {
+        "from": "b3",
+        "to": "f7"
+      },
+      "mate": true
+    },
+    {
+      "id": "user-ply-24",
+      "fen": "r2qkb1r/1pp1p1pp/8/p3Np2/3Pb3/1B6/P1P2P1P/R1BQK1R1 w Qkq - 2 13",
+      "move": {
+        "from": "b3",
+        "to": "f7"
+      },
+      "mate": true
+    }
+  ]
+}

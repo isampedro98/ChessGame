@@ -1,0 +1,1205 @@
+{
+  "seed": 20261230,
+  "puzzles": [
+    {
+      "id": "sparse-mate2-1",
+      "category": "sparse-mate2",
+      "fen": "1N6/k7/8/2K1Q2N/8/2p5/3R4/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "e5c7"
+      ],
+      "pieces": 7,
+      "legalMoves": 48,
+      "attempt": 2
+    },
+    {
+      "id": "sparse-mate1-1",
+      "category": "sparse-mate1",
+      "fen": "8/8/8/6B1/8/2pp4/k4q2/2Kn4 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f2c2"
+      ],
+      "pieces": 7,
+      "legalMoves": 29,
+      "attempt": 33
+    },
+    {
+      "id": "sparse-mate1-2",
+      "category": "sparse-mate1",
+      "fen": "8/4b3/3b4/1r1k4/8/7R/4q3/6K1 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "b5b1"
+      ],
+      "pieces": 7,
+      "legalMoves": 49,
+      "attempt": 37
+    },
+    {
+      "id": "sparse-mate1-3",
+      "category": "sparse-mate1",
+      "fen": "8/8/3b3b/8/2R5/3q4/nk6/4K3 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "d6g3"
+      ],
+      "pieces": 7,
+      "legalMoves": 45,
+      "attempt": 49
+    },
+    {
+      "id": "sparse-mate2-2",
+      "category": "sparse-mate2",
+      "fen": "2k5/7P/8/1Q6/R1K5/7N/2n5/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "h7h8QUEEN"
+      ],
+      "pieces": 7,
+      "legalMoves": 39,
+      "attempt": 52
+    },
+    {
+      "id": "sparse-mate2-3",
+      "category": "sparse-mate2",
+      "fen": "4k3/2b5/1K6/4N1Q1/8/6RN/8/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "b6c7"
+      ],
+      "pieces": 7,
+      "legalMoves": 7,
+      "attempt": 60
+    },
+    {
+      "id": "sparse-mate1-4",
+      "category": "sparse-mate1",
+      "fen": "1k6/2p5/8/Q1KB4/4B3/8/2P5/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "a5a8"
+      ],
+      "pieces": 7,
+      "legalMoves": 37,
+      "attempt": 68
+    },
+    {
+      "id": "sparse-mate1-5",
+      "category": "sparse-mate1",
+      "fen": "8/8/2P5/4q2p/2r1k3/8/6r1/7K b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "e5h2"
+      ],
+      "pieces": 7,
+      "legalMoves": 52,
+      "attempt": 73
+    },
+    {
+      "id": "sparse-mate2-4",
+      "category": "sparse-mate2",
+      "fen": "8/1R6/8/k7/2q1n3/6r1/b7/K7 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "c4c1"
+      ],
+      "pieces": 7,
+      "legalMoves": 45,
+      "attempt": 117
+    },
+    {
+      "id": "sparse-mate1-6",
+      "category": "sparse-mate1",
+      "fen": "2Q4B/3B1k2/8/4K3/8/3Bp3/8/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "c8e8"
+      ],
+      "pieces": 7,
+      "legalMoves": 42,
+      "attempt": 120
+    },
+    {
+      "id": "sparse-mate1-7",
+      "category": "sparse-mate1",
+      "fen": "8/8/6n1/1kb5/2b3P1/3q4/8/4K3 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "d3e2"
+      ],
+      "pieces": 7,
+      "legalMoves": 49,
+      "attempt": 123
+    },
+    {
+      "id": "sparse-mate2-5",
+      "category": "sparse-mate2",
+      "fen": "8/5B1k/3QK3/8/2p5/R3P3/8/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "e6f6"
+      ],
+      "pieces": 7,
+      "legalMoves": 41,
+      "attempt": 124
+    },
+    {
+      "id": "sparse-mate1-8",
+      "category": "sparse-mate1",
+      "fen": "6k1/8/1n1Q3K/3PN3/2P5/8/8/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "d6d8"
+      ],
+      "pieces": 7,
+      "legalMoves": 25,
+      "attempt": 130
+    },
+    {
+      "id": "sparse-mate1-9",
+      "category": "sparse-mate1",
+      "fen": "8/8/3P4/3q4/8/2bk4/5r2/2K3b1 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f2f1"
+      ],
+      "pieces": 7,
+      "legalMoves": 53,
+      "attempt": 133
+    },
+    {
+      "id": "sparse-mate1-10",
+      "category": "sparse-mate1",
+      "fen": "8/8/3N2p1/5q1k/7n/8/5r2/7K b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f5b1"
+      ],
+      "pieces": 7,
+      "legalMoves": 36,
+      "attempt": 143
+    },
+    {
+      "id": "sparse-mate2-6",
+      "category": "sparse-mate2",
+      "fen": "8/8/6n1/8/1q5r/8/Knk4R/8 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "h4h2"
+      ],
+      "pieces": 7,
+      "legalMoves": 6,
+      "attempt": 151
+    },
+    {
+      "id": "sparse-mate1-11",
+      "category": "sparse-mate1",
+      "fen": "3k4/3P3Q/6K1/2Bp4/8/8/7P/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "c5b6"
+      ],
+      "pieces": 7,
+      "legalMoves": 29,
+      "attempt": 154
+    },
+    {
+      "id": "sparse-mate2-7",
+      "category": "sparse-mate2",
+      "fen": "6k1/8/1n3Q2/3RK3/8/5PN1/8/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "d5d8"
+      ],
+      "pieces": 7,
+      "legalMoves": 39,
+      "attempt": 156
+    },
+    {
+      "id": "sparse-mate2-8",
+      "category": "sparse-mate2",
+      "fen": "8/8/4n2r/3q4/R7/3k4/4nK2/8 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "h6h2"
+      ],
+      "pieces": 7,
+      "legalMoves": 47,
+      "attempt": 163
+    },
+    {
+      "id": "sparse-mate1-12",
+      "category": "sparse-mate1",
+      "fen": "2k5/8/3R3B/4K3/4Q3/5B2/5n2/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "e4b7"
+      ],
+      "pieces": 7,
+      "legalMoves": 52,
+      "attempt": 164
+    },
+    {
+      "id": "sparse-mate1-13",
+      "category": "sparse-mate1",
+      "fen": "7k/8/P1P3Q1/5RK1/8/3p4/8/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f5f8"
+      ],
+      "pieces": 7,
+      "legalMoves": 30,
+      "attempt": 196
+    },
+    {
+      "id": "sparse-mate2-9",
+      "category": "sparse-mate2",
+      "fen": "8/8/6b1/8/kqb2N2/3p4/8/K7 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "b4b3"
+      ],
+      "pieces": 7,
+      "legalMoves": 35,
+      "attempt": 197
+    },
+    {
+      "id": "sparse-mate2-10",
+      "category": "sparse-mate2",
+      "fen": "4B3/4k3/8/R1K5/P5Q1/4r3/8/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "g4g7"
+      ],
+      "pieces": 7,
+      "legalMoves": 39,
+      "attempt": 204
+    },
+    {
+      "id": "sparse-mate1-14",
+      "category": "sparse-mate1",
+      "fen": "8/8/4n1p1/8/4k2n/3R1q2/8/6K1 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f3g2"
+      ],
+      "pieces": 7,
+      "legalMoves": 32,
+      "attempt": 207
+    },
+    {
+      "id": "sparse-mate2-11",
+      "category": "sparse-mate2",
+      "fen": "8/5P2/6n1/6kq/8/2r4p/8/4K3 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "c3c2"
+      ],
+      "pieces": 7,
+      "legalMoves": 34,
+      "attempt": 217
+    },
+    {
+      "id": "sparse-mate2-12",
+      "category": "sparse-mate2",
+      "fen": "8/3n4/8/1q6/r7/6r1/kR6/3K4 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "b5b2"
+      ],
+      "pieces": 7,
+      "legalMoves": 4,
+      "attempt": 241
+    },
+    {
+      "id": "sparse-mate1-15",
+      "category": "sparse-mate1",
+      "fen": "8/8/2p5/2kB4/8/7r/5q2/1K1n4 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f2b2"
+      ],
+      "pieces": 7,
+      "legalMoves": 44,
+      "attempt": 257
+    },
+    {
+      "id": "sparse-mate2-13",
+      "category": "sparse-mate2",
+      "fen": "4k3/7K/4nQ2/2N4N/8/2B5/8/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "f6e6"
+      ],
+      "pieces": 7,
+      "legalMoves": 41,
+      "attempt": 262
+    },
+    {
+      "id": "sparse-mate1-16",
+      "category": "sparse-mate1",
+      "fen": "8/8/8/3r2k1/2P5/1n5q/7p/7K b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "d5d1"
+      ],
+      "pieces": 7,
+      "legalMoves": 43,
+      "attempt": 265
+    },
+    {
+      "id": "sparse-mate2-14",
+      "category": "sparse-mate2",
+      "fen": "8/5b2/6r1/1N3k2/6b1/8/q7/2K5 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "g6c6"
+      ],
+      "pieces": 7,
+      "legalMoves": 46,
+      "attempt": 279
+    },
+    {
+      "id": "sparse-mate2-15",
+      "category": "sparse-mate2",
+      "fen": "8/8/7R/3k2r1/3b4/5q2/3K4/6n1 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "g5g2"
+      ],
+      "pieces": 7,
+      "legalMoves": 48,
+      "attempt": 287
+    },
+    {
+      "id": "sparse-mate1-17",
+      "category": "sparse-mate1",
+      "fen": "8/8/8/8/6B1/1r1k2q1/1r4r1/2K5 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "b2b1"
+      ],
+      "pieces": 7,
+      "legalMoves": 37,
+      "attempt": 303
+    },
+    {
+      "id": "sparse-mate1-18",
+      "category": "sparse-mate1",
+      "fen": "8/4k2N/4N3/2N5/1K1Q4/r7/8/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "d4d7"
+      ],
+      "pieces": 7,
+      "legalMoves": 41,
+      "attempt": 310
+    },
+    {
+      "id": "sparse-mate1-19",
+      "category": "sparse-mate1",
+      "fen": "8/8/2p2P2/r7/1k2q3/8/1K6/n7 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "e4c2"
+      ],
+      "pieces": 7,
+      "legalMoves": 42,
+      "attempt": 327
+    },
+    {
+      "id": "sparse-mate2-16",
+      "category": "sparse-mate2",
+      "fen": "8/8/b7/6p1/2k3P1/2p5/2q5/4K3 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "c2g2"
+      ],
+      "pieces": 7,
+      "legalMoves": 27,
+      "attempt": 331
+    },
+    {
+      "id": "sparse-mate1-20",
+      "category": "sparse-mate1",
+      "fen": "8/8/8/7P/5q2/3nn2b/5k2/7K b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "h3g2"
+      ],
+      "pieces": 7,
+      "legalMoves": 46,
+      "attempt": 335
+    },
+    {
+      "id": "sparse-mate1-21",
+      "category": "sparse-mate1",
+      "fen": "8/7B/3n4/7k/3b4/4r1q1/8/7K b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "e3e1"
+      ],
+      "pieces": 7,
+      "legalMoves": 49,
+      "attempt": 351
+    },
+    {
+      "id": "sparse-mate1-22",
+      "category": "sparse-mate1",
+      "fen": "7k/7B/4B1Q1/3P2K1/8/4n3/8/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "g6g8"
+      ],
+      "pieces": 7,
+      "legalMoves": 26,
+      "attempt": 352
+    },
+    {
+      "id": "sparse-mate1-23",
+      "category": "sparse-mate1",
+      "fen": "8/8/4n3/2p4r/8/8/2kq1P2/K7 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "d2a5"
+      ],
+      "pieces": 7,
+      "legalMoves": 42,
+      "attempt": 365
+    },
+    {
+      "id": "sparse-mate2-17",
+      "category": "sparse-mate2",
+      "fen": "6k1/8/4K3/N7/2BQ4/8/1R1r4/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "e6f6"
+      ],
+      "pieces": 7,
+      "legalMoves": 49,
+      "attempt": 378
+    },
+    {
+      "id": "sparse-mate2-18",
+      "category": "sparse-mate2",
+      "fen": "8/8/3n4/8/3p4/3q1k2/R7/4K2n b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "d3b1"
+      ],
+      "pieces": 7,
+      "legalMoves": 32,
+      "attempt": 381
+    },
+    {
+      "id": "sparse-mate1-24",
+      "category": "sparse-mate1",
+      "fen": "8/8/8/4n3/2qp4/4k3/6Rr/6K1 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "e5f3"
+      ],
+      "pieces": 7,
+      "legalMoves": 40,
+      "attempt": 389
+    },
+    {
+      "id": "sparse-mate1-25",
+      "category": "sparse-mate1",
+      "fen": "5k2/8/2B2K2/B6p/4Q2R/8/8/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "e4e8"
+      ],
+      "pieces": 7,
+      "legalMoves": 48,
+      "attempt": 396
+    },
+    {
+      "id": "sparse-mate2-19",
+      "category": "sparse-mate2",
+      "fen": "8/8/5P2/7n/2p5/p2k4/1q6/5K2 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "a3a2"
+      ],
+      "pieces": 7,
+      "legalMoves": 32,
+      "attempt": 405
+    },
+    {
+      "id": "sparse-mate2-20",
+      "category": "sparse-mate2",
+      "fen": "6k1/1r5N/3Q4/3K4/6P1/1B6/8/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "d6f8"
+      ],
+      "pieces": 7,
+      "legalMoves": 36,
+      "attempt": 416
+    },
+    {
+      "id": "sparse-mate2-21",
+      "category": "sparse-mate2",
+      "fen": "8/5P2/1p6/5q2/8/4k1nn/7K/8 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "g3f1"
+      ],
+      "pieces": 7,
+      "legalMoves": 41,
+      "attempt": 439
+    },
+    {
+      "id": "sparse-mate2-22",
+      "category": "sparse-mate2",
+      "fen": "5k2/8/4RK2/2P2r2/4Q3/8/N7/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "e4f5"
+      ],
+      "pieces": 7,
+      "legalMoves": 3,
+      "attempt": 492
+    },
+    {
+      "id": "sparse-mate2-23",
+      "category": "sparse-mate2",
+      "fen": "8/8/4p3/2q5/1r4p1/8/2kR4/K7 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "c2d2"
+      ],
+      "pieces": 7,
+      "legalMoves": 4,
+      "attempt": 495
+    },
+    {
+      "id": "sparse-mate2-24",
+      "category": "sparse-mate2",
+      "fen": "8/8/8/1r4k1/1r6/2q5/7R/n2K4 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "b4b1"
+      ],
+      "pieces": 7,
+      "legalMoves": 47,
+      "attempt": 503
+    },
+    {
+      "id": "sparse-mate2-25",
+      "category": "sparse-mate2",
+      "fen": "8/8/8/4q2n/3k2r1/3N4/8/b2K4 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "d4d3"
+      ],
+      "pieces": 7,
+      "legalMoves": 44,
+      "attempt": 555
+    },
+    {
+      "id": "dense-mate1-1",
+      "category": "dense-mate1",
+      "fen": "8/3b4/N2p4/NP5p/8/1bpkPB2/5qPp/1K2b3 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f2b2"
+      ],
+      "pieces": 16,
+      "legalMoves": 39,
+      "attempt": 3
+    },
+    {
+      "id": "dense-mate2-1",
+      "category": "dense-mate2",
+      "fen": "8/P3n3/1n2R3/6P1/R2b2k1/1b2pqB1/n2R1b1K/8 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "f3g3"
+      ],
+      "pieces": 16,
+      "legalMoves": 44,
+      "attempt": 7
+    },
+    {
+      "id": "dense-mate1-2",
+      "category": "dense-mate1",
+      "fen": "8/R1b4P/4n3/p5R1/1kqBn1n1/1p1P3N/4r3/3K4 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "c4c2"
+      ],
+      "pieces": 16,
+      "legalMoves": 52,
+      "attempt": 19
+    },
+    {
+      "id": "dense-mate2-2",
+      "category": "dense-mate2",
+      "fen": "8/3b2N1/7P/n1p1B3/1k5r/1Pp2b2/1N1Nb2q/4K3 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "h2g1"
+      ],
+      "pieces": 16,
+      "legalMoves": 50,
+      "attempt": 43
+    },
+    {
+      "id": "dense-mate1-3",
+      "category": "dense-mate1",
+      "fen": "1Bk5/n2nR3/8/1Q3Rn1/2K2PN1/8/2n1BBnp/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "e7e8"
+      ],
+      "pieces": 16,
+      "legalMoves": 57,
+      "attempt": 48
+    },
+    {
+      "id": "dense-mate1-4",
+      "category": "dense-mate1",
+      "fen": "8/1r2N3/4P1b1/1R6/1N3kp1/P1r1pq2/1p1Br3/6K1 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f3g2"
+      ],
+      "pieces": 16,
+      "legalMoves": 48,
+      "attempt": 69
+    },
+    {
+      "id": "dense-mate1-5",
+      "category": "dense-mate1",
+      "fen": "6k1/1Bn1p1r1/1N6/3RB3/5BQK/p4P2/1P4bp/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "g4g7"
+      ],
+      "pieces": 16,
+      "legalMoves": 48,
+      "attempt": 78
+    },
+    {
+      "id": "dense-mate1-6",
+      "category": "dense-mate1",
+      "fen": "8/6p1/2p1PRP1/1b6/1p1r3P/2qn1R2/3kP2b/1K6 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "c3b2"
+      ],
+      "pieces": 16,
+      "legalMoves": 40,
+      "attempt": 87
+    },
+    {
+      "id": "dense-mate1-7",
+      "category": "dense-mate1",
+      "fen": "4R3/3k4/b1bB2K1/3nP1Q1/1n6/Rb2N2P/2n3R1/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "g5d8"
+      ],
+      "pieces": 16,
+      "legalMoves": 54,
+      "attempt": 96
+    },
+    {
+      "id": "dense-mate1-8",
+      "category": "dense-mate1",
+      "fen": "8/4r3/P2R3n/2q3P1/n2P2nP/p1p4k/3rP3/5K2 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "d2d1"
+      ],
+      "pieces": 16,
+      "legalMoves": 50,
+      "attempt": 101
+    },
+    {
+      "id": "dense-mate2-3",
+      "category": "dense-mate2",
+      "fen": "8/8/1r1b4/1N3qP1/1n2rpB1/3p1N1P/1kr1P3/4K3 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "c2c1"
+      ],
+      "pieces": 16,
+      "legalMoves": 53,
+      "attempt": 139
+    },
+    {
+      "id": "dense-mate2-4",
+      "category": "dense-mate2",
+      "fen": "4k3/1RB5/4NP2/2R2QK1/1p6/1p5r/1p2NPbn/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "b7b8"
+      ],
+      "pieces": 16,
+      "legalMoves": 51,
+      "attempt": 158
+    },
+    {
+      "id": "dense-mate2-5",
+      "category": "dense-mate2",
+      "fen": "8/B1P5/4p3/Rr2P1b1/r4B2/2b1kb2/n1K1P3/6q1 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "e3e2"
+      ],
+      "pieces": 16,
+      "legalMoves": 3,
+      "attempt": 173
+    },
+    {
+      "id": "dense-mate1-9",
+      "category": "dense-mate1",
+      "fen": "8/pn4R1/1RrpP2b/2n3N1/4n3/1P1P1q2/1k6/4K3 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "c5d3"
+      ],
+      "pieces": 16,
+      "legalMoves": 47,
+      "attempt": 175
+    },
+    {
+      "id": "dense-mate1-10",
+      "category": "dense-mate1",
+      "fen": "5k2/2B2p2/2Nb1P2/rRPP4/3K1p1Q/1P4r1/4b3/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "b5b8"
+      ],
+      "pieces": 16,
+      "legalMoves": 31,
+      "attempt": 188
+    },
+    {
+      "id": "dense-mate2-6",
+      "category": "dense-mate2",
+      "fen": "8/3R4/2r1R1pP/3p1p2/3N1qk1/2b2rrN/3P4/7K b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "g3h3"
+      ],
+      "pieces": 16,
+      "legalMoves": 35,
+      "attempt": 205
+    },
+    {
+      "id": "dense-mate1-11",
+      "category": "dense-mate1",
+      "fen": "1k6/2b3p1/2BRP3/3Q1b2/1KP1p2R/R2Rp3/6b1/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "a3a8"
+      ],
+      "pieces": 16,
+      "legalMoves": 47,
+      "attempt": 206
+    },
+    {
+      "id": "dense-mate2-7",
+      "category": "dense-mate2",
+      "fen": "8/7k/2p2B1p/2B1KN1b/3R1pRQ/5B2/r4bP1/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "d4d7"
+      ],
+      "pieces": 16,
+      "legalMoves": 53,
+      "attempt": 216
+    },
+    {
+      "id": "dense-mate1-12",
+      "category": "dense-mate1",
+      "fen": "8/N1pB4/2nBn3/r1P2r2/1r6/k2r2R1/1P4q1/2K5 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "g2b2"
+      ],
+      "pieces": 16,
+      "legalMoves": 5,
+      "attempt": 225
+    },
+    {
+      "id": "dense-mate2-8",
+      "category": "dense-mate2",
+      "fen": "8/1n5R/b4P1P/Bq2nr2/6p1/2p1k3/3rR2B/2K5 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "e3e2"
+      ],
+      "pieces": 16,
+      "legalMoves": 6,
+      "attempt": 229
+    },
+    {
+      "id": "dense-mate1-13",
+      "category": "dense-mate1",
+      "fen": "7k/P7/1P1r2Rp/5BKQ/B3p3/2P1r3/2Ppp3/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "h5h6"
+      ],
+      "pieces": 16,
+      "legalMoves": 6,
+      "attempt": 232
+    },
+    {
+      "id": "dense-mate2-9",
+      "category": "dense-mate2",
+      "fen": "1k6/4P1N1/B2KQ1p1/2pn3b/4bP2/R2B2B1/3p4/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "e6c8"
+      ],
+      "pieces": 16,
+      "legalMoves": 45,
+      "attempt": 246
+    },
+    {
+      "id": "dense-mate1-14",
+      "category": "dense-mate1",
+      "fen": "4k3/Q1K1bRP1/4p1Br/4n1Pp/4B1B1/6r1/3R4/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f7f8"
+      ],
+      "pieces": 16,
+      "legalMoves": 67,
+      "attempt": 248
+    },
+    {
+      "id": "dense-mate2-10",
+      "category": "dense-mate2",
+      "fen": "8/1n3N2/7N/n1p3b1/P2qn3/N4Nn1/2k1b1P1/4K3 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "c2c1"
+      ],
+      "pieces": 16,
+      "legalMoves": 5,
+      "attempt": 249
+    },
+    {
+      "id": "dense-mate2-11",
+      "category": "dense-mate2",
+      "fen": "8/2B2p2/1R3n1r/Pb6/3q4/2Rr1k1r/r2P1N2/3K4 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "h3h1"
+      ],
+      "pieces": 16,
+      "legalMoves": 52,
+      "attempt": 251
+    },
+    {
+      "id": "dense-mate1-15",
+      "category": "dense-mate1",
+      "fen": "5k2/1r1Pp3/2KR4/P2p4/4QNRp/1pP2p2/5N2/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "e4f5"
+      ],
+      "pieces": 16,
+      "legalMoves": 52,
+      "attempt": 252
+    },
+    {
+      "id": "dense-mate2-12",
+      "category": "dense-mate2",
+      "fen": "2Q5/RPK1kb1b/N3P3/4Br2/5p2/3p1N2/1pN5/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "c8d8"
+      ],
+      "pieces": 16,
+      "legalMoves": 41,
+      "attempt": 282
+    },
+    {
+      "id": "dense-mate2-13",
+      "category": "dense-mate2",
+      "fen": "k7/B4p2/r4bB1/RKQ1P1N1/2p2N2/8/1R2b1b1/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "c5c8"
+      ],
+      "pieces": 16,
+      "legalMoves": 55,
+      "attempt": 298
+    },
+    {
+      "id": "dense-mate2-14",
+      "category": "dense-mate2",
+      "fen": "k7/8/1BK4N/rp1N2Pr/2Q1n1r1/2P3pP/P7/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "d5c7"
+      ],
+      "pieces": 16,
+      "legalMoves": 36,
+      "attempt": 338
+    },
+    {
+      "id": "dense-mate2-15",
+      "category": "dense-mate2",
+      "fen": "3N2k1/4r3/5KN1/N1p5/B3PQ1n/3r1p2/3R1rP1/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "g6e7"
+      ],
+      "pieces": 16,
+      "legalMoves": 46,
+      "attempt": 342
+    },
+    {
+      "id": "dense-mate2-16",
+      "category": "dense-mate2",
+      "fen": "8/bP6/3bn3/6p1/4Bq1R/1P2npPP/n3k2K/8 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "f4g3"
+      ],
+      "pieces": 16,
+      "legalMoves": 46,
+      "attempt": 345
+    },
+    {
+      "id": "dense-mate1-16",
+      "category": "dense-mate1",
+      "fen": "8/rR6/np6/2q1Nb2/5R2/b2p2B1/2B1p1kB/4K3 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "c5c3"
+      ],
+      "pieces": 16,
+      "legalMoves": 39,
+      "attempt": 361
+    },
+    {
+      "id": "dense-mate1-17",
+      "category": "dense-mate1",
+      "fen": "2k5/2PrnK2/2RB4/4p1N1/nQ1n2N1/4P2N/1p6/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "b4b8"
+      ],
+      "pieces": 16,
+      "legalMoves": 43,
+      "attempt": 362
+    },
+    {
+      "id": "dense-mate1-18",
+      "category": "dense-mate1",
+      "fen": "8/1QPkp2B/N1p5/2P5/b5K1/4r1pn/1PN3P1/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "c7c8QUEEN"
+      ],
+      "pieces": 16,
+      "legalMoves": 33,
+      "attempt": 388
+    },
+    {
+      "id": "dense-mate1-19",
+      "category": "dense-mate1",
+      "fen": "8/3BN1b1/5pn1/1Pr4q/7p/5B1r/B2kr2P/6K1 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "c5c1"
+      ],
+      "pieces": 16,
+      "legalMoves": 49,
+      "attempt": 393
+    },
+    {
+      "id": "dense-mate1-20",
+      "category": "dense-mate1",
+      "fen": "8/p1pP4/N4BP1/4np2/k3b3/B7/2qpB2r/K7 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "c2b1"
+      ],
+      "pieces": 16,
+      "legalMoves": 47,
+      "attempt": 399
+    },
+    {
+      "id": "dense-mate2-17",
+      "category": "dense-mate2",
+      "fen": "8/N3B3/2n3Br/2Pp2q1/2r3NP/3b4/5k1r/1b1K4 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "g5g4"
+      ],
+      "pieces": 16,
+      "legalMoves": 7,
+      "attempt": 411
+    },
+    {
+      "id": "dense-mate1-21",
+      "category": "dense-mate1",
+      "fen": "4k3/RK1pn3/6pP/8/3BBQ2/2B2Rr1/2bb3P/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f4f8"
+      ],
+      "pieces": 16,
+      "legalMoves": 55,
+      "attempt": 414
+    },
+    {
+      "id": "dense-mate1-22",
+      "category": "dense-mate1",
+      "fen": "6k1/2PrQR1r/nr6/4BB1K/2n2R2/N2R4/4r3/8 w - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "f5h7"
+      ],
+      "pieces": 16,
+      "legalMoves": 4,
+      "attempt": 418
+    },
+    {
+      "id": "dense-mate1-23",
+      "category": "dense-mate1",
+      "fen": "8/n4P2/2P2R1R/p2r1pbq/2R3N1/b5k1/6p1/6K1 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "d5d1"
+      ],
+      "pieces": 16,
+      "legalMoves": 41,
+      "attempt": 425
+    },
+    {
+      "id": "dense-mate1-24",
+      "category": "dense-mate1",
+      "fen": "8/2n3p1/5r2/6N1/1rr1B1NR/2k4b/1P1q1nP1/K7 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "d2b2"
+      ],
+      "pieces": 16,
+      "legalMoves": 4,
+      "attempt": 427
+    },
+    {
+      "id": "dense-mate2-18",
+      "category": "dense-mate2",
+      "fen": "8/1b3B2/1R4r1/br2rr2/2P4q/4N1kR/1P1r4/6K1 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "g3h3"
+      ],
+      "pieces": 16,
+      "legalMoves": 3,
+      "attempt": 443
+    },
+    {
+      "id": "dense-mate1-25",
+      "category": "dense-mate1",
+      "fen": "8/6n1/1pp5/3k4/PB5B/1P2qN1P/K4nnr/1r6 b - - 0 1",
+      "mateIn": 1,
+      "solutions": [
+        "e3b3"
+      ],
+      "pieces": 16,
+      "legalMoves": 46,
+      "attempt": 451
+    },
+    {
+      "id": "dense-mate2-19",
+      "category": "dense-mate2",
+      "fen": "8/3rNn1n/2P2Pp1/1b1q4/7P/4nN1k/R2r4/6K1 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "d5f3"
+      ],
+      "pieces": 16,
+      "legalMoves": 57,
+      "attempt": 473
+    },
+    {
+      "id": "dense-mate2-20",
+      "category": "dense-mate2",
+      "fen": "3k4/PK4QP/1p1n1N2/N3n3/2P5/1PP5/b1r2n2/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "b7b8"
+      ],
+      "pieces": 16,
+      "legalMoves": 4,
+      "attempt": 498
+    },
+    {
+      "id": "dense-mate2-21",
+      "category": "dense-mate2",
+      "fen": "8/3B2k1/2n1RNr1/5rQ1/1nN3RK/3P3n/3n3N/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "g5g6"
+      ],
+      "pieces": 16,
+      "legalMoves": 45,
+      "attempt": 536
+    },
+    {
+      "id": "dense-mate2-22",
+      "category": "dense-mate2",
+      "fen": "6k1/1P1p4/3p1KNb/PpR1Q3/PB6/3R4/2p3n1/8 w - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "e5e8"
+      ],
+      "pieces": 16,
+      "legalMoves": 56,
+      "attempt": 566
+    },
+    {
+      "id": "dense-mate2-23",
+      "category": "dense-mate2",
+      "fen": "8/RP2rpr1/r7/kPn5/2qrb1P1/2P5/3R4/2K5 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "c4c3"
+      ],
+      "pieces": 16,
+      "legalMoves": 52,
+      "attempt": 637
+    },
+    {
+      "id": "dense-mate2-24",
+      "category": "dense-mate2",
+      "fen": "8/5b1P/1r2r1R1/1nR1qNb1/1P4r1/6n1/4k2P/6K1 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "g3f5"
+      ],
+      "pieces": 16,
+      "legalMoves": 61,
+      "attempt": 675
+    },
+    {
+      "id": "dense-mate2-25",
+      "category": "dense-mate2",
+      "fen": "8/8/3B3B/Pr2p2P/1krq1n1N/prr5/K5P1/8 b - - 0 1",
+      "mateIn": 2,
+      "solutions": [
+        "b4a4"
+      ],
+      "pieces": 16,
+      "legalMoves": 6,
+      "attempt": 695
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "method": "heapUsed+arrayBuffers, sampled each 16 ordered nodes and end, GC before each search; not peak RSS",
+  "rows": [
+    {
+      "id": "user-ply-11",
+      "variant": "original",
+      "nodes": 1661,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 111,
+      "peakAdditionalBytes": 8804008,
+      "stats": null
+    },
+    {
+      "id": "user-ply-11",
+      "variant": "rebuild",
+      "nodes": 1661,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 111,
+      "peakAdditionalBytes": 8381208,
+      "stats": {
+        "builds": 112,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 3326,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "user-ply-11",
+      "variant": "incremental",
+      "nodes": 1661,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 111,
+      "peakAdditionalBytes": 5584152,
+      "stats": {
+        "builds": 1,
+        "updates": 110,
+        "undos": 110,
+        "piecesRecomputed": 288,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "user-ply-11",
+      "variant": "cached",
+      "nodes": 1661,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 111,
+      "peakAdditionalBytes": 5436024,
+      "stats": {
+        "builds": 1,
+        "updates": 110,
+        "undos": 110,
+        "piecesRecomputed": 288,
+        "cacheHits": 158,
+        "cacheMisses": 130,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "user-ply-35",
+      "variant": "rebuild",
+      "nodes": 144,
+      "depth": 0,
+      "samples": 2,
+      "orderingCalls": 1,
+      "peakAdditionalBytes": 7902832,
+      "stats": {
+        "builds": 2,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 46,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "user-ply-35",
+      "variant": "incremental",
+      "nodes": 144,
+      "depth": 0,
+      "samples": 2,
+      "orderingCalls": 1,
+      "peakAdditionalBytes": 7937720,
+      "stats": {
+        "builds": 1,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 23,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "user-ply-35",
+      "variant": "cached",
+      "nodes": 144,
+      "depth": 0,
+      "samples": 2,
+      "orderingCalls": 1,
+      "peakAdditionalBytes": 7896672,
+      "stats": {
+        "builds": 1,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 23,
+        "cacheHits": 0,
+        "cacheMisses": 23,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "user-ply-35",
+      "variant": "original",
+      "nodes": 144,
+      "depth": 0,
+      "samples": 2,
+      "orderingCalls": 1,
+      "peakAdditionalBytes": 7826192,
+      "stats": null
+    },
+    {
+      "id": "stress-seed-20261236",
+      "variant": "incremental",
+      "nodes": 2233,
+      "depth": 3,
+      "samples": 6,
+      "orderingCalls": 79,
+      "peakAdditionalBytes": 8289424,
+      "stats": {
+        "builds": 1,
+        "updates": 78,
+        "undos": 78,
+        "piecesRecomputed": 167,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261236",
+      "variant": "cached",
+      "nodes": 2233,
+      "depth": 3,
+      "samples": 6,
+      "orderingCalls": 79,
+      "peakAdditionalBytes": 8402992,
+      "stats": {
+        "builds": 1,
+        "updates": 78,
+        "undos": 78,
+        "piecesRecomputed": 167,
+        "cacheHits": 85,
+        "cacheMisses": 82,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261236",
+      "variant": "original",
+      "nodes": 2233,
+      "depth": 3,
+      "samples": 6,
+      "orderingCalls": 79,
+      "peakAdditionalBytes": 7818512,
+      "stats": null
+    },
+    {
+      "id": "stress-seed-20261236",
+      "variant": "rebuild",
+      "nodes": 2233,
+      "depth": 3,
+      "samples": 6,
+      "orderingCalls": 79,
+      "peakAdditionalBytes": 6035216,
+      "stats": {
+        "builds": 80,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 1977,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261256",
+      "variant": "cached",
+      "nodes": 1583,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 98,
+      "peakAdditionalBytes": 7962552,
+      "stats": {
+        "builds": 1,
+        "updates": 97,
+        "undos": 97,
+        "piecesRecomputed": 186,
+        "cacheHits": 93,
+        "cacheMisses": 93,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261256",
+      "variant": "original",
+      "nodes": 1583,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 98,
+      "peakAdditionalBytes": 8270800,
+      "stats": null
+    },
+    {
+      "id": "stress-seed-20261256",
+      "variant": "rebuild",
+      "nodes": 1583,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 98,
+      "peakAdditionalBytes": 14425136,
+      "stats": {
+        "builds": 99,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 2031,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261256",
+      "variant": "incremental",
+      "nodes": 1583,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 98,
+      "peakAdditionalBytes": 15895048,
+      "stats": {
+        "builds": 1,
+        "updates": 97,
+        "undos": 97,
+        "piecesRecomputed": 186,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261289",
+      "variant": "original",
+      "nodes": 867,
+      "depth": 3,
+      "samples": 7,
+      "orderingCalls": 90,
+      "peakAdditionalBytes": 16547360,
+      "stats": null
+    },
+    {
+      "id": "stress-seed-20261289",
+      "variant": "rebuild",
+      "nodes": 867,
+      "depth": 3,
+      "samples": 7,
+      "orderingCalls": 90,
+      "peakAdditionalBytes": 14323456,
+      "stats": {
+        "builds": 91,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 1865,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261289",
+      "variant": "incremental",
+      "nodes": 867,
+      "depth": 3,
+      "samples": 7,
+      "orderingCalls": 90,
+      "peakAdditionalBytes": 15485008,
+      "stats": {
+        "builds": 1,
+        "updates": 89,
+        "undos": 89,
+        "piecesRecomputed": 225,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261289",
+      "variant": "cached",
+      "nodes": 867,
+      "depth": 3,
+      "samples": 7,
+      "orderingCalls": 90,
+      "peakAdditionalBytes": 15742944,
+      "stats": {
+        "builds": 1,
+        "updates": 89,
+        "undos": 89,
+        "piecesRecomputed": 225,
+        "cacheHits": 137,
+        "cacheMisses": 88,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261328",
+      "variant": "rebuild",
+      "nodes": 1725,
+      "depth": 3,
+      "samples": 9,
+      "orderingCalls": 125,
+      "peakAdditionalBytes": 16811800,
+      "stats": {
+        "builds": 126,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 2720,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261328",
+      "variant": "incremental",
+      "nodes": 1725,
+      "depth": 3,
+      "samples": 9,
+      "orderingCalls": 125,
+      "peakAdditionalBytes": 16916432,
+      "stats": {
+        "builds": 1,
+        "updates": 124,
+        "undos": 124,
+        "piecesRecomputed": 266,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261328",
+      "variant": "cached",
+      "nodes": 1725,
+      "depth": 3,
+      "samples": 9,
+      "orderingCalls": 125,
+      "peakAdditionalBytes": 17005272,
+      "stats": {
+        "builds": 1,
+        "updates": 124,
+        "undos": 124,
+        "piecesRecomputed": 266,
+        "cacheHits": 167,
+        "cacheMisses": 99,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261328",
+      "variant": "original",
+      "nodes": 1725,
+      "depth": 3,
+      "samples": 9,
+      "orderingCalls": 125,
+      "peakAdditionalBytes": 16615736,
+      "stats": null
+    },
+    {
+      "id": "stress-seed-20261356",
+      "variant": "incremental",
+      "nodes": 176,
+      "depth": 1,
+      "samples": 2,
+      "orderingCalls": 1,
+      "peakAdditionalBytes": 4915848,
+      "stats": {
+        "builds": 1,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 23,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261356",
+      "variant": "cached",
+      "nodes": 176,
+      "depth": 1,
+      "samples": 2,
+      "orderingCalls": 1,
+      "peakAdditionalBytes": 4927488,
+      "stats": {
+        "builds": 1,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 23,
+        "cacheHits": 0,
+        "cacheMisses": 23,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "stress-seed-20261356",
+      "variant": "original",
+      "nodes": 176,
+      "depth": 1,
+      "samples": 2,
+      "orderingCalls": 1,
+      "peakAdditionalBytes": 4830336,
+      "stats": null
+    },
+    {
+      "id": "stress-seed-20261356",
+      "variant": "rebuild",
+      "nodes": 176,
+      "depth": 1,
+      "samples": 2,
+      "orderingCalls": 1,
+      "peakAdditionalBytes": 4952640,
+      "stats": {
+        "builds": 2,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 46,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "opening-25",
+      "variant": "cached",
+      "nodes": 1534,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 110,
+      "peakAdditionalBytes": 13807824,
+      "stats": {
+        "builds": 1,
+        "updates": 109,
+        "undos": 109,
+        "piecesRecomputed": 263,
+        "cacheHits": 135,
+        "cacheMisses": 128,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "opening-25",
+      "variant": "original",
+      "nodes": 1534,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 110,
+      "peakAdditionalBytes": 16138776,
+      "stats": null
+    },
+    {
+      "id": "opening-25",
+      "variant": "rebuild",
+      "nodes": 1534,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 110,
+      "peakAdditionalBytes": 14908104,
+      "stats": {
+        "builds": 111,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 3498,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "opening-25",
+      "variant": "incremental",
+      "nodes": 1534,
+      "depth": 3,
+      "samples": 8,
+      "orderingCalls": 110,
+      "peakAdditionalBytes": 13241808,
+      "stats": {
+        "builds": 1,
+        "updates": 109,
+        "undos": 109,
+        "piecesRecomputed": 263,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "late-playout-15",
+      "variant": "original",
+      "nodes": 2725,
+      "depth": 3,
+      "samples": 10,
+      "orderingCalls": 131,
+      "peakAdditionalBytes": 16681392,
+      "stats": null
+    },
+    {
+      "id": "late-playout-15",
+      "variant": "rebuild",
+      "nodes": 2725,
+      "depth": 3,
+      "samples": 10,
+      "orderingCalls": 131,
+      "peakAdditionalBytes": 16044272,
+      "stats": {
+        "builds": 132,
+        "updates": 0,
+        "undos": 0,
+        "piecesRecomputed": 2721,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "late-playout-15",
+      "variant": "incremental",
+      "nodes": 2725,
+      "depth": 3,
+      "samples": 10,
+      "orderingCalls": 131,
+      "peakAdditionalBytes": 15755672,
+      "stats": {
+        "builds": 1,
+        "updates": 130,
+        "undos": 130,
+        "piecesRecomputed": 227,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheEvictions": 0
+      }
+    },
+    {
+      "id": "late-playout-15",
+      "variant": "cached",
+      "nodes": 2725,
+      "depth": 3,
+      "samples": 10,
+      "orderingCalls": 131,
+      "peakAdditionalBytes": 16123536,
+      "stats": {
+        "builds": 1,
+        "updates": 130,
+        "undos": 130,
+        "piecesRecomputed": 227,
+        "cacheHits": 119,
+        "cacheMisses": 108,
+        "cacheEvictions": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "150": {
+    "overall": {
+      "puzzles": 100,
+      "trialsPerVariant": 300,
+      "BOnly": 1,
+      "AOnly": 10,
+      "both": 81,
+      "neither": 8,
+      "exactPairedP": 0.01171875,
+      "baseline": {
+        "majoritySolved": 91,
+        "trialsSolved": 272,
+        "meanMs": 56.325999419999974,
+        "medianMs": 33.03003799999897,
+        "meanDepth": 1.6733333333333333,
+        "meanNodes": 1053.7233333333334,
+        "meanNodesPerSecond": 21983.893105781484,
+        "limitedTrials": 71,
+        "fallbackTrials": 18,
+        "overBudgetBy5ms": 1
+      },
+      "patterns": {
+        "majoritySolved": 82,
+        "trialsSolved": 250,
+        "meanMs": 69.78208527333327,
+        "medianMs": 39.08247749999828,
+        "meanDepth": 1.5066666666666666,
+        "meanNodes": 798.8366666666667,
+        "meanNodesPerSecond": 13347.51109755537,
+        "limitedTrials": 112,
+        "fallbackTrials": 21,
+        "overBudgetBy5ms": 0
+      }
+    },
+    "categories": {
+      "dense-mate1": {
+        "puzzles": 25,
+        "trialsPerVariant": 75,
+        "BOnly": 0,
+        "AOnly": 0,
+        "both": 25,
+        "neither": 0,
+        "exactPairedP": 1,
+        "baseline": {
+          "majoritySolved": 25,
+          "trialsSolved": 75,
+          "meanMs": 27.020186133333457,
+          "medianMs": 18.275164000002405,
+          "meanDepth": 0.88,
+          "meanNodes": 388.2,
+          "meanNodesPerSecond": 15144.86435110992,
+          "limitedTrials": 9,
+          "fallbackTrials": 9,
+          "overBudgetBy5ms": 0
+        },
+        "patterns": {
+          "majoritySolved": 25,
+          "trialsSolved": 75,
+          "meanMs": 30.27534074666649,
+          "medianMs": 21.369893999999476,
+          "meanDepth": 0.84,
+          "meanNodes": 394.68,
+          "meanNodesPerSecond": 13273.718884045042,
+          "limitedTrials": 12,
+          "fallbackTrials": 12,
+          "overBudgetBy5ms": 0
+        }
+      },
+      "dense-mate2": {
+        "puzzles": 25,
+        "trialsPerVariant": 75,
+        "BOnly": 1,
+        "AOnly": 2,
+        "both": 14,
+        "neither": 8,
+        "exactPairedP": 1,
+        "baseline": {
+          "majoritySolved": 16,
+          "trialsSolved": 48,
+          "meanMs": 124.69805906666679,
+          "medianMs": 150.0730739999999,
+          "meanDepth": 1.8266666666666667,
+          "meanNodes": 1904.7466666666667,
+          "meanNodesPerSecond": 15579.985052200507,
+          "limitedTrials": 61,
+          "fallbackTrials": 9,
+          "overBudgetBy5ms": 1
+        },
+        "patterns": {
+          "majoritySolved": 15,
+          "trialsSolved": 45,
+          "meanMs": 136.28387216000016,
+          "medianMs": 150.12600699999894,
+          "meanDepth": 1.6,
+          "meanNodes": 1327.36,
+          "meanNodesPerSecond": 10067.43096580471,
+          "limitedTrials": 69,
+          "fallbackTrials": 9,
+          "overBudgetBy5ms": 0
+        }
+      },
+      "sparse-mate1": {
+        "puzzles": 25,
+        "trialsPerVariant": 75,
+        "BOnly": 0,
+        "AOnly": 0,
+        "both": 25,
+        "neither": 0,
+        "exactPairedP": 1,
+        "baseline": {
+          "majoritySolved": 25,
+          "trialsSolved": 75,
+          "meanMs": 2.346617719999728,
+          "medianMs": 1.772979999997915,
+          "meanDepth": 1,
+          "meanNodes": 57.44,
+          "meanNodesPerSecond": 29488.142364249616,
+          "limitedTrials": 0,
+          "fallbackTrials": 0,
+          "overBudgetBy5ms": 0
+        },
+        "patterns": {
+          "majoritySolved": 25,
+          "trialsSolved": 75,
+          "meanMs": 3.6530763466666514,
+          "medianMs": 3.2777119999991555,
+          "meanDepth": 1,
+          "meanNodes": 56.72,
+          "meanNodesPerSecond": 16488.86133283541,
+          "limitedTrials": 0,
+          "fallbackTrials": 0,
+          "overBudgetBy5ms": 0
+        }
+      },
+      "sparse-mate2": {
+        "puzzles": 25,
+        "trialsPerVariant": 75,
+        "BOnly": 0,
+        "AOnly": 8,
+        "both": 17,
+        "neither": 0,
+        "exactPairedP": 0.0078125,
+        "baseline": {
+          "majoritySolved": 25,
+          "trialsSolved": 74,
+          "meanMs": 71.2391347599999,
+          "medianMs": 75.12944900000002,
+          "meanDepth": 2.986666666666667,
+          "meanNodes": 1864.5066666666667,
+          "meanNodesPerSecond": 27722.5806555659,
+          "limitedTrials": 1,
+          "fallbackTrials": 0,
+          "overBudgetBy5ms": 0
+        },
+        "patterns": {
+          "majoritySolved": 17,
+          "trialsSolved": 55,
+          "meanMs": 108.91605183999977,
+          "medianMs": 139.7248810000001,
+          "meanDepth": 2.5866666666666664,
+          "meanNodes": 1416.5866666666666,
+          "meanNodesPerSecond": 13560.033207536322,
+          "limitedTrials": 31,
+          "fallbackTrials": 0,
+          "overBudgetBy5ms": 0
+        }
+      }
+    },
+    "repeats": {
+      "0": {
+        "puzzles": 100,
+        "trialsPerVariant": 100,
+        "BOnly": 1,
+        "AOnly": 7,
+        "both": 83,
+        "neither": 9,
+        "exactPairedP": 0.0703125,
+        "baseline": {
+          "majoritySolved": 90,
+          "trialsSolved": 90,
+          "meanMs": 56.28183924999999,
+          "medianMs": 32.72341350000033,
+          "meanDepth": 1.68,
+          "meanNodes": 1068.93,
+          "meanNodesPerSecond": 22355.099360724118,
+          "limitedTrials": 24,
+          "fallbackTrials": 6,
+          "overBudgetBy5ms": 0
+        },
+        "patterns": {
+          "majoritySolved": 84,
+          "trialsSolved": 84,
+          "meanMs": 69.16323709000002,
+          "medianMs": 35.79050350000125,
+          "meanDepth": 1.53,
+          "meanNodes": 809.71,
+          "meanNodesPerSecond": 13453.615161457532,
+          "limitedTrials": 37,
+          "fallbackTrials": 7,
+          "overBudgetBy5ms": 0
+        }
+      },
+      "1": {
+        "puzzles": 100,
+        "trialsPerVariant": 100,
+        "BOnly": 0,
+        "AOnly": 9,
+        "both": 83,
+        "neither": 8,
+        "exactPairedP": 0.00390625,
+        "baseline": {
+          "majoritySolved": 92,
+          "trialsSolved": 92,
+          "meanMs": 56.091517959999926,
+          "medianMs": 31.92345000000023,
+          "meanDepth": 1.66,
+          "meanNodes": 1039.17,
+          "meanNodesPerSecond": 21768.133939895823,
+          "limitedTrials": 23,
+          "fallbackTrials": 6,
+          "overBudgetBy5ms": 1
+        },
+        "patterns": {
+          "majoritySolved": 83,
+          "trialsSolved": 83,
+          "meanMs": 70.6484863099999,
+          "medianMs": 43.08084399999825,
+          "meanDepth": 1.48,
+          "meanNodes": 780.58,
+          "meanNodesPerSecond": 13264.961597400366,
+          "limitedTrials": 38,
+          "fallbackTrials": 7,
+          "overBudgetBy5ms": 0
+        }
+      },
+      "2": {
+        "puzzles": 100,
+        "trialsPerVariant": 100,
+        "BOnly": 1,
+        "AOnly": 8,
+        "both": 82,
+        "neither": 9,
+        "exactPairedP": 0.0390625,
+        "baseline": {
+          "majoritySolved": 90,
+          "trialsSolved": 90,
+          "meanMs": 56.60464104999999,
+          "medianMs": 36.83032199999798,
+          "meanDepth": 1.68,
+          "meanNodes": 1053.07,
+          "meanNodesPerSecond": 21828.446016724516,
+          "limitedTrials": 24,
+          "fallbackTrials": 6,
+          "overBudgetBy5ms": 0
+        },
+        "patterns": {
+          "majoritySolved": 83,
+          "trialsSolved": 83,
+          "meanMs": 69.53453241999989,
+          "medianMs": 41.069235999999364,
+          "meanDepth": 1.51,
+          "meanNodes": 806.22,
+          "meanNodesPerSecond": 13323.956533808216,
+          "limitedTrials": 37,
+          "fallbackTrials": 7,
+          "overBudgetBy5ms": 0
+        }
+      }
+    }
+  },
+  "50": {
+    "overall": {
+      "puzzles": 100,
+      "trialsPerVariant": 100,
+      "BOnly": 2,
+      "AOnly": 4,
+      "both": 68,
+      "neither": 26,
+      "exactPairedP": 0.6875,
+      "baseline": {
+        "majoritySolved": 72,
+        "trialsSolved": 72,
+        "meanMs": 29.6449472100001,
+        "medianMs": 41.169700000002194,
+        "meanDepth": 1.25,
+        "meanNodes": 497.85,
+        "meanNodesPerSecond": 20086.10203767595,
+        "limitedTrials": 49,
+        "fallbackTrials": 12,
+        "overBudgetBy5ms": 0
+      },
+      "patterns": {
+        "majoritySolved": 70,
+        "trialsSolved": 70,
+        "meanMs": 31.269671870000384,
+        "medianMs": 48.63058599999931,
+        "meanDepth": 1.2,
+        "meanNodes": 327.81,
+        "meanNodesPerSecond": 12365.120474147086,
+        "limitedTrials": 51,
+        "fallbackTrials": 11,
+        "overBudgetBy5ms": 0
+      }
+    },
+    "categories": {
+      "dense-mate1": {
+        "puzzles": 25,
+        "trialsPerVariant": 25,
+        "BOnly": 1,
+        "AOnly": 1,
+        "both": 19,
+        "neither": 4,
+        "exactPairedP": 1,
+        "baseline": {
+          "majoritySolved": 20,
+          "trialsSolved": 20,
+          "meanMs": 26.448133799999777,
+          "medianMs": 21.069548999999824,
+          "meanDepth": 0.76,
+          "meanNodes": 308.6,
+          "meanNodesPerSecond": 12415.891941886062,
+          "limitedTrials": 6,
+          "fallbackTrials": 6,
+          "overBudgetBy5ms": 0
+        },
+        "patterns": {
+          "majoritySolved": 20,
+          "trialsSolved": 20,
+          "meanMs": 29.500308559999684,
+          "medianMs": 22.567541000003985,
+          "meanDepth": 0.76,
+          "meanNodes": 313.48,
+          "meanNodesPerSecond": 10789.683566813705,
+          "limitedTrials": 6,
+          "fallbackTrials": 6,
+          "overBudgetBy5ms": 0
+        }
+      },
+      "dense-mate2": {
+        "puzzles": 25,
+        "trialsPerVariant": 25,
+        "BOnly": 1,
+        "AOnly": 0,
+        "both": 12,
+        "neither": 12,
+        "exactPairedP": 1,
+        "baseline": {
+          "majoritySolved": 12,
+          "trialsSolved": 12,
+          "meanMs": 48.86165192000044,
+          "medianMs": 50.11593400000129,
+          "meanDepth": 0.96,
+          "meanNodes": 546,
+          "meanNodesPerSecond": 11164.026308871946,
+          "limitedTrials": 25,
+          "fallbackTrials": 6,
+          "overBudgetBy5ms": 0
+        },
+        "patterns": {
+          "majoritySolved": 13,
+          "trialsSolved": 13,
+          "meanMs": 48.98565668000141,
+          "medianMs": 50.130166000002646,
+          "meanDepth": 1,
+          "meanNodes": 445.64,
+          "meanNodesPerSecond": 9139.366061308547,
+          "limitedTrials": 25,
+          "fallbackTrials": 5,
+          "overBudgetBy5ms": 0
+        }
+      },
+      "sparse-mate1": {
+        "puzzles": 25,
+        "trialsPerVariant": 25,
+        "BOnly": 0,
+        "AOnly": 0,
+        "both": 25,
+        "neither": 0,
+        "exactPairedP": 1,
+        "baseline": {
+          "majoritySolved": 25,
+          "trialsSolved": 25,
+          "meanMs": 2.269953080000123,
+          "medianMs": 1.8121680000040215,
+          "meanDepth": 1,
+          "meanNodes": 57.44,
+          "meanNodesPerSecond": 29818.656887156347,
+          "limitedTrials": 0,
+          "fallbackTrials": 0,
+          "overBudgetBy5ms": 0
+        },
+        "patterns": {
+          "majoritySolved": 25,
+          "trialsSolved": 25,
+          "meanMs": 3.3569984399995882,
+          "medianMs": 3.239806999998109,
+          "meanDepth": 1,
+          "meanNodes": 56.72,
+          "meanNodesPerSecond": 17608.17758605961,
+          "limitedTrials": 0,
+          "fallbackTrials": 0,
+          "overBudgetBy5ms": 0
+        }
+      },
+      "sparse-mate2": {
+        "puzzles": 25,
+        "trialsPerVariant": 25,
+        "BOnly": 0,
+        "AOnly": 3,
+        "both": 12,
+        "neither": 10,
+        "exactPairedP": 0.25,
+        "baseline": {
+          "majoritySolved": 15,
+          "trialsSolved": 15,
+          "meanMs": 41.00005004000006,
+          "medianMs": 50.0479720000003,
+          "meanDepth": 2.28,
+          "meanNodes": 1079.36,
+          "meanNodesPerSecond": 26945.833012789462,
+          "limitedTrials": 18,
+          "fallbackTrials": 0,
+          "overBudgetBy5ms": 0
+        },
+        "patterns": {
+          "majoritySolved": 12,
+          "trialsSolved": 12,
+          "meanMs": 43.23572380000085,
+          "medianMs": 50.06921300000249,
+          "meanDepth": 2.04,
+          "meanNodes": 495.4,
+          "meanNodesPerSecond": 11923.254682406487,
+          "limitedTrials": 20,
+          "fallbackTrials": 0,
+          "overBudgetBy5ms": 0
+        }
+      }
+    },
+    "repeats": {
+      "0": {
+        "puzzles": 100,
+        "trialsPerVariant": 100,
+        "BOnly": 2,
+        "AOnly": 4,
+        "both": 68,
+        "neither": 26,
+        "exactPairedP": 0.6875,
+        "baseline": {
+          "majoritySolved": 72,
+          "trialsSolved": 72,
+          "meanMs": 29.6449472100001,
+          "medianMs": 41.169700000002194,
+          "meanDepth": 1.25,
+          "meanNodes": 497.85,
+          "meanNodesPerSecond": 20086.10203767595,
+          "limitedTrials": 49,
+          "fallbackTrials": 12,
+          "overBudgetBy5ms": 0
+        },
+        "patterns": {
+          "majoritySolved": 70,
+          "trialsSolved": 70,
+          "meanMs": 31.269671870000384,
+          "medianMs": 48.63058599999931,
+          "meanDepth": 1.2,
+          "meanNodes": 327.81,
+          "meanNodesPerSecond": 12365.120474147086,
+          "limitedTrials": 51,
+          "fallbackTrials": 11,
+          "overBudgetBy5ms": 0
+        }
+      }
+    }
+  }
+}
