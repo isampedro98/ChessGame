@@ -1,5 +1,5 @@
 import { Position } from './core/Position';
-import { Team } from './core/Team';
+import { Team, oppositeTeam } from './core/Team';
 import { PieceType } from './core/Piece';
 import type { Piece } from './core/Piece';
 import { Game, type GameFromFENOptions } from './Game';
@@ -101,6 +101,15 @@ export function createGameFromFEN(fen: string): Game {
     throw new Error('Invalid FEN: active color must be "w" or "b"');
   }
 
+  for (const team of [Team.White, Team.Black]) {
+    if (pieces.filter(p => p.team === team && p.type === PieceType.King).length !== 1) {
+      throw new Error('Invalid FEN: exactly one king per side required');
+    }
+  }
+  if (pieces.some(p => p.type === PieceType.Pawn && [0, 7].includes(p.getPosition().row))) {
+    throw new Error('Invalid FEN: pawn on promotion rank');
+  }
+
   const halfMove = Number(halfMoveStr);
   if (!/^\d+$/.test(halfMoveStr) || !Number.isSafeInteger(halfMove) || halfMove < 0) {
     throw new Error('Invalid FEN: halfmove clock must be a non-negative integer');
@@ -142,5 +151,9 @@ export function createGameFromFEN(fen: string): Game {
     fullMoveNumber: fullMove,
   };
 
-  return new Game(pieces, options);
+  const game = new Game(pieces, options);
+  if (game.isKingInCheck(oppositeTeam(turn))) {
+    throw new Error('Invalid FEN: side not to move is in check');
+  }
+  return game;
 }

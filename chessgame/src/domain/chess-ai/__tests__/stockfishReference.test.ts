@@ -3,11 +3,11 @@ import { writeFileSync } from 'node:fs';
 import { createGameFromFEN } from '@/domain/chess/fromFEN';
 import { createStandardGame, PieceType, type Game } from '@/domain/chess';
 import { oppositeTeam } from '@/domain/chess/core/Team';
-import { LEVEL_IDS, LEVELS } from '../levels';
+import { LEVEL_IDS, LEVELS, type BotLevel } from '../levels';
 import { EXPANDED_CALIBRATION_POSITIONS, HOLDOUT_CALIBRATION_POSITIONS, seededRandom } from '../calibration';
 import { resolveIntent, snapshotPosition, toIntent } from '../moveIntent';
 import { searchBestMove } from '../search';
-import { compareReference, parseExactInfo, StockfishReference, toUci } from '../../../../scripts/stockfishReference';
+import { compareReference, parseExactInfo, StockfishReference, toUci, type RootSearch } from '../../../../scripts/stockfishReference';
 
 const referenceFixtures = [
   ...EXPANDED_CALIBRATION_POSITIONS,
@@ -28,6 +28,12 @@ const referenceFixtures = [
 
 const legal = (game: Game) => game.getBoard().getPiecesByTeam(game.getTurn())
   .flatMap(piece => game.generateMovesFor(piece.id));
+test('all offline reference fixtures satisfy the release FEN constraints', () => {
+  for (const { fen, id } of referenceFixtures) {
+    expect(createGameFromFEN(fen).toFEN(), id).toBe(fen);
+  }
+});
+
 test('UCI score parser ignores bounds, separates centipawns from mate and retains signed deltas', () => {
   expect(parseExactInfo('info depth 12 score cp -35 nodes 1024 pv e2e4 e7e5')).toEqual({ move: 'e2e4', depth: 12, nodes: 1024, score: { kind: 'cp', value: -35 } });
   expect(parseExactInfo('info depth 4 score mate 1 lowerbound nodes 45 pv g6g7')).toBeNull();
@@ -45,7 +51,11 @@ test('independent Stockfish root-move and legal-move comparison (opt-in)', async
   const engine = new StockfishReference(executable);
   const referenceNodes = 30_000;
   const seeds = [123, 456, 789];
-  const rows = [];
+  type Decision = ReturnType<typeof compareReference> & {
+    level: BotLevel; seed: number; move: string; depth: number; nodes: number;
+    fallback: 'ordered' | 'static' | null; exactBest: boolean; referenceChosen: RootSearch;
+  };
+  const rows: { id: string; fen: string; legalMoves: number; reference: RootSearch; referenceBest: RootSearch; decisions: Decision[] }[] = [];
   let legalPositions = 0;
   try {
     const engineName = await engine.initialize();
@@ -79,7 +89,7 @@ test('independent Stockfish root-move and legal-move comparison (opt-in)', async
       // unrestricted choice; never compare an incomplete bound as an exact score.
       const referenceBest = await engine.evaluate(fen, referenceNodes, reference.move);
       const forced = new Map([[reference.move, referenceBest]]);
-      const decisions = [];
+      const decisions: Decision[] = [];
       for (const level of LEVEL_IDS) for (const seed of LEVELS[level].noiseCp ? seeds : [seeds[0]]) {
         const result = searchBestMove(game, LEVELS[level], { now: () => 0, random: seededRandom(seed) });
         expect(resolveIntent(game, result.move!)).toBeTruthy();
