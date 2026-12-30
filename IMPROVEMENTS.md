@@ -2,6 +2,9 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
+## 0.9.2 pre-move coach (development)
+- Opt-in progressive hints, comparable full-window candidates, immediate legal facts and one possible searched reply. No preset or dependency changes. See [methodology and limits](docs/MOVE-COACH.md).
+
 ## 0.9.2 game analysis (development)
 - Both-color move quality, estimated accuracy and ACPL; same-depth root comparison and missing/mate exclusions.
 - Position history, advantage chart, review worker, versioned JSON export and filterable local summary archive. See [methodology](docs/GAME-ANALYSIS.md).

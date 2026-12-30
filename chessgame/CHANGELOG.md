@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] — TRAIN-01
+- Add on-demand progressive pre-move coaching: objective, piece, exact legal move, grounded immediate facts and up to three full-window same-depth alternatives with available opponent replies.
+- Use a separate cancelable worker and validated full-history snapshots; discard stale and incomplete results without changing regular bot presets or post-move feedback.
+- Explicitly distinguish mate scores, immediate evaluator changes and bounded search estimates. No graph ordering, external engine, dependency or release bump.
+
 ## [Unreleased] — DATA-01 / DATA-02
 - Add on-demand White-relative position history, advantage visualization, mate-aware chart, and exportable versioned analysis reports.
 - Compare played and best moves at the same completed search depth; classify moves and calculate estimated accuracy / ACPL for both colors with explicit coverage and exclusions.
