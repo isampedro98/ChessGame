@@ -18,6 +18,7 @@ Next.js application that pairs a TypeScript chess engine with a fully rendered T
 - Balances product UX goals with engine correctness and testability.
 
 ## Learning Mode
+- Request progressive pre-move hints, exact legal recommendations, same-depth alternatives and grounded explanations from the in-house engine. See [move coach](docs/MOVE-COACH.md).
 - Understand what beginners can learn while playing and reading feedback.
 - See how rules are enforced directly in domain classes and move objects.
 - Follow where move legality, special rules, and results are implemented in code.

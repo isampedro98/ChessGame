@@ -6,10 +6,13 @@ import type { SearchOptions } from './levels';
 import { MATE, TranspositionTable } from './transpositionTable';
 const ABORT = Symbol('search budget');
 const Q_ABORT = Symbol('unresolved check at tactical cap');
+export type RankedRootMove = { move: MoveIntent; scoreCp: number; reply?: MoveIntent };
 export type SearchResult = {
   move: MoveIntent | null;
   scoreCp: number | null;
   playedScoreCp?: number | null;
+  /** Exact full-window root values at the last fully completed iteration; opt-in only. */
+  rankedMoves?: RankedRootMove[];
   depthCompleted: number;
   nodes: number;
   elapsedMs: number;
@@ -24,7 +27,7 @@ export type SearchResult = {
     fallback: 'ordered' | 'static' | null;
   };
 };
-type Dependencies = { now?: () => number; random?: () => number; compareMove?: MoveIntent };
+type Dependencies = { now?: () => number; random?: () => number; compareMove?: MoveIntent; rankRoot?: boolean };
 function allMoves(game: Game): Move[] {
   return game.getBoard().getPiecesByTeam(game.getTurn()).flatMap(piece => game.generateMovesFor(piece.id));
 }
@@ -67,6 +70,9 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
   const compareKey = dependencies.compareMove && intentKey(dependencies.compareMove);
   if (compareKey && (options.noiseCp !== 0 || !root.some(move => intentKey(toIntent(move)) === compareKey)))
     throw new Error('Comparison requires a legal move and noise-free search');
+  if (dependencies.rankRoot && options.noiseCp !== 0) throw new Error('Root ranking requires noise-free search');
+  let rankedMoves: RankedRootMove[] = [];
+  let rootReply: MoveIntent | undefined;
   let playedScoreCp: number | null = null;
   let best = root[0] ? toIntent(root[0]) : null;
   let scoreCp: number | null = null;
@@ -131,6 +137,10 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
     if (cached?.bestMove) diagnostics.ttHits++;
     if (cached?.score !== undefined) {
       diagnostics.ttCutoffs++;
+      if (dependencies.rankRoot && ply === 1 && cached.bestMove) {
+        const reply = allMoves(game).find(move => intentKey(toIntent(move)) === cached.bestMove);
+        if (reply) rootReply = toIntent(reply);
+      }
       return cached.score;
     }
     let bestScore = -Infinity;
@@ -144,6 +154,7 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
       if (value > bestScore) {
         bestScore = value;
         bestMove = intentKey(toIntent(move));
+        if (dependencies.rankRoot && ply === 1) rootReply = toIntent(move);
       }
       alpha = Math.max(alpha, value);
       if (alpha >= beta) break;
@@ -165,16 +176,19 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
       let iterationScore = -Infinity;
       let bestRank = -Infinity;
       let iterationPlayed: number | null = null;
+      const iterationRanked: RankedRootMove[] = [];
       const prior = intentKey(best);
       const iterationMoves = [...root].sort((a, b) => Number(intentKey(toIntent(b)) === prior) - Number(intentKey(toIntent(a)) === prior));
       for (const move of iterationMoves) {
         checkBudget();
         game.executeMove(move);
         let score: number;
+        rootReply = undefined;
         try {
           // Weak levels use exact depth-1 scores plus bounded noise, not unreliable cutoff bounds.
-          score = -negamax(depth - 1, -Infinity, intentKey(toIntent(move)) === compareKey || (depth === 1 && options.noiseCp > 0) ? Infinity : -alpha, 1);
+          score = -negamax(depth - 1, -Infinity, dependencies.rankRoot || intentKey(toIntent(move)) === compareKey || (depth === 1 && options.noiseCp > 0) ? Infinity : -alpha, 1);
         } finally { game.undoLastMove(); }
+        if (dependencies.rankRoot) iterationRanked.push({ move: toIntent(move), scoreCp: score, ...(rootReply ? { reply: rootReply } : {}) });
         if (intentKey(toIntent(move)) === compareKey) iterationPlayed = score;
         const noise = depth === 1 && Math.abs(score) < MATE / 2 ? (random() * 2 - 1) * options.noiseCp : 0;
         const rank = score + noise;
@@ -184,6 +198,7 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
       best = iterationBest;
       scoreCp = iterationScore;
       playedScoreCp = iterationPlayed;
+      if (dependencies.rankRoot) rankedMoves = iterationRanked.sort((a, b) => b.scoreCp - a.scoreCp);
       depthCompleted = depth;
       if (scoreCp >= MATE - depth) break;
     } catch (error) {
@@ -220,5 +235,5 @@ export function searchBestMove(game: Game, options: SearchOptions, dependencies:
     }
   }
   if (best && depthCompleted === 0 && diagnostics.fallback === null) diagnostics.fallback = 'ordered';
-  return { move: best, scoreCp, ...(compareKey ? { playedScoreCp } : {}), depthCompleted, nodes, elapsedMs: Math.round(now() - start), limited, diagnostics };
+  return { move: best, scoreCp, ...(dependencies.rankRoot ? { rankedMoves } : {}), ...(compareKey ? { playedScoreCp } : {}), depthCompleted, nodes, elapsedMs: Math.round(now() - start), limited, diagnostics };
 }

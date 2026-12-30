@@ -23,6 +23,8 @@ import { useTranslation } from '@/app/i18n/TranslationProvider';
 import { useGameSession } from '@/app/hooks/useGameSession';
 import { AnalysisPanel } from '@/app/components/AnalysisPanel';
 import { useGameAnalysis } from '@/app/hooks/useGameAnalysis';
+import { useCoach } from '@/app/hooks/useCoach';
+import { CoachPanel } from '@/app/components/CoachPanel';
 import { useGameArchive } from '@/app/hooks/useGameArchive';
 import { PieceType, Team } from '@/domain/chess';
 
@@ -54,6 +56,8 @@ export default function Home(): JSX.Element {
   } = useGameArchive(game, stats, replaceGame, replaceStats);
   const analysisBlocked = botThinking || Boolean(pendingPromotion);
   const analysis = useGameAnalysis(game, sessionId, revision, result, analysisBlocked);
+  const coachBlocked = !canInteract || botThinking || settingsOpen || showImportModal || analysis.progress !== undefined;
+  const coach = useCoach(game, sessionId + ":" + revision + ":" + botEnabled + ":" + botSide, coachBlocked);
   const lastRecord = game.moveHistory().at(-1);
   const last = lastRecord?.move;
   const unlockSound = useGameSound({ enabled: preferences.sound, volume: preferences.volume, sessionId, revision, ply: history.length,
@@ -160,6 +164,7 @@ export default function Home(): JSX.Element {
 
             <p className="mt-3 min-h-5 text-sm text-muted" role="status">{instruction}</p>
             {message && <p role="status" className="mt-2 rounded-lg border border-amber-400/30 bg-amber-400/10 p-2 text-sm text-amber-200">{message}</p>}
+            {!result && <CoachPanel coach={coach} blocked={coachBlocked} />}
             {view === '2d' && resultPanel && <div className="mt-4">{resultPanel}</div>}
             {!pendingSummary && (
               <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
@@ -182,7 +187,7 @@ export default function Home(): JSX.Element {
               humanSideChoice={humanSideChoice} botSide={botSide} onHumanSideChange={changeHumanSide} /> },
             { id: 'history', label: t('workspace.history'), content: <HistoryPanel history={history} title={t('history.title')} emptyState={t('history.empty')} /> },
             { id: 'stats', label: t('workspace.stats'), content: <StatsPanel stats={stats} onExport={handleExportStats} /> },
-            { id: 'analysis', label: t('analysis.tab'), content: <AnalysisPanel analysis={analysis} blocked={analysisBlocked} plies={history.length} /> },
+            { id: 'analysis', label: t('analysis.tab'), content: <AnalysisPanel analysis={analysis} blocked={analysisBlocked || Boolean(coach.busy)} plies={history.length} /> },
             { id: 'guide', label: t('workspace.guide'), content: <RulesPanel /> },
           ]} />
           {storageWarning && <p role="status" className="text-sm text-amber-300">{t('stats.storageWarning')}</p>}

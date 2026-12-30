@@ -6,13 +6,13 @@ Check items only after implementation and relevant verification. Priorities with
 
 ## Current sprint — engine calibration and explainable training
 
-AI-04b and AI-05 are complete at the experimental lab scope; TRAIN-01 remains pending:
+AI-04b, AI-05 and the initial TRAIN-01 coach are complete at the lab scope:
 
 | ID | Next-sprint objective |
 | --- | --- |
 | AI-04b | Completed: 144-game post-optimization replay/holdout, cap sensitivity and timed host probes. Physical-device latency remains under PERF-05; no formal rating. |
 | AI-05 | Completed: Stockfish 19 independent offline comparison, 58 legal-move sets and 216 decisions. |
-| TRAIN-01 | Build the opt-in explainable pre-move coach using verified legal candidates, grounded reasoning and bounded search. |
+| TRAIN-01 | Completed: progressive opt-in coach, full-window same-depth legal alternatives, grounded facts and one searched reply when available. See [MOVE-COACH](docs/MOVE-COACH.md). |
 
 Other roadmap items retain their existing status; no release or version bump is implied.
 
@@ -43,7 +43,7 @@ Other roadmap items retain their existing status; no release or version bump is 
 
 ## 0.9.4 — Training, analytics and game data
 
-- [ ] TRAIN-01: Explainable pre-move coach (capstone of the lab, original #17): preserve unassisted play and existing post-move feedback; offer opt-in progressive hints (tactical opportunity, piece, exact legal move, alternatives/PV), 2–3 search-ranked legal candidates with grounded reasons, possible replies and pedagogical objectives; use bounded cancelable background search and evaluated features, not invented explanations. Validate recommendation legality, score perspective, depth/budgets, reason fidelity and no stale hints. Build on AI-01/AI-02 and DATA-01; full coach is the culminating 1.0.0 objective.
+- [x] TRAIN-01: Explainable pre-move coach (capstone of the lab, original #17), implemented at initial lab scope: opt-in objective → piece → exact move/reason → up to three same-depth, full-window ranked candidates and one legal searched reply when depth permits. Cancelable worker, factual board/evaluator deltas, mate-aware mover perspective, no partial-depth scores, exact history and stale-hint rejection; preserves ordinary play and existing post-move feedback. Domain and mobile-viewport browser regressions passed; see [coach methodology](docs/MOVE-COACH.md). Full PV, independent real-game coaching-quality calibration and physical mobile latency remain future enhancements, not validated claims.
 - [ ] TRAIN-02: Training presets (aggressive, solid, endgame), with explicit objectives and feedback; distinguish heuristics from verified search evaluation.
 - [x] DATA-01: Versioned per-position evaluation history, advantage bar and evaluation-over-time chart; label score perspective, units, depth and mate scores; do not fabricate unavailable historical evaluations.
 - [x] DATA-02: Move-quality/accuracy metrics with documented methodology, sample size and uncertainty; player progression, results and filtering. Do not conflate estimated accuracy with an official rating. Implemented color-based progression in a capped local archive; full reports are exportable (see docs/GAME-ANALYSIS.md).
