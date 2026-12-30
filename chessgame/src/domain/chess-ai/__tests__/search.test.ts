@@ -17,7 +17,7 @@ function play(game: Game, from: string, to: string) {
 describe('chess AI search', () => {
   test('material and positional evaluation start balanced', () => {
     expect(evaluatePosition(createStandardGame())).toBe(0);
-    expect(evaluatePosition(createGameFromFEN('4k3/8/8/8/8/8/4Q3/4K3 w - - 0 1'), 'material')).toBe(900);
+    expect(evaluatePosition(createGameFromFEN('4k3/8/8/8/8/8/4Q3/4K3 b - - 0 1'), 'material')).toBe(900);
   });
   test('finds mate in one and scores it above material gains', () => {
     const game = createGameFromFEN('7k/8/5KQ1/8/8/8/8/8 w - - 0 1');

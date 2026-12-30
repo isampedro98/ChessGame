@@ -2,47 +2,54 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased] — TRAIN-01
+## [1.0.0] — 2026-12-30
+
+### Release baseline
+- First stable functional lab release: interactive 2D/3D, in-house AI, game analysis and progressive coach. Align the package, lockfile, UI version and current documentation.
+- Fix strict TypeScript errors in calibration and reference tests; reject structurally invalid imported FEN positions (king count, back-rank pawns and nonmoving king in check). Preserve legal replay, special moves and existing data schemas.
+- Comprehensive audit, stronger coaching calibration, physical-device performance and optional multiplayer remain future work. See [release scope](https://github.com/isampedro98/ChessGame/blob/main/docs/RELEASE-1.0.0.md).
+
+### TRAIN-01
 - Add on-demand progressive pre-move coaching: objective, piece, exact legal move, grounded immediate facts and up to three full-window same-depth alternatives with available opponent replies.
 - Use a separate cancelable worker and validated full-history snapshots; discard stale and incomplete results without changing regular bot presets or post-move feedback.
 - Explicitly distinguish mate scores, immediate evaluator changes and bounded search estimates. No graph ordering, external engine, dependency or release bump.
 
-## [Unreleased] — DATA-01 / DATA-02
+### DATA-01 / DATA-02
 - Add on-demand White-relative position history, advantage visualization, mate-aware chart, and exportable versioned analysis reports.
 - Compare played and best moves at the same completed search depth; classify moves and calculate estimated accuracy / ACPL for both colors with explicit coverage and exclusions.
 - Add cancelable analysis worker, filters and versioned local summary archive for up to 100 completed reviewed sessions. Accuracy is not Elo. Full reports are exported on demand; no dependency or version bump.
 
-## [Unreleased] — AI-04b / AI-05
+### AI-04b / AI-05
 - Recalibrate the optimized engine with 144 paired games (72 replay, 72 new holdout), 20 timed host probes and tactical-cap sensitivity. Preserve existing presets and report unfinished games separately.
 - Add opt-in Stockfish 19 offline reference: exact legal-move parity on 58 positions and 216 root decisions with forced-root estimates, separately reporting mate and centipawn scores. Correct two historical illegal poisoned-rook FENs in active tests; preserve raw historical records with qualification.
 - No runtime engine replacement, dependency, Elo claim or package version change. Real mobile latency and rigorous player rating remain open.
 
-## [Unreleased] — AI-03 performance
+### AI-03 performance
 - Profile the engine and replace string square keys with numeric keys, opponent pseudo-move generation with target-centric attacks, and full legal-set scans with first-legal/matching-candidate validation. Share FEN placement serialization with repetition identity.
 - Fixed-work four-position search/perft benchmark preserves exact results and reports local median speedups; add deeper perft and legacy attack/legality oracle parity. Preserve canonical make/undo, special moves and clone isolation.
 - No preset, dependency or version change. Kiwipete tactical-cap fallback remains a separate search-quality limitation.
 
-## [Unreleased] — AI-04 calibration
+### AI-04 calibration
 - Expand calibration to 72 paired, seeded full-preset games across six positions, seven tactical/move-preference fixtures and 20 timed probes; separate unfinished games, cluster intervals, score bounds, depth, nodes, timing and fallback telemetry. Retain presets without Elo claims.
 - On tactical-cap abort before completing any iteration, attempt a complete static one-ply fallback using remaining time/node budget. Report depth zero and no tactical score; distinguish static and ordered fallbacks. Add regression tests and focused replay.
 - No dependency or package version change. Larger independent and full post-fix calibration remain open.
 
-## [Unreleased] — AI-01 / AI-02
+### AI-01 / AI-02
 - Add bounded Quiescence Search with captures, promotions, all legal check evasions and shared node/time limits. Keep Novice intentionally greedy.
 - Add a search-scoped, bounded Zobrist transposition table with exact-position verification, halfmove/reversible-history context, equal-depth bounds, mate-distance normalization and legal move ordering.
 - Add diagnostics and deterministic cached/uncached parity, special-move, tactical-horizon, repetition and abort/undo regressions. No dependencies or version bump.
 
-## [Unreleased] — 0.9.2 milestone acceptance
+### 0.9.2 milestone acceptance
 - Accept GFX-04 based on verified automated 3D regression and the owner's report of successful physical phone gameplay on 2026-12-27. Device specifications, FPS and comprehensive cross-device checks remain unmeasured.
 - Document the current engine algorithms, evaluation, verification and proposed Quiescence Search / Transposition Table with implementation safeguards. No search code or package version changes.
 
-## [Unreleased] — 3D interaction verification
+### 3D interaction verification
 - Resolve piece raycasts to canonical square metadata even while they animate; keep decorative markers out of picking and reject out-of-board hits.
 - Reset free-camera damping before switching to a fixed preset, snap new/imported sessions to their position, honor system reduced-motion preferences and guard 3D picking during blocking dialogs/bot turns.
 - Add real raycast tests and a Chromium software-WebGL interaction smoke: capture, undo, both fixed cameras, free orbit, castling, promotion, resize and 2D continuity. Add a reproducible physical-device checklist; GFX-04 remains open until hardware verification.
 - No new dependencies, engine rule changes or version bump.
 
-## [Unreleased] — shared result overlay
+### shared result overlay
 - Add one bilingual result panel, inline in 2D and overlaid on the 3D canvas, showing the recorded winner/draw, known checkmate or move-limit reason, and played moves.
 - Provide new game, rematch (with color swap in training), and keep viewing; allow reopening the summary without changing the finished position or recording statistics again.
 - Preserve keyboard focus when the result actions disappear, free-scene viewing and the existing session/engine guards. Add a Chromium desktop/mobile-viewport result regression. No new dependencies or formal version bump.

@@ -2,6 +2,9 @@
 
 Historical specifications and completed milestones. The active, prioritized backlog is [TODOs.md](TODOs.md); use it for current status. Older target-rating tables and schemas below are proposals, not implemented/current parameters.
 
+## 1.0.0 functional lab baseline
+- Current release scope, validation and deferred tasks: [release notes](docs/RELEASE-1.0.0.md). Historical sections below describe the increments leading to 1.0.0, not separate active releases.
+
 ## 0.9.2 pre-move coach (development)
 - Opt-in progressive hints, comparable full-window candidates, immediate legal facts and one possible searched reply. No preset or dependency changes. See [methodology and limits](docs/MOVE-COACH.md).
 

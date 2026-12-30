@@ -1,6 +1,6 @@
 # ChessGame Lab — inventory of engine algorithms
 
-Code-reviewed on 2026-12-27; current engine (0.9.2-alpha.1 package). This is an in-house classical deterministic search engine with optional noise in weaker presets, not a trained neural network. The domain is the only legality authority.
+Original inventory reviewed 2026-12-27; updated for the 1.0.0 functional baseline on 2026-12-30. This is an in-house classical deterministic search engine with optional noise in weaker presets, not a trained neural network. The domain is the only legality authority.
 
 ## Implemented
 
@@ -20,7 +20,7 @@ Code-reviewed on 2026-12-27; current engine (0.9.2-alpha.1 package). This is an 
 | Transposition Table | [transpositionTable.ts](../chessgame/src/domain/chess-ai/transpositionTable.ts), Game.ts | Search-local Zobrist-indexed cache with exact identity, history-safe score bounds, mate normalization and bounded FIFO replacement. Reuse hints across depths/contexts, scores only at equal depth and matching draw context. |
 | Iterative deepening with time/node/depth caps | search.ts, [levels.ts](../chessgame/src/domain/chess-ai/levels.ts) | Try depth 1, 2, ...; retain the latest fully completed iteration; legal fallback if none finishes; after an early tactical-cap abort, attempt a complete static root sweep within the remaining budget and label it separately. Cooperative time limit, not a hard realtime guarantee. |
 | Mate-distance scores | search.ts | Give mate a score around ±100000, prefer faster winning mates and delay losing mates; draw scores zero. |
-| Heuristic training feedback and fallback | [training.ts](../chessgame/src/app/chess-ui/training.ts) | Compare one-move scores, material, center, development, castle, early queen, king/pawn activity and attacked-piece penalties. Explanations are heuristic and separate from the actual deeper search; not yet a pre-move coach. |
+| Heuristic training feedback and fallback | [training.ts](../chessgame/src/app/chess-ui/training.ts) | Compare one-move scores, material, center, development, castle, early queen, king/pawn activity and attacked-piece penalties. Explanations are heuristic and separate from the actual deeper search; The separate opt-in pre-move coach uses full-window legal root ranking and grounded facts (see [MOVE-COACH](MOVE-COACH.md)). |
 | Perft (recursive legal leaf count) | [perft.test.ts](../chessgame/src/domain/chess/__tests__/perft.test.ts) | Verify move legality and make/undo against known counts (initial 20, 400, 8902 at depths 1–3; Kiwipete 48, 2039 at depths 1–2). Not an AI-strength benchmark. |
 | Seeded paired calibration | [calibration.ts](../chessgame/src/domain/chess-ai/calibration.ts), [calibration report](ENGINE-CALIBRATION.md) | Compare adjacent presets across identical FEN/seed with colors swapped; separate unfinished games from draws. Sample too limited for Elo or reliable complete strength ordering. |
 

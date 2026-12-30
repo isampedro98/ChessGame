@@ -1,6 +1,6 @@
 # ChessGame — TODOs and release roadmap
 
-Single active backlog, consolidated on 2026-12-26. See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the original detailed specifications and [CHANGELOG.md](CHANGELOG.md) for completed work. Milestone numbers are planning targets; the current package pre-release is 0.9.2-alpha.1. Keep the current static GitHub Pages deployment and in-house chess engine unless a separate architecture decision changes them.
+Single active backlog, consolidated on 2026-12-26. See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the original detailed specifications and [CHANGELOG.md](CHANGELOG.md) for completed work. Milestone numbers are planning targets; the current functional baseline is 1.0.0; the historical milestones below are planning labels. Keep the current static GitHub Pages deployment and in-house chess engine unless a separate architecture decision changes them.
 
 Check items only after implementation and relevant verification. Priorities within each milestone may change based on measured results.
 
@@ -76,12 +76,12 @@ See [engine algorithm inventory](docs/ENGINE-ALGORITHMS.md), [engine calibration
 - [ ] NET-02: If casual path approved: prototype Auth/Firestore, transactional turn locking, immutable move log, reconnect/replay and emulator rule tests; state soft-trust limitations.
 - [ ] NET-03: If authoritative path approved: shared engine server validation, authoritative clocks, matchmaking, event log, reconnect, rate limits and load/security tests. Do not equate move validation with prevention of engine assistance.
 
-## 1.0.0 — release readiness
+## 1.0.0 — release and follow-up
 
-- [ ] RELEASE-01: Review backlog priorities and release scope, including the explainable pre-move coach as the final lab objective (TRAIN-01); document explicitly deferred features (multiplayer is optional, not an implicit release blocker).
-- [ ] RELEASE-02: Integral audit of engine correctness, AI calibration, UI accessibility, browser/device compatibility, graphics performance, storage/recovery and dependency security.
-- [ ] RELEASE-03: Verify clean install, lint, tests, static export, deployment and production smoke test; archive reproducible validation results.
-- [ ] RELEASE-04: Cut a formal release only after approval/validation; align package.json, package-lock.json, changelogs, visible version and tag. Update documentation and release notes.
+- [x] RELEASE-01: Review backlog priorities and release scope, including the explainable pre-move coach as the final lab objective (TRAIN-01); document explicitly deferred features (multiplayer is optional, not an implicit release blocker).
+- [ ] RELEASE-02: Deferred by the owner to a later sprint — integral audit of engine correctness, AI calibration, UI accessibility, browser/device compatibility, graphics performance, storage/recovery and dependency security.
+- [ ] RELEASE-03: Verify clean install, lint, tests, static export, deployment and production smoke test; archive reproducible validation results; local evidence in [release scope](docs/RELEASE-1.0.0.md). Confirm deployment and production smoke separately.
+- [ ] RELEASE-04: Cut a formal release only after approval/validation; align package.json, package-lock.json, changelogs, visible version and tag. Update documentation and release notes; track publication separately from the deferred audit.
 
 ## Completed baseline (not open work)
 

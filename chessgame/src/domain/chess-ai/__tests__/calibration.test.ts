@@ -8,7 +8,7 @@ import { resolveIntent } from '@/domain/chess-ai/moveIntent';
 
 test('calibration reports unfinished games and per-color depth without inflating scores', () => {
   const template = { white: 'expert', black: 'advanced', nodes: 20, plies: 2, depths: [3, 2], whiteDepths: [3], blackDepths: [2] } as const;
-  const matches: CalibrationGame[] = [Team.White, Team.Black, 'DRAW', null].map(result => ({
+  const matches: CalibrationGame[] = ([Team.White, Team.Black, 'DRAW', null] as const).map(result => ({
     ...template, result, depths: [3, 2], whiteDepths: [3], blackDepths: [2],
   }));
   const summary = summarizeMatches('expert', 'advanced', matches);

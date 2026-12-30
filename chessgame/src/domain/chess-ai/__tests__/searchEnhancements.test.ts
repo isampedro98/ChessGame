@@ -69,18 +69,18 @@ test('tactical search handles special moves and restores exact state on abort', 
 test('TT verifies exact identity, history, depth, and alpha-beta bound', () => {
   const tt = new TranspositionTable(2);
   const entry = { identity: 'board', context: 'history', depth: 2, score: 40, bound: 'LOWER' as const, bestMove: 'a2a4' };
-  tt.store(1n, entry, 1);
+  tt.store(BigInt(1), entry, 1);
   const probe = (identity = 'board', context = 'history', depth = 2, alpha = -100, beta = 30) =>
-    tt.probe(1n, identity, () => context, depth, alpha, beta, 1);
+    tt.probe(BigInt(1), identity, () => context, depth, alpha, beta, 1);
   expect(probe()).toEqual({ bestMove: 'a2a4', score: 40 });
   expect(probe('collision')).toEqual({});
   expect(probe('board', 'other')).toEqual({ bestMove: 'a2a4' });
   expect(probe('board', 'history', 1)).toEqual({ bestMove: 'a2a4' });
   expect(probe('board', 'history', 2, -100, 50)).toEqual({ bestMove: 'a2a4' });
-  tt.store(1n, { ...entry, bound: 'UPPER', score: -40 }, 1);
+  tt.store(BigInt(1), { ...entry, bound: 'UPPER', score: -40 }, 1);
   expect(probe('board', 'history', 2, -30, 100).score).toBe(-40);
-  tt.store(2n, entry, 1);
-  tt.store(3n, entry, 1);
+  tt.store(BigInt(2), entry, 1);
+  tt.store(BigInt(3), entry, 1);
   expect(tt.size).toBe(2);
   expect(probe()).toEqual({});
 });
